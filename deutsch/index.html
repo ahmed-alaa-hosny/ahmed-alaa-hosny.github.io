@@ -193,6 +193,20 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:150px;backg
 .en2i{display:block;font-style:normal;font-size:11px;color:var(--mut);letter-spacing:.02em}
 .tagh{display:inline-block;margin-inline-start:8px;font-style:normal;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid rgba(53,224,194,.35);color:#8bf0c1}
 .skipb{margin-left:0;align-self:flex-start}
+
+/* in-app browser gate */
+.gate{position:fixed;inset:0;z-index:80;background:radial-gradient(120% 90% at 20% 0%,#101a3d 0%,#0a1024 55%,#070b16 100%);overflow:auto;padding:20px 14px 28px}
+.gatecard{max-width:520px;margin:0 auto;background:rgba(23,33,66,.92);border:1px solid rgba(91,140,255,.35);border-radius:20px;padding:18px 16px 16px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.gatetop{display:flex;align-items:center;gap:10px;color:#bcd0ff;font-weight:800;font-size:15px;margin-bottom:8px}
+.gate h1{font-size:21px;line-height:1.5;margin:4px 0 10px;color:#eaf0ff}
+.gate .gar{margin:0 0 10px;line-height:1.95;color:#dbe4ff;font-size:15px}
+.gate ol{margin:0 0 12px;padding-inline-start:0;list-style-position:inside}
+.gate ol li{margin-bottom:7px;line-height:1.85}
+.gate .gaen{font-size:13.5px;line-height:1.7;color:#9fb0d8;margin:4px 0 12px}
+.gateurl{font-size:12px;color:#8ea3d0;word-break:break-all;background:rgba(91,140,255,.1);border:1px dashed rgba(91,140,255,.35);border-radius:12px;padding:10px;margin-bottom:14px}
+.gaterow{margin-top:10px}
+.gate .btn{width:100%;justify-content:center;color:#fff;text-decoration:none}
+.gate a.btn{background:linear-gradient(135deg,#5b8cff,#3f6ef0)}
 </style></head><body><div class="aurora"><i></i><i></i><i></i></div><div class="app" id="app"></div><nav class="dock"></nav><canvas id="fx"></canvas>
 <script src="data.js"></script>
 <script>const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',flame:'<path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-8-2 2-2 3-3 3 0-3-1-6-4-8 0 4-4 6-4 12 0 4 3 8 7 8z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',turtle:'<path d="M3 15c0-5 4-8 9-8s9 3 9 8zM3 15h18M8 18v2M16 18v2"/>',play:'<path d="M7 4l13 8-13 8z"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6"/><path d="M20 4v14h-6"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>'};
@@ -221,12 +235,21 @@ function countUp(el,to){const t0=performance.now();(function s(t){const p=Math.m
 function ringSVG(p,size=96,w=9,col='url(#g)',lab,sub){const r=(size-w)/2,c=2*Math.PI*r;return`<div class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#35e0c2"/></linearGradient></defs><circle class="bg" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke-width="${w}"/><circle class="fg" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-to="${c*(1-Math.min(1,p))}"/></svg><div class="c"><b>${lab??''}</b><span>${sub??''}</span></div></div>`}
 function animRings(root=document){requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.ring .fg',root).forEach(e=>e.style.strokeDashoffset=e.dataset.to)))}
 // ---------- speech out ----------
-let VOICES=[];function loadVoices(){VOICES=speechSynthesis.getVoices()||[]}
-if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+let VOICES=[];function loadVoices(){try{VOICES=speechSynthesis.getVoices()||[]}catch(e){VOICES=[]}}
+if(typeof window.speechSynthesis!=='undefined'&&window.speechSynthesis){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}}
 function deVoice(){return VOICES.find(v=>/^de[-_]DE/i.test(v.lang))||VOICES.find(v=>/^de/i.test(v.lang))||null}
-const canSpeak='speechSynthesis' in window;
-function say(text,rate=1,onstart,onend){if(!canSpeak){toast('This browser cannot speak text aloud.');return}
-speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/\s+/g,' '));u.lang='de-DE';const v=deVoice();if(v)u.voice=v;u.rate=rate;u.pitch=1;u.onstart=()=>onstart&&onstart();u.onend=u.onerror=()=>onend&&onend();setTimeout(()=>speechSynthesis.speak(u),30)}
+const canSpeak=(typeof window.speechSynthesis!=='undefined')&&!!window.speechSynthesis&&typeof window.speechSynthesis.speak==='function';
+const SP_NO_AUDIO=['Audio does not play in this browser. Open the link in Chrome to hear the sentences. Reading and writing keep working.','الصوت لا يعمل في هذا المتصفح. افتح الرابط في كروم لتسمع الجُمل. القراءة والكتابة تعملان.'];
+const SP_NO_VOICE=['No German voice is installed on this device, so playback can be silent or sound wrong. iPhone: Settings, Accessibility, Spoken Content, Voices, German. Android: Settings, System, Languages, Text-to-speech, install German.','لا يوجد صوت ألماني في هذا الجهاز، لذلك قد لا تسمع شيئًا أو يبدو النطق خاطئًا. آيفون: الإعدادات ثم تسهيلات الاستخدام ثم المحتوى المنطوق ثم الأصوات ثم الألمانية. أندرويد: الإعدادات ثم النظام ثم اللغات ثم تحويل النص إلى كلام ثم تثبيت الألمانية.'];
+function speechNote(kind){const box=document.getElementById('speechNote');if(!box)return;if(box.dataset.k===kind)return;box.dataset.k=kind;const m=kind==='voice'?SP_NO_VOICE:SP_NO_AUDIO;box.innerHTML=`<div class="banner">${bi(m[0],m[1])}</div>`}
+function say(text,rate=1,onstart,onend){if(!canSpeak){speechNote('audio');return}
+try{speechSynthesis.cancel()}catch(e){}
+const u=new SpeechSynthesisUtterance(text.replace(/\s+/g,' '));u.lang='de-DE';const v=deVoice();if(v)u.voice=v;u.rate=rate;u.pitch=1;let started=false;
+u.onstart=()=>{started=true;onstart&&onstart()};
+u.onerror=()=>{speechNote(deVoice()?'audio':'voice');onend&&onend()};
+u.onend=()=>{onend&&onend()};
+try{setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){speechNote('audio');onend&&onend()}},30)}catch(e){speechNote('audio');return}
+setTimeout(()=>{if(!started&&!deVoice()){speechNote('voice');onend&&onend()}},2000)}
 // ---------- text compare ----------
 const NUM={0:'null',1:'eins',2:'zwei',3:'drei',4:'vier',5:'fünf',6:'sechs',7:'sieben',8:'acht',9:'neun',10:'zehn',11:'elf',12:'zwölf',13:'dreizehn',14:'vierzehn',15:'fünfzehn',16:'sechzehn',17:'siebzehn',18:'achtzehn',19:'neunzehn',20:'zwanzig',21:'einundzwanzig',22:'zweiundzwanzig',23:'dreiundzwanzig',30:'dreißig',40:'vierzig',50:'fünfzig',100:'hundert'};
 const normW=w=>{w=w.toLowerCase().replace(/[.,!?:;"„“”'’()…]/g,'').replace(/-/g,'');if(/^\d+$/.test(w)&&NUM[+w])w=NUM[+w];return w.replace(/ß/g,'ss')};
@@ -348,7 +371,7 @@ const app=()=>$('#app');
 function navRender(){const n=$('nav.dock');n.innerHTML=[['home','home','home'],['path','map','path'],['loop','target','practice'],['free','pen','free']].map(x=>`<button data-r="${x[0]}"><span>${ico(x[1])}</span>${tx(x[2])}</button>`).join('');$$('nav.dock button').forEach(b=>b.classList.toggle('on',b.dataset.r===route))}
 const sndL=()=>tx('sound')+': '+tx(S.set.snd?'on':'off');const goalL=()=>tx('goal')+': '+S.set.goal+' '+tx('rounds');const langL=()=>tx('lang')+': '+tx(S.set.lang==='de'?'modeDe':S.set.lang==='ae'?'modeAe':'modeAuto');
 function go(r){route=r;if(r!=='loop'){stopAll()}render();scrollTo({top:0});$$('nav.dock button').forEach(b=>b.classList.toggle('on',b.dataset.r===r))}
-function stopAll(){try{rec&&rec.abort()}catch(e){}rec=null;if(canSpeak)speechSynthesis.cancel()}
+function stopAll(){try{rec&&rec.abort()}catch(e){}rec=null;if(canSpeak){try{speechSynthesis.cancel()}catch(e){}}}
 function header(){const st=curStreak();return`<header class="top"><div class="logo"><div class="flag"><b></b><b></b><b></b></div><div>Deutsch-Weg<small>Null bis B2</small></div></div><div class="sp"></div><div class="chip fire" title="Day streak">${ico("flame")} <span>${st}</span></div><div class="chip">${ico("bolt")} <span>${S.xp}</span></div><button class="icon-b" id="info" aria-label="About">${ico("info")}</button></header>`}
 function render(){navRender();const v=route==='home'?home():route==='path'?pathView():route==='loop'?loopView():freeView();app().innerHTML=header()+`<main class="view" id="v">${v}</main>`;$('#info').onclick=infoModal;wire();animRings(app())}
 // ---------- HOME ----------
@@ -377,7 +400,7 @@ return h}
 function startItem(u,i,queue){const un=unitById(u);S.cur={u,i};save();L={u,i,q:queue||null,steps:{read:false,listen:false,speak:false,write:false},spk:null,mistakes:0,done:false,slow:false};go('loop')}
 function sentenceHTML(it){return it[0].split(/\s+/).map((w,k)=>`<button data-w="${esc(w)}" style="animation-delay:${k*45}ms">${esc(w)}</button>`).join('')}
 function loopView(){if(!L)return home();const u=unitById(L.u),it=u.items[L.i],n=u.items.length;
-const ds=!deVoice()&&canSpeak&&VOICES.length?`<div class="banner">${bi('No German voice found on this device, so the playback may sound wrong. On iPhone: Settings, Accessibility, Spoken Content, Voices, German. On Android: Settings, System, Languages, Text-to-speech.','لم يُعثر على صوت ألماني في هذا الجهاز، لذلك قد يبدو النطق خاطئًا. على الآيفون: الإعدادات ثم تسهيلات الاستخدام ثم المحتوى المنطوق ثم الأصوات ثم الألمانية. على أندرويد: الإعدادات ثم النظام ثم اللغات ثم تحويل النص إلى كلام.')}</div>`:'';
+const ds=!canSpeak?`<div class="banner">${bi(SP_NO_AUDIO[0],SP_NO_AUDIO[1])}</div>`:(VOICES.length&&!deVoice()?`<div class="banner">${bi(SP_NO_VOICE[0],SP_NO_VOICE[1])}</div>`:'');const dsk=!canSpeak?'audio':(VOICES.length&&!deVoice()?'voice':'');
 return`<div class="prog">${u.items.map((_,k)=>`<i class="${k<L.i||itemState(L.u,k).m>0&&k!==L.i?'d':k===L.i?'c':''}"></i>`).join('')}</div>
 <div class="row sm mut" style="margin-bottom:8px"><span>${lvName(u.lvl)} · ${esc(u.t)}</span><span class="sp"></span><span>${L.i+1}/${n}</span></div>
 <div class="card" id="loopc"><div class="steps" id="steps"><span data-s="read">${tx('read')}</span><span data-s="listen">${tx('listen')}</span><span data-s="speak">${tx('speak')}</span><span data-s="write">${tx('write')}</span></div>
@@ -386,7 +409,7 @@ ${S.set.en?`<p class="en" id="en">${esc(it[1])}</p>${arLine(it[3])}`:''}
 <div class="row sm" style="margin-top:6px"><button class="chip" id="t-en">${tx(S.set.en?'hideEn':'showEn')}</button><button class="chip" id="t-dict">${tx(S.set.dict?'dictOff':'dictOn')}</button><button class="chip" id="t-rule">${tx('rule')}</button></div>
 <div id="rule" ${L.i===0?'':'hidden'} class="lesson">${lessonHTML(u)}</div>
 ${it[2]||it[4]?`<div class="hint"><span>${ico("bulb")}</span><span>${esc(it[2]||'')}${arLine(it[4])}</span></div>`:''}
-<div class="sec"><div class="lab"><em>2</em>${tx('listen')}</div><div class="row"><button class="play" id="p1"><span class="eq"><i></i><i></i><i></i><i></i></span>${tx('normal')}</button><button class="play" id="p2"><span class="eq"><i></i><i></i><i></i><i></i></span>${ico("turtle")} ${tx('slow')}</button></div>${ds}</div>
+<div class="sec"><div class="lab"><em>2</em>${tx('listen')}</div><div class="row"><button class="play" id="p1"><span class="eq"><i></i><i></i><i></i><i></i></span>${tx('normal')}</button><button class="play" id="p2"><span class="eq"><i></i><i></i><i></i><i></i></span>${ico("turtle")} ${tx('slow')}</button></div><div id="speechNote" data-k="${dsk}">${ds}</div></div>
 <div class="sec"><div class="lab"><em>3</em>${tx('speak')}</div><div class="row"><button class="mic" id="mic" aria-label="Record">${ico("mic")}</button><div class="mut sm" id="micmsg">${SR?bi('Tap the microphone, say the sentence, and stop. Allow the microphone when the browser asks.','المس الميكروفون وانطق الجملة ثم توقف. اسمح للمتصفح باستخدام الميكروفون عندما يسأل.'):bi('This browser cannot transcribe speech, so the app cannot judge your pronunciation here. Use Chrome on Android or Safari on iPhone.','هذا المتصفح لا يحوّل الكلام إلى نص، لذلك لا يستطيع التطبيق الحكم على نطقك هنا. استخدم كروم على أندرويد أو سفاري على الآيفون.')}</div></div><div id="spk"></div></div>
 <div class="sec"><div class="lab"><em>4</em>${tx('write')}</div><textarea class="in" id="in" lang="de" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${S.set.dict?'Write what you heard · اكتب ما سمعته':'Type the sentence in German · اكتب الجملة بالألمانية'}"></textarea><div class="row" style="margin-top:10px"><button class="btn good" id="chk">${tx('check')}</button><button class="btn ghost sm" id="umk">ä</button><button class="btn ghost sm" id="umk2">ö</button><button class="btn ghost sm" id="umk3">ü</button><button class="btn ghost sm" id="umk4">ß</button></div><div id="wr"></div></div></div>
 <div class="next row"><button class="btn ghost" id="skip">${tx('skip')}</button><button class="btn block" id="nxt" style="flex:1">${tx(L.i+1<n?'next':'finish')} →</button></div>`}
@@ -405,7 +428,7 @@ function wireLoop2(){wireLoop()}
 function toggleRec(it){const mic=$('#mic'),msg=$('#micmsg');
 if(!SR){$('#spk').innerHTML=`<div class="banner">${bi('No speech recognition here. Say it aloud, then rate yourself:','لا يوجد تعرّف على الكلام هنا. انطق الجملة بصوت عالٍ ثم قيّم نفسك:')}</div><div class="row" style="margin-top:8px"><button class="btn good sm" data-r="1">${bi('Sounded right','بدا صحيحًا')}</button><button class="btn ghost sm" data-r="0">${bi('Not yet','ليس بعد')}</button></div>`;$$('#spk [data-r]').forEach(b=>b.onclick=()=>{if(b.dataset.r==='1'){stepMark('speak');L.spk=.8;sfx.good()}else sfx.bad()});return}
 if(rec){try{rec.stop()}catch(e){}return}
-if(canSpeak)speechSynthesis.cancel();
+if(canSpeak){try{speechSynthesis.cancel()}catch(e){}};
 const r=new SR();rec=r;r.lang='de-DE';r.interimResults=true;r.maxAlternatives=3;r.continuous=false;let got=false;
 r.onstart=()=>{mic.classList.add('rec');msg.innerHTML=bi('Listening... say the sentence, then tap again or pause.','أنا أستمع... انطق الجملة ثم المس مرة أخرى أو توقف.');sfx.tap();buzz(15)};
 r.onresult=e=>{const res=e.results[e.results.length-1];if(!res.isFinal){msg.innerHTML=bi('Hearing: '+res[0].transcript,'أسمع: '+res[0].transcript);return}got=true;let best=null;for(let k=0;k<res.length;k++){const c=compareSpeech(it[0],res[k].transcript);if(!best||c.score>best.c.score)best={c,t:res[k].transcript}}showSpeech(it,best.c,best.t)};
@@ -456,5 +479,27 @@ function infoModal(){const tot=UNITS.reduce((a,u)=>a+u.items.length,0);const m=d
 <div class="row" style="margin-top:16px"><button class="btn" id="m-c">${tx('close')}</button><button class="btn ghost sm" id="m-r">${tx('reset')}</button></div></div>`;document.body.appendChild(m);
 $('#m-c',m).onclick=()=>{m.remove();render()};$('#s-snd',m).onclick=e=>{S.set.snd=!S.set.snd;save();e.currentTarget.innerHTML=sndL();sfx.tap()};$('#s-goal',m).onclick=e=>{S.set.goal=S.set.goal>=20?3:S.set.goal===3?5:S.set.goal===5?10:20;save();e.currentTarget.innerHTML=goalL()};$('#s-lang',m).onclick=e=>{const o=[undefined,'ae','de'];S.set.lang=o[(o.indexOf(S.set.lang)+1)%3];if(!S.set.lang)delete S.set.lang;save();render();m.remove();infoModal()};
 $('#m-r',m).onclick=e=>{if(e.target.dataset.s){localStorage.removeItem(KEY);S=load();m.remove();go('home')}else{e.target.dataset.s=1;e.target.textContent='Tap again to erase everything'}};m.onclick=e=>{if(e.target===m){m.remove()}}}
-document.addEventListener('DOMContentLoaded',()=>{$('nav.dock').innerHTML=[['home','home','home'],['path','map','path'],['loop','target','practice'],['free','pen','free']].map(x=>`<button data-r="${x[0]}"><span>${ico(x[1])}</span>${tx(x[2])}</button>`).join('');$('nav.dock').onclick=e=>{const b=e.target.closest('button');if(!b)return;sfx.tap();if(b.dataset.r==='loop'&&!L){const t=nextTarget();return startItem(t.u.id,t.i)}go(b.dataset.r)};go('home')});
+
+// ---------- in-app browser gate ----------
+const INAPP=/WhatsApp|FBAN|FBAV|Instagram|Line\/|MicroMessenger/i.test(navigator.userAgent);
+function inAppGate(){
+ if(!INAPP)return false;
+ try{if(sessionStorage.getItem('dw.inapp')==='1')return false}catch(e){}
+ const g=document.createElement('div');g.className='gate';g.id='gate';
+ g.innerHTML=`<div class="gatecard">
+ <div class="gatetop"><span class="flag"><b></b><b></b><b></b></span><b>Deutsch-Weg</b></div>
+ <h1 dir="rtl" lang="ar">افتح الرابط في كروم</h1>
+ <p dir="rtl" lang="ar" class="gar">أنت الآن داخل متصفح واتساب. هذا المتصفح لا يشغّل الصوت ولا الميكروفون، لذلك لا يعمل الاستماع ولا النطق هنا.</p>
+ <ol dir="rtl" lang="ar" class="gar"><li>اضغط النقاط الثلاث ⋯ في أعلى الشاشة.</li><li>اختر «فتح في المتصفح» أو Open in browser.</li><li>إن لم تجدها، انسخ الرابط من الأسفل وألصقه في كروم.</li></ol>
+ <p class="gaen"><b>Open the link in Chrome.</b> You are inside the WhatsApp browser, which blocks sound and the microphone, so listening and speaking cannot work here. Tap ⋯ at the top and choose Open in browser, or copy the link below into Chrome.</p>
+ <div class="gateurl" id="gateurl">${esc(location.href)}</div>
+ <a class="btn block" id="gatechrome" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">افتح في كروم · Open in Chrome</a>
+ <div class="gaterow"><button class="btn ghost block" id="gateskip">أكمل بدون صوت · Continue without audio</button></div>
+ </div>`;
+ document.body.appendChild(g);
+ $('#gateskip').onclick=()=>{try{sessionStorage.setItem('dw.inapp','1')}catch(e){}g.remove();go('home')};
+ $('#gateurl').onclick=()=>{try{const r=document.createRange();r.selectNodeContents($('#gateurl'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);document.execCommand('copy');toast('تم نسخ الرابط · Link copied')}catch(e){}};
+ return true;
+}
+document.addEventListener('DOMContentLoaded',()=>{$('nav.dock').innerHTML=[['home','home','home'],['path','map','path'],['loop','target','practice'],['free','pen','free']].map(x=>`<button data-r="${x[0]}"><span>${ico(x[1])}</span>${tx(x[2])}</button>`).join('');$('nav.dock').onclick=e=>{const b=e.target.closest('button');if(!b)return;sfx.tap();if(b.dataset.r==='loop'&&!L){const t=nextTarget();return startItem(t.u.id,t.i)}go(b.dataset.r)};if(!inAppGate())go('home')});
 </script></body></html>

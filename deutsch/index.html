@@ -184,6 +184,15 @@ h1 .gt,h1 .nm{display:block}h1 .nm{margin-top:2px}
 body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:150px;background:linear-gradient(to top,#050b1d 25%,rgba(5,11,29,0));pointer-events:none;z-index:5}nav.dock{z-index:10}
 
 .tbw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:12px 0 4px}.tbw .tb{display:table;margin:0}.tb-hint{font-size:12px;color:var(--mut);margin:0 0 6px}
+
+.node{flex-direction:column;align-items:stretch;gap:10px}
+.node .nrow{display:flex;align-items:center;gap:14px;min-width:0}
+.node .ntx{min-width:0;flex:1}
+.node .t{line-height:1.25;overflow-wrap:break-word}
+.node .s{margin-top:3px;line-height:1.35}
+.en2i{display:block;font-style:normal;font-size:11px;color:var(--mut);letter-spacing:.02em}
+.tagh{display:inline-block;margin-inline-start:8px;font-style:normal;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid rgba(53,224,194,.35);color:#8bf0c1}
+.skipb{margin-left:0;align-self:flex-start}
 </style></head><body><div class="aurora"><i></i><i></i><i></i></div><div class="app" id="app"></div><nav class="dock"></nav><canvas id="fx"></canvas><script>const LEVELS=[
 {id:'S0',name:'Stage 0',sub:'First words and everyday basics: greet, order a coffee, numbers, time'},
 {id:'F',name:'Foundations',sub:'Sounds, letters, numbers, greetings, sentence order, articles'},
@@ -740,7 +749,7 @@ Nicht heute.|Not today.|ليس اليوم.
 Noch nicht.|Not yet.|ليس بعد.`,
 {noteAr:`كلمتان للنفي. kein تنفي الاسم الذي معه ein أو بلا أداة: ein Auto تصبح kein Auto. أما nicht فتنفي كل شيء آخر: الأفعال والصفات والأسماء ومعها der/die/das أو mein/dein.
 kein تأخذ نهايات ein نفسها: keinen للمذكر المفعول به، وkeine للمؤنث والجمع، وkein للمحايد.`}),
-P('a1-modals','A1','core','Modal verbs: können, müssen, wollen, dürfen, sollen',
+P('a1-modals','A1','core','Modal verbs: können, müssen, wollen',
 `A modal verb takes the second place and the main verb goes to the end as an infinitive: "Ich muss heute arbeiten."
 The modals change in the singular: ich kann, du kannst, er kann. In the plural they look like the infinitive: wir können, sie können.
 können = can, müssen = must, wollen = want, dürfen = may, sollen = should, möchten = would like.`,
@@ -1185,7 +1194,7 @@ Ich spreche mit ihm.|I speak with him.|أتحدث معه.`,
 أدوات الجر: der وdas تصبحان dem، وdie تصبح der، والجمع يضيف n: den Kindern.
 وهناك أفعال تأخذ الجر دائمًا: helfen وdanken وgefallen وgehören وpassen وschmecken وantworten وfolgen.
 وضمائر الجر: mir وdir وihm وihr وuns وeuch وihnen.`}),
-P('a2-twoway','A2','core','Where and where to: in, an, auf, über, unter, vor, hinter, neben',
+P('a2-twoway','A2','core','Where or where to: the nine prepositions',
 `These nine prepositions take the dative for a place (wo?) and the accusative for a direction (wohin?).
 "Ich bin im Büro" (where, dative). "Ich gehe ins Büro" (where to, accusative).
 in + dem = im, in + das = ins, an + dem = am, an + das = ans.`,
@@ -1258,6 +1267,87 @@ Ich hoffe, dass du bald gesund wirst.|I hope that you get well soon.|أرجو أ
 ومع denn يبقى ترتيب الكلمات عاديًا: Ich bleibe zu Hause, denn ich bin krank.
 وإذا جاءت الجملة الثانوية أولًا، بدأت الجملة الرئيسية بالفعل: Weil ich krank bin, bleibe ich zu Hause.`})
 ];
+const A2H=[
+P('a2-hospital-it','A2','health','Hospital IT: the systems and the records',
+`The words you meet in a German hospital IT department. Most nouns are feminine when they end in -ung, -heit, -keit, -schaft, -tät, -tion, and all of these are feminine: die Aufnahme, die Entlassung, die Berechtigung, die Datenbank.
+"der Zugang" means access to a system and also an IV line. "die Schnittstelle" is the interface between two systems.
+Data protection (der Datenschutz) and confidentiality (die Schweigepflicht) are strong in Germany: never write patient names anywhere they do not belong.`,
+`das Krankenhausinformationssystem|the hospital information system|نظام معلومات المستشفى|Often shortened to KIS.|يُختصر غالبًا إلى KIS.
+die Patientenakte|the patient record|ملف المريض
+Ich öffne die Patientenakte im System.|I open the patient record in the system.|أفتح ملف المريض في النظام.
+die Aufnahme|the admission|القبول، دخول المريض
+die Entlassung|the discharge|الخروج، تسريح المريض
+der Befund|the findings, the report|نتيجة الفحص
+die Station|the ward|القسم
+die Zuweisung|the referral, the assignment|الإحالة
+das Labor|the laboratory|المختبر
+Die Blutprobe geht ins Labor.|The blood sample goes to the laboratory.|عينة الدم تذهب إلى المختبر.
+der Zugang|access, also an IV line|الوصول، وأيضًا خط الوريد
+Ich habe keinen Zugang zu diesem Bereich.|I have no access to this area.|ليس لدي وصول إلى هذا القسم.
+das Passwort|the password|كلمة المرور
+das Benutzerkonto|the user account|حساب المستخدم
+die Berechtigung|the permission|الصلاحية
+die Software|the software|البرنامج
+die Datenbank|the database|قاعدة البيانات
+die Schnittstelle|the interface between systems|الواجهة بين نظامين
+der Datenschutz|data protection|حماية البيانات
+die Schweigepflicht|the duty of confidentiality|واجب السرية
+der Notfall|the emergency|الحالة الطارئة
+Ich dokumentiere die Aufnahme im System.|I document the admission in the system.|أوثّق القبول في النظام.
+Der Befund ist noch nicht da.|The report is not there yet.|النتيجة لم تصل بعد.
+Bitte schicken Sie den Befund an die Station.|Please send the report to the ward.|أرسل النتيجة إلى القسم من فضلك.
+Die Datenbank wird jede Nacht gesichert.|The database is backed up every night.|تُؤخذ نسخة احتياطية من قاعدة البيانات كل ليلة.`,
+{noteAr:`كلمات تقابلها في قسم تقنية المعلومات في مستشفى ألماني. معظم الأسماء مؤنثة إذا انتهت بـ -ung أو -heit أو -keit أو -schaft أو -tät أو -tion، وكل هذه مؤنثة: die Aufnahme، die Entlassung، die Berechtigung، die Datenbank.
+وder Zugang تعني الوصول إلى نظام، وتعني أيضًا خط الوريد. وdie Schnittstelle هي الواجهة بين نظامين.
+حماية البيانات (der Datenschutz) والسرية (die Schweigepflicht) صارمتان في ألمانيا: لا تكتب أسماء المرضى في أي مكان لا يجب أن تكون فيه.`}),
+P('a2-passive','A2','health','The passive: what is done, not who does it',
+`The passive says what happens to something. Present passive: werden in second place, the participle at the end. "Die Akte wird geöffnet."
+The person who does it can be added with "von": "Der Befund wird von der Ärztin geschrieben."
+Reports and hospital procedures use the passive a lot, because the action matters more than the person.`,
+`Die Patientenakte wird geöffnet.|The patient record is opened.|يُفتح ملف المريض.
+Der Patient wird aufgenommen.|The patient is admitted.|يُقبل المريض.
+Die Blutprobe wird ins Labor geschickt.|The blood sample is sent to the laboratory.|تُرسل عينة الدم إلى المختبر.
+Die Daten werden gespeichert.|The data are stored.|تُحفظ البيانات.
+Der Befund wird an die Station geschickt.|The report is sent to the ward.|تُرسل النتيجة إلى القسم.
+Das Formular wird ausgefüllt.|The form is filled in.|تُملأ الاستمارة.
+Die Medikamente werden dokumentiert.|The medicines are documented.|تُوثَّق الأدوية.
+Der Termin wird verschoben.|The appointment is postponed.|يُؤجَّل الموعد.
+Die Untersuchung wird morgen gemacht.|The examination is done tomorrow.|يُجرى الفحص غدًا.
+Das Zimmer wird gereinigt.|The room is cleaned.|تُنظَّف الغرفة.
+Die Patienten werden entlassen.|The patients are discharged.|يُخرَج المرضى.
+Wann wird der Patient entlassen?|When is the patient discharged?|متى يُخرَج المريض؟
+Die Werte werden eingetragen.|The values are entered.|تُدخَل القيم.
+Das System wird aktualisiert.|The system is updated.|يُحدَّث النظام.
+Der Befund wird von der Ärztin geschrieben.|The report is written by the doctor.|تُكتب النتيجة بواسطة الطبيبة.|The doer comes with "von".|الفاعل يُذكر بعد von.
+Die Tabletten werden dreimal am Tag gegeben.|The tablets are given three times a day.|تُعطى الأقراص ثلاث مرات في اليوم.`,
+{noteAr:`المبني للمجهول يقول ما يحدث للشيء، لا من يفعله. في المضارع: werden في المكان الثاني واسم المفعول في آخر الجملة. Die Akte wird geöffnet.
+ويمكن ذكر من يفعل الفعل بـ von: Der Befund wird von der Ärztin geschrieben.
+تستخدم التقارير وإجراءات المستشفى المبني للمجهول كثيرًا، لأن الحدث أهم من الشخص.`}),
+P('a2-ward','A2','health','The ward day: Visite, Übergabe, Dienstplan',
+`The working day on a ward. "Visite" is the doctors' round, "Übergabe" is the handover between shifts, "Dienstplan" is the roster, "Dienst" is a shift or being on duty.
+Useful verbs: aufnehmen (admit), entlassen (discharge), verlegen (move to another ward), eintragen (enter into the record), dokumentieren (document).`,
+`die Visite|the doctors' ward round|الجولة الطبية
+die Übergabe|the handover between shifts|تسليم المناوبة
+die Schicht|the shift|المناوبة
+der Dienstplan|the duty roster|جدول المناوبات
+Ich arbeite in der Frühschicht.|I work the early shift.|أعمل في المناوبة الصباحية.
+Die Übergabe ist um sieben Uhr.|The handover is at seven o'clock.|تسليم المناوبة في السابعة.
+Bei der Visite gehen die Ärzte von Zimmer zu Zimmer.|During the ward round the doctors go from room to room.|في الجولة الطبية ينتقل الأطباء من غرفة إلى غرفة.
+Ich trage die Werte in die Akte ein.|I enter the values in the record.|أُدخل القيم في الملف.
+Der Patient wird auf Station drei verlegt.|The patient is moved to ward three.|يُنقل المريض إلى القسم الثالث.
+Wir nehmen heute zwei Patienten auf.|We are admitting two patients today.|نقبل اليوم مريضين.
+Bitte dokumentieren Sie alles.|Please document everything.|وثّق كل شيء من فضلك.
+Der Arzt braucht den Befund vor der Visite.|The doctor needs the report before the ward round.|يحتاج الطبيب النتيجة قبل الجولة.
+Die Schwester misst Fieber und Blutdruck.|The nurse measures temperature and blood pressure.|الممرضة تقيس الحرارة وضغط الدم.
+Ich habe die Übergabe für heute Abend vorbereitet.|I have prepared the handover for this evening.|أعددت تسليم المناوبة لهذا المساء.
+Am Wochenende habe ich keinen Dienst.|At the weekend I am not on duty.|في عطلة نهاية الأسبوع ليس لدي مناوبة.
+Der Patient klagt über Schmerzen.|The patient complains of pain.|المريض يشكو من الألم.
+Die Entlassung ist für morgen geplant.|The discharge is planned for tomorrow.|الخروج مخطط له غدًا.
+Ich rufe die Station an.|I call the ward.|أتصل بالقسم.
+Können Sie mir den Dienstplan für nächste Woche schicken?|Can you send me next week's roster?|هل يمكنك إرسال جدول المناوبات للأسبوع القادم؟`,
+{noteAr:`يوم العمل في القسم. Visite هي جولة الأطباء، وÜbergabe هي تسليم المناوبة، وDienstplan جدول المناوبات، وDienst مناوبة أو خدمة.
+وأفعال مفيدة: aufnehmen يقبل المريض، وentlassen يخرجه، وverlegen ينقله إلى قسم آخر، وeintragen يُدخل في السجل، وdokumentieren يوثّق.`})
+];
 const REST=[
 {id:'a2a',lvl:'A2',trk:'core',t:'The past: Perfekt',note:'Everyday past = haben or sein (conjugated, position 2) + Partizip II at the very end. Verbs of movement or change of state use sein: ich bin gefahren. Most others use haben: ich habe gearbeitet.',items:[
 ['Gestern habe ich lange gearbeitet.','Yesterday I worked for a long time.'],['Am Wochenende bin ich nach Kairo gefahren.','At the weekend I went to Cairo.'],['Ich habe einen Termin gemacht.','I made an appointment.'],['Haben Sie schon gegessen?','Have you eaten yet?'],['Wir sind gestern ins Kino gegangen.','We went to the cinema yesterday.'],['Ich habe drei Jahre Deutsch gelernt.','I have studied German for three years.'],['Er hat mich gestern angerufen.','He called me yesterday.']]},
@@ -1290,7 +1380,7 @@ const REST=[
 {id:'b2h1',lvl:'B2',trk:'health',t:'Health IT and data in professional German',note:'Technical German is dense: long noun phrases and the passive. Break each sentence at its verb and its nouns to read it. Interoperabilität, Datenschutz and Routinedaten are core terms for hospital IT roles.',items:[
 ['Die Einführung der elektronischen Patientenakte erfordert eine sorgfältige Schulung des Personals.','Introducing the electronic patient record requires careful training of the staff.'],['Die Interoperabilität zwischen den Systemen ist eine zentrale Herausforderung.','Interoperability between the systems is a central challenge.'],['Die Auswertung der Routinedaten ermöglicht eine bessere Steuerung der Ressourcen.','Analysing routine data enables better control of resources.'],['Datenschutzrechtlich ist die Weitergabe nur mit Einwilligung zulässig.','Under data protection law, passing it on is only permitted with consent.'],['Die Qualitätssicherung stützt sich auf standardisierte Kennzahlen.','Quality assurance relies on standardised indicators.'],['Wir haben die Abläufe in der Notaufnahme analysiert und Engpässe identifiziert.','We analysed the processes in the emergency department and identified bottlenecks.']]}
 ]
-const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...REST];
+const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...A2H,...REST];
 const UNITS=ALL.filter(u=>u.items.every(i=>i[3]));const PENDING=ALL.filter(u=>!u.items.every(i=>i[3]));
 
 const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',flame:'<path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-8-2 2-2 3-3 3 0-3-1-6-4-8 0 4-4 6-4 12 0 4 3 8 7 8z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',turtle:'<path d="M3 15c0-5 4-8 9-8s9 3 9 8zM3 15h18M8 18v2M16 18v2"/>',play:'<path d="M7 4l13 8-13 8z"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6"/><path d="M20 4v14h-6"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>'};
@@ -1434,6 +1524,10 @@ const bi=(en,ar)=>`<span class="ar bi-ar" dir="rtl" lang="ar">${arH(ar)}</span><
 I18N.sentences=['sentences','جملة','Sätze'];I18N.know=['I know this','أعرف هذا','Kenne ich schon'];
 I18N.heardL=['heard','سُمع','gehört'];I18N.notHeard=['not heard','لم يُسمع','nicht gehört'];I18N.nextU=['Next','التالي','Weiter'];
 
+// a count of sentences: Arabic first, English beneath, no dot separators
+function cntLine(n){const m=uiMode();if(m==='de')return n+' Sätze';return `<bdi>${n}</bdi> <span dir="rtl" lang="ar">جملة</span><i class="en2i">sentences</i>`}
+function arOnly(t){return `<span dir="rtl" lang="ar">${arH(t)}</span>`}
+
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const NOUNS=new Set();UNITS.forEach(u=>u.items.forEach(it=>it[0].split(/,\s*/).forEach(p=>{const m=p.match(/^(der|die|das)\s+(\p{Lu}[\p{L}-]+)/u);if(m)NOUNS.add(m[2])})));
 let L=null,rec=null,route='home',trk='core';
@@ -1464,7 +1558,7 @@ function pathView(){let h=`<div class="seg"><button data-t="core" class="${trk==
 if(trk==='core'&&levelProg('F').d<levelProg('F').t)h+=`<div class="card" style="margin-bottom:6px">${bi('Starting from zero? Start with Stage 0, then the Foundations, in order. Already know a unit? Use "I know this" to skip it.','تبدأ من الصفر؟ ابدأ بالمرحلة صفر ثم الأساسيات بالترتيب. تعرف وحدة بالفعل؟ استخدم «أعرف هذا» لتخطيها.')}</div>`;
 if(trk==='health')h+=`<div class="card" style="margin-bottom:6px">${bi('Health track. Vocabulary and sentences you will meet in a German hospital or at a health-IT employer. It starts at A1 and runs alongside the core path. Do Stage 0 and the Foundations in Core first.','مسار الصحة: مفردات وجمل ستقابلها في مستشفى ألماني أو عند جهة عمل في تقنية الصحة. يبدأ من A1 ويسير بجانب المسار الأساسي. أنهِ المرحلة صفر والأساسيات في المسار الأساسي أولًا.')}</div>`;
 const cur=nextTarget().u.id;
-LEVELS.forEach(l=>{const us=UNITS.filter(u=>u.lvl===l.id&&u.trk===trk);if(!us.length)return;const p=levelProg(l.id,trk);h+=`<div class="lvhead"><b>${lvName(l.id)}</b><span class="mut sm">${esc(l.sub)}</span></div><div class="bar"><i style="width:${p.t?p.d/p.t*100:0}%"></i></div><div class="sm mut">${p.d} / ${p.t} ${tx('sentences')}</div><div class="path">${us.map((u,k)=>{const d=unitDone(u.id),n=u.items.length;return`<button class="node ${d===n?'done':''} ${u.id===cur?'cur':''}" data-u="${u.id}" style="animation-delay:${k*60}ms">${ringSVG(d/n,52,6,'url(#g)',d===n?'✓':d,'')}<div><div class="t">${esc(u.t)}</div><div class="s">${n} ${tx('sentences')}${u.trk==='health'?' · '+tx('health'):''}</div></div>${d<n?`<span class="skipb" data-k="${u.id}">${tx('know')}</span>`:''}</button>`}).join('')}</div>`});
+LEVELS.forEach(l=>{const us=UNITS.filter(u=>u.lvl===l.id&&u.trk===trk);if(!us.length)return;const p=levelProg(l.id,trk);h+=`<div class="lvhead"><b>${lvName(l.id)}</b><span class="mut sm">${esc(l.sub)}</span></div><div class="bar"><i style="width:${p.t?p.d/p.t*100:0}%"></i></div><div class="sm mut">${cntLine(p.d+' / '+p.t)}</div><div class="path">${us.map((u,k)=>{const d=unitDone(u.id),n=u.items.length;return`<button class="node ${d===n?'done':''} ${u.id===cur?'cur':''}" data-u="${u.id}" style="animation-delay:${k*60}ms"><div class="nrow">${ringSVG(d/n,52,6,'url(#g)',d===n?'✓':d,'')}<div class="ntx"><div class="t">${esc(u.t)}</div><div class="s">${cntLine(n)}${u.trk==='health'?'<i class="tagh">'+arOnly('الصحة')+'</i>':''}</div></div></div>${d<n?`<span class="skipb" data-k="${u.id}">${tx('know')}</span>`:''}</button>`}).join('')}</div>`});
 const pend=PENDING.filter(u=>u.trk===trk).length;h+=`<div class="card" style="margin-top:22px">${bi('Still being built. Only units that are checked and have Arabic explanations are shown. '+(trk==='core'?'Stage 0 and A1 come first, then A2, B1 and B2.':'The health track starts at A1 and grows with the core path.')+' '+pend+' more units are in preparation and are not shown yet.','ما زال البناء مستمرًا. لا تظهر هنا إلا الوحدات التي روجعت وفيها شرح بالعربية. '+(trk==='core'?'تأتي المرحلة صفر وA1 أولًا، ثم A2 وB1 وB2.':'يبدأ مسار الصحة من A1 وينمو مع المسار الأساسي.')+' هناك '+pend+' وحدات أخرى قيد الإعداد ولم تظهر بعد.')}</div>`;
 return h}
 // ---------- LOOP ----------

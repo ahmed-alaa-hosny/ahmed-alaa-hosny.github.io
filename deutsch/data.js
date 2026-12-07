@@ -1518,6 +1518,102 @@ Das Ticket ist noch offen.|The ticket is still open.|التذكرة ما زال�
 {noteAr:`كلمات مشروع تقنية المعلومات في المستشفى: منظومة الأنظمة، والربط بنظام آخر، وبيئة الاختبار، والاعتماد، والتشغيل الفعلي، ومدة التوقف، والنسخ الاحتياطي.
 وDie Anbindung هي الربط أو التكامل. وDer Produktivbetrieb هو التشغيل الفعلي. وDie Freigabe هي الاعتماد الذي يسمح للتغيير بالانتقال إلى التشغيل.`})
 ];
+const B2U=[
+P('b2-konjunktiv','B2','core','Konjunktiv II: would, could, if only',
+`Konjunktiv II makes a request polite and a situation hypothetical. Forms: hätte, wäre, könnte, müsste, dürfte, würde + infinitive.
+"Wenn ich Zeit hätte, würde ich mehr üben." (If I had time, I would practise more.) "An Ihrer Stelle würde ich ..." (If I were you, I would ...).
+For politeness the short forms are normal in speech: Könnten Sie ...? Wäre es möglich ...? Ich hätte eine Frage.`,
+`Wenn ich Zeit hätte, würde ich mehr lernen.|If I had time, I would study more.|لو كان لدي وقت لتعلمت أكثر.
+Ich hätte gern einen Termin.|I would like an appointment.|أريد موعدًا من فضلك.
+Könnten Sie mir bitte helfen?|Could you help me, please?|هل يمكنك مساعدتي من فضلك؟
+Wäre es möglich, den Termin zu verschieben?|Would it be possible to postpone the appointment?|هل سيكون ممكنًا تأجيل الموعد؟
+Ich würde vorschlagen, dass wir das später besprechen.|I would suggest that we discuss that later.|أقترح أن نناقش ذلك لاحقًا.
+An Ihrer Stelle würde ich zum Arzt gehen.|If I were you I would go to the doctor.|لو كنت مكانك لذهبت إلى الطبيب.
+Es wäre besser, wenn wir früher anfangen würden.|It would be better if we started earlier.|سيكون أفضل لو بدأنا أبكر.
+Ich müsste die Unterlagen noch prüfen.|I would still have to check the documents.|سأحتاج إلى مراجعة المستندات.
+Dürfte ich Sie etwas fragen?|Might I ask you something?|هل يُسمح لي بأن أسألك شيئًا؟
+Ich hätte eine Frage.|I have a question (polite).|لدي سؤال.
+Wenn das System stabil wäre, gäbe es weniger Störungen.|If the system were stable, there would be fewer faults.|لو كان النظام مستقرًا لكانت الأعطال أقل.
+Wir sollten das im Team besprechen.|We should discuss that in the team.|علينا مناقشة ذلك في الفريق.
+Könnten Sie das bitte wiederholen?|Could you repeat that, please?|هل يمكنك إعادة ذلك من فضلك؟
+Ich würde lieber telefonieren.|I would prefer to talk on the phone.|أفضّل التحدث هاتفيًا.`,
+{th:1,tbl:[['','haben','sein','können','müssen'],['ich','hätte','wäre','könnte','müsste'],['du','hättest','wärst','könntest','müsstest'],['er/sie/es','hätte','wäre','könnte','müsste'],['wir','hätten','wären','könnten','müssten'],['ihr','hättet','wärt','könntet','müsstet'],['sie/Sie','hätten','wären','könnten','müssten']],noteAr:`صيغة Konjunktiv II تجعل الطلب مؤدبًا والموقف افتراضيًا. وصيغها: hätte وwäre وkönnte وmüsste وdürfte وwürde مع المصدر.
+Wenn ich Zeit hätte, würde ich mehr üben (لو كان لدي وقت لتدربت أكثر). وAn Ihrer Stelle würde ich ... (لو كنت مكانك لفعلت ...).
+وللتأدب تُستخدم الصيغ القصيرة عادة في الكلام: Könnten Sie ...؟ وWäre es möglich ...؟ وIch hätte eine Frage.`}),
+P('b2-opinion','B2','core','Opinion and argument',
+`Putting a view across and disagreeing without heat. Frames: meiner Meinung nach, aus meiner Sicht, ich bin der Ansicht, dass; einerseits ... andererseits; zwar ... aber; es kommt darauf an.
+Disagreeing politely: "Da muss ich Ihnen widersprechen" or the softer "Das sehe ich etwas anders".`,
+`Meiner Meinung nach ist das sinnvoll.|In my opinion that makes sense.|في رأيي هذا منطقي.
+Ich bin der Ansicht, dass wir mehr Zeit brauchen.|I am of the view that we need more time.|أرى أننا نحتاج وقتًا أكثر.
+Einerseits ist es teuer, andererseits spart es Zeit.|On the one hand it is expensive, on the other it saves time.|من ناحية هو غالٍ، ومن ناحية أخرى يوفر الوقت.
+Ich stimme Ihnen zu.|I agree with you.|أتفق معك.
+Da muss ich Ihnen widersprechen.|There I have to disagree with you.|هنا يجب أن أعترض عليك.
+Das sehe ich etwas anders.|I see that a little differently.|أرى ذلك بشكل مختلف قليلًا.
+Es kommt darauf an, wie viel Zeit wir haben.|It depends on how much time we have.|يعتمد على الوقت المتاح لدينا.
+Aus meiner Sicht ist das Risiko zu hoch.|From my point of view the risk is too high.|من وجهة نظري المخاطرة عالية جدًا.
+Ein wichtiger Punkt ist der Datenschutz.|An important point is data protection.|نقطة مهمة هي حماية البيانات.
+Deshalb schlage ich vor, dass wir einen Test machen.|Therefore I suggest that we run a test.|لذلك أقترح أن نجري اختبارًا.
+Trotzdem sollten wir das prüfen.|Nevertheless we should check that.|مع ذلك يجب أن نتحقق من ذلك.
+Zwar ist die Lösung schnell, aber sie ist nicht sicher.|The solution is fast, but it is not secure.|الحل سريع لكنه غير آمن.
+Zusammenfassend lässt sich sagen, dass das Projekt gut läuft.|In summary it can be said that the project is going well.|خلاصة القول إن المشروع يسير جيدًا.
+Ich bin mir nicht sicher, ob das stimmt.|I am not sure whether that is right.|لست متأكدًا من صحة ذلك.`,
+{noteAr:`كيف تعرض رأيك وتختلف مع غيرك دون حدة. صيغ مفيدة: meiner Meinung nach وaus meiner Sicht وich bin der Ansicht, dass، وeinerseits ... andererseits، وzwar ... aber، وes kommt darauf an.
+وللاعتراض بأدب: Da muss ich Ihnen widersprechen، أو الألطف منها Das sehe ich etwas anders.`}),
+P('b2-presentation','B2','core','Reports and presentations',
+`Structuring a short presentation in German and describing figures. Useful: die Folie (slide), die Grafik (chart), um ... Prozent steigen/sinken, im Vergleich zu, der Trend, der Ausblick (outlook).
+Open with what you will cover, close with a summary and an invitation for questions.`,
+`Ich möchte Ihnen heute das Projekt vorstellen.|I would like to present the project to you today.|أود أن أقدّم لكم المشروع اليوم.
+Zuerst erkläre ich das Ziel, danach die Ergebnisse.|First I will explain the goal, then the results.|أولًا أشرح الهدف، ثم النتائج.
+Die Folie zeigt die wichtigsten Zahlen.|The slide shows the key figures.|تعرض الشريحة أهم الأرقام.
+Die Zahl der Störungen ist um zwanzig Prozent gesunken.|The number of faults has fallen by twenty percent.|انخفض عدد الأعطال بنسبة عشرين في المئة.
+Im Vergleich zum Vorjahr hat sich die Ausfallzeit halbiert.|Compared with last year the downtime has halved.|مقارنة بالعام الماضي انخفضت مدة التوقف إلى النصف.
+Wie Sie sehen, ist der Trend positiv.|As you can see, the trend is positive.|كما ترون، الاتجاه إيجابي.
+Das Ergebnis ist besser als erwartet.|The result is better than expected.|النتيجة أفضل من المتوقع.
+Anschließend zeige ich den Zeitplan.|After that I will show the schedule.|بعد ذلك أعرض الجدول الزمني.
+Zum Schluss fasse ich die wichtigsten Punkte zusammen.|Finally I will summarise the key points.|في الختام ألخّص أهم النقاط.
+Haben Sie bis hierhin Fragen?|Do you have questions so far?|هل لديكم أسئلة حتى الآن؟
+Vielen Dank für Ihre Aufmerksamkeit.|Thank you for your attention.|شكرًا على انتباهكم.
+Gibt es noch Anmerkungen?|Are there any comments?|هل هناك ملاحظات أخرى؟`,
+{noteAr:`كيف تبني عرضًا قصيرًا بالألمانية وتصف الأرقام. كلمات مفيدة: die Folie الشريحة، وdie Grafik الرسم البياني، وum ... Prozent steigen/sinken يزيد أو ينقص بنسبة، وim Vergleich zu بالمقارنة مع، وder Trend الاتجاه، وder Ausblick التوقعات.
+وابدأ بما ستتناوله، واختم بملخص ودعوة للأسئلة.`}),
+P('b2-healthit','B2','health','The health-IT interview at B2',
+`Answering at length in a German health-IT interview: your experience, how you gather requirements, how you handle interfaces and data protection, and how you deal with resistance from clinical departments.
+Useful verbs: erheben (gather), koordinieren, priorisieren, begleiten (support a process), überzeugen (convince).`,
+`Ich habe drei Jahre Erfahrung in der Anwendungsbetreuung im Krankenhaus.|I have three years of experience in application support in a hospital.|لدي ثلاث سنوات خبرة في دعم التطبيقات في مستشفى.
+Ich habe Anforderungen mit den Fachabteilungen erhoben.|I gathered requirements together with the clinical departments.|جمعت المتطلبات مع الأقسام الطبية.
+Ich koordiniere die Schnittstellen zwischen Labor und Krankenhausinformationssystem.|I coordinate the interfaces between the laboratory and the hospital information system.|أنسّق الواجهات بين المختبر ونظام معلومات المستشفى.
+Datenschutz und Berechtigungskonzepte sind mir vertraut.|I am familiar with data protection and permission concepts.|حماية البيانات وأنظمة الصلاحيات مألوفة لي.
+In meinem letzten Projekt habe ich die Testphase geleitet.|In my last project I led the testing phase.|في مشروعي الأخير قدت مرحلة الاختبار.
+Ich arbeite eng mit Ärzten und Pflegekräften zusammen.|I work closely with doctors and nursing staff.|أعمل بشكل وثيق مع الأطباء وفريق التمريض.
+Bei Störungen im Produktivbetrieb priorisiere ich nach Auswirkung.|During live faults I prioritise by impact.|عند الأعطال في التشغيل الفعلي أرتب الأولويات حسب التأثير.
+Ich würde zuerst die Anforderungen klären und dann die Lösung planen.|I would first clarify the requirements and then plan the solution.|سأوضح المتطلبات أولًا ثم أخطط الحل.
+Wie gehen Sie mit Widerstand in den Fachabteilungen um?|How do you deal with resistance in the clinical departments?|كيف تتعامل مع المقاومة في الأقسام الطبية؟
+Ich höre zu, erkläre den Nutzen und biete eine Schulung an.|I listen, explain the benefit and offer training.|أستمع وأشرح الفائدة وأعرض تدريبًا.
+Ich lege Wert auf saubere Dokumentation.|I value clean documentation.|أُولي أهمية للتوثيق الجيد.
+Ich bin es gewohnt, unter Zeitdruck zu arbeiten.|I am used to working under pressure.|أنا معتاد على العمل تحت ضغط الوقت.`,
+{noteAr:`كيف تجيب بإسهاب في مقابلة عمل ألمانية في مجال تقنية الصحة: خبرتك، وكيف تجمع المتطلبات، وكيف تتعامل مع الواجهات وحماية البيانات، وكيف تتعامل مع مقاومة الأقسام الطبية.
+وأفعال مفيدة: erheben يجمع، وkoordinieren ينسّق، وpriorisieren يرتب الأولويات، وbegleiten يرافق، وüberzeugen يقنع.`}),
+P('b2-formal','B2','core','Formal written German',
+`The register of official letters and notices: nominal style, fixed formulas, and the passive. "Wir bitten um ..." instead of "Bitte ...", "Die Unterlagen liegen uns vor" instead of "Wir haben die Unterlagen".
+These formulas are worth recognising even if you write more simply yourself: that is how German offices and insurers write to you.`,
+`Bezug nehmend auf Ihr Schreiben vom dritten Mai teilen wir Ihnen Folgendes mit.|With reference to your letter of the third of May we inform you of the following.|بالرجوع إلى خطابكم بتاريخ الثالث من مايو نبلغكم بما يلي.
+Hiermit bestätigen wir, dass der Termin verschoben wurde.|We hereby confirm that the appointment has been postponed.|نؤكد بموجب هذا أن الموعد قد أُجّل.
+Wir bitten um eine kurze Rückmeldung.|We ask for a short reply.|نرجو ردًا قصيرًا.
+Die Unterlagen liegen uns vor.|We have received the documents.|وصلتنا المستندات.
+Zum besseren Verständnis finden Sie anbei eine Übersicht.|For a better understanding you will find an overview attached.|للفهم الأفضل تجدون مرفقًا نظرة عامة.
+Wir weisen darauf hin, dass die Frist am Freitag endet.|We point out that the deadline ends on Friday.|نشير إلى أن الموعد النهائي ينتهي يوم الجمعة.
+Ich darf Sie daran erinnern, dass die Zahlung noch offen ist.|May I remind you that the payment is still outstanding.|اسمح لي أن أذكّرك بأن الدفعة ما زالت مستحقة.
+Aus organisatorischen Gründen muss der Termin verschoben werden.|For organisational reasons the appointment must be postponed.|لأسباب تنظيمية يجب تأجيل الموعد.
+Für Ihr Verständnis danken wir Ihnen.|We thank you for your understanding.|نشكركم على تفهمكم.
+Es ist uns nicht möglich, den Termin zu halten.|It is not possible for us to keep the appointment.|لا يمكننا الالتزام بالموعد.
+Selbstverständlich stehen wir Ihnen zur Verfügung.|Of course we are at your disposal.|بالطبع نضع أنفسنا في خدمتكم.
+Wir bitten um Entschuldigung für die Unannehmlichkeiten.|We apologise for the inconvenience.|نعتذر عن الإزعاج.
+Die Angelegenheit wurde geprüft.|The matter has been reviewed.|تمت مراجعة الأمر.
+Wir werden uns zeitnah bei Ihnen melden.|We will get back to you promptly.|سنتواصل معكم قريبًا.
+Mit besten Grüßen|Best regards|مع أطيب التحيات`,
+{noteAr:`أسلوب الخطابات والإشعارات الرسمية: أسلوب اسمي وصيغ ثابتة ومبني للمجهول. Wir bitten um ... بدل Bitte ...، وDie Unterlagen liegen uns vor بدل Wir haben die Unterlagen.
+وهذه الصيغ تستحق أن تُعرف حتى لو كتبت بأسلوب أبسط، لأنها الطريقة التي تكتب بها المكاتب وشركات التأمين إليك.`})
+];
 const REST=[
 {id:'a2a',lvl:'A2',trk:'core',t:'The past: Perfekt',note:'Everyday past = haben or sein (conjugated, position 2) + Partizip II at the very end. Verbs of movement or change of state use sein: ich bin gefahren. Most others use haben: ich habe gearbeitet.',items:[
 ['Gestern habe ich lange gearbeitet.','Yesterday I worked for a long time.'],['Am Wochenende bin ich nach Kairo gefahren.','At the weekend I went to Cairo.'],['Ich habe einen Termin gemacht.','I made an appointment.'],['Haben Sie schon gegessen?','Have you eaten yet?'],['Wir sind gestern ins Kino gegangen.','We went to the cinema yesterday.'],['Ich habe drei Jahre Deutsch gelernt.','I have studied German for three years.'],['Er hat mich gestern angerufen.','He called me yesterday.']]},
@@ -1550,5 +1646,5 @@ const REST=[
 {id:'b2h1',lvl:'B2',trk:'health',t:'Health IT and data in professional German',note:'Technical German is dense: long noun phrases and the passive. Break each sentence at its verb and its nouns to read it. Interoperabilität, Datenschutz and Routinedaten are core terms for hospital IT roles.',items:[
 ['Die Einführung der elektronischen Patientenakte erfordert eine sorgfältige Schulung des Personals.','Introducing the electronic patient record requires careful training of the staff.'],['Die Interoperabilität zwischen den Systemen ist eine zentrale Herausforderung.','Interoperability between the systems is a central challenge.'],['Die Auswertung der Routinedaten ermöglicht eine bessere Steuerung der Ressourcen.','Analysing routine data enables better control of resources.'],['Datenschutzrechtlich ist die Weitergabe nur mit Einwilligung zulässig.','Under data protection law, passing it on is only permitted with consent.'],['Die Qualitätssicherung stützt sich auf standardisierte Kennzahlen.','Quality assurance relies on standardised indicators.'],['Wir haben die Abläufe in der Notaufnahme analysiert und Engpässe identifiziert.','We analysed the processes in the emergency department and identified bottlenecks.']]}
 ]
-const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...A2H,...A2B,...A2C,...B1U,...B1V,...B1W,...REST];
+const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...A2H,...A2B,...A2C,...B1U,...B1V,...B1W,...B2U,...REST];
 const UNITS=ALL.filter(u=>u.items.every(i=>i[3]));const PENDING=ALL.filter(u=>!u.items.every(i=>i[3]));

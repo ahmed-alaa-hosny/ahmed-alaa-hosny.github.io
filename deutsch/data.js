@@ -470,7 +470,7 @@ das Medikament|the medicine|الدواء|-ment is das.|النهاية -ment هي
 -ung و-heit و-keit و-schaft و-ion: دائماً die.
 -er لشخص مذكر: غالباً der.
 -chen و-lein: دائماً das.
--ment: das.
+-ment: غالباً das.
 أيام الأسبوع والأشهر والفصول: دائماً der.`}),
 P('a1-plural','A1','core','The plural: die Mehrzahl',
 `The plural article is always die. The noun itself changes in one of five ways: add -e (Tag, Tage), add -er (Kind, Kinder), add -n or -en (Frau, Frauen), add -s (Auto, Autos), or no ending. Many also add an umlaut: Apfel, Äpfel. There is no reliable rule, so learn the plural together with the noun, as dictionaries show it.`,
@@ -1102,7 +1102,7 @@ Ich dokumentiere die Aufnahme im System.|I document the admission in the system.
 Der Befund ist noch nicht da.|The report is not there yet.|النتيجة لم تصل بعد.
 Bitte schicken Sie den Befund an die Station.|Please send the report to the ward.|أرسل النتيجة إلى القسم من فضلك.
 Die Datenbank wird jede Nacht gesichert.|The database is backed up every night.|تُؤخذ نسخة احتياطية من قاعدة البيانات كل ليلة.`,
-{noteAr:`كلمات تقابلها في قسم تقنية المعلومات في مستشفى ألماني. معظم الأسماء مؤنثة إذا انتهت بـ -ung أو -heit أو -keit أو -schaft أو -tät أو -tion، وكل هذه مؤنثة: die Aufnahme، die Entlassung، die Berechtigung، die Datenbank.
+{noteAr:`كلمات تقابلها في قسم تقنية المعلومات في مستشفى ألماني. النهايات -ung و-heit و-keit و-schaft و-tät و-tion تجعل الاسم مؤنثاً دائماً. ومن الأمثلة: die Aufnahme، die Entlassung، die Berechtigung، die Datenbank.
 وder Zugang تعني الوصول إلى نظام، وتعني أيضًا خط الوريد. وdie Schnittstelle هي الواجهة بين نظامين.
 حماية البيانات (der Datenschutz) والسرية (die Schweigepflicht) صارمتان في ألمانيا: لا تكتب أسماء المرضى في أي مكان لا يجب أن تكون فيه.`}),
 P('a2-passive','A2','health','The passive: what is done, not who does it',

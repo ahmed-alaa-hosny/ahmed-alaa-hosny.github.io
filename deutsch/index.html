@@ -180,6 +180,8 @@ h1 .gt,h1 .nm{display:block}h1 .nm{margin-top:2px}
 .note .bi-ar,.banner .bi-ar{color:#d8e6ff}
 .modal .card{max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .lesson .tb{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.lesson .tb td,.lesson .tb th{padding:6px 7px;font-size:13px;white-space:nowrap}
+
+body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:150px;background:linear-gradient(to top,#050b1d 25%,rgba(5,11,29,0));pointer-events:none;z-index:5}nav.dock{z-index:10}
 </style></head><body><div class="aurora"><i></i><i></i><i></i></div><div class="app" id="app"></div><nav class="dock"></nav><canvas id="fx"></canvas><script>const LEVELS=[
 {id:'S0',name:'Stage 0',sub:'First words and everyday basics: greet, order a coffee, numbers, time'},
 {id:'F',name:'Foundations',sub:'Sounds, letters, numbers, greetings, sentence order, articles'},
@@ -489,16 +491,28 @@ Der Berg ist hoch.|The mountain is high.|الجبل عالٍ.|Berg ends like "be
 Der Bus ist da.|The bus is here.|الحافلة هنا.|r in "der" is soft and short, like "dea".|r في der خفيفة وقصيرة جداً.
 Wir sind hier, und er ist dort.|We are here, and he is there.|نحن هنا وهو هناك.|Practise the soft r in wir, hier, er.|تدرّب على الراء الخفيفة في wir وhier وer.`,
 {noteAr:`في آخر المقطع تُنطق b وd وg مثل p وt وk. تُسمى هذه الظاهرة die Auslautverhärtung (القسوة النهائية). تكتب Tag بحرف g لكنك تقول «تاك». والراء في آخر الكلمة خفيفة جداً، تكاد تكون فتحة قصيرة.`}),
-P('f5','F','core','Numbers 0 to 100',
-`Numbers above 20 are said backwards: 21 is einundzwanzig, "one-and-twenty". You will need numbers for times, prices, dates and phone numbers.`,
-`null, eins, zwei, drei|0, 1, 2, 3|صفر، واحد، اثنان، ثلاثة
-vier, fünf, sechs, sieben|4, 5, 6, 7|أربعة، خمسة، ستة، سبعة|sechs is said "zeks": chs sounds like x.|sechs تُنطق «زكس»: chs تُنطق مثل x.
-acht, neun, zehn, elf, zwölf|8, 9, 10, 11, 12|ثمانية، تسعة، عشرة، أحد عشر، اثنا عشر
-dreizehn, vierzehn, fünfzehn, sechzehn|13, 14, 15, 16|ثلاثة عشر، أربعة عشر، خمسة عشر، ستة عشر|sechzehn drops the s of sechs.|في sechzehn يسقط حرف s من sechs.
-siebzehn, achtzehn, neunzehn, zwanzig|17, 18, 19, 20|سبعة عشر، ثمانية عشر، تسعة عشر، عشرون
-einundzwanzig, zweiundzwanzig, dreiundzwanzig|21, 22, 23|واحد وعشرون، اثنان وعشرون، ثلاثة وعشرون|Same order as Arabic: units first, then tens.|الترتيب نفسه كالعربية: الآحاد أولاً ثم العشرات.
-dreißig, vierzig, fünfzig, hundert|30, 40, 50, 100|ثلاثون، أربعون، خمسون، مئة`,
-{noteAr:`الأعداد فوق العشرين تُقال بترتيب الآحاد ثم العشرات، تماماً كما في العربية: واحد وعشرون = einundzwanzig. ستحتاج الأعداد للوقت والأسعار والتواريخ وأرقام الهاتف.`}),
+P('f5','F','core','Numbers above 20, and zero',
+`Stage 0 taught 1 to 20 and the tens. Above 20 the units come first, then "und", then the tens: 21 is einundzwanzig, "one-and-twenty". It is one long word. Same order as in Arabic.
+Big numbers: hundert (100), tausend (1000). You will need numbers for prices, dates, years and phone numbers.`,
+`null|zero (0)|صفر (0)
+einundzwanzig|twenty-one (21)|واحد وعشرون (21)|Units first: ein + und + zwanzig.|الآحاد أولًا: ein + und + zwanzig.
+zweiundzwanzig|twenty-two (22)|اثنان وعشرون (22)
+dreiundzwanzig|twenty-three (23)|ثلاثة وعشرون (23)
+fünfundzwanzig|twenty-five (25)|خمسة وعشرون (25)
+neunundzwanzig|twenty-nine (29)|تسعة وعشرون (29)
+vierunddreißig|thirty-four (34)|أربعة وثلاثون (34)|Keep the ß from dreißig.|يبقى حرف ß من dreißig.
+fünfundvierzig|forty-five (45)|خمسة وأربعون (45)
+sechsundfünfzig|fifty-six (56)|ستة وخمسون (56)
+siebenundsechzig|sixty-seven (67)|سبعة وستون (67)
+achtundsiebzig|seventy-eight (78)|ثمانية وسبعون (78)
+neunundachtzig|eighty-nine (89)|تسعة وثمانون (89)
+neunundneunzig|ninety-nine (99)|تسعة وتسعون (99)
+zweihundert|two hundred (200)|مئتان (200)
+tausend|one thousand (1000)|ألف (1000)
+Das kostet fünfundzwanzig Euro.|That costs twenty-five euros.|هذا يكلّف خمسة وعشرين يورو.
+Ich bin vierunddreißig Jahre alt.|I am thirty-four years old.|عمري أربعة وثلاثون عامًا.
+Die Station hat achtundvierzig Betten.|The ward has forty-eight beds.|القسم فيه ثمانية وأربعون سريرًا.`,
+{noteAr:`في الألمانية يأتي الأحاد أولًا ثم «und» ثم العشرات، تمامًا كما في العربية: واحد وعشرون = einundzwanzig. وتُكتب كلمة واحدة طويلة. تعلّمت في المرحلة صفر الأعداد من 1 إلى 20 والعشرات. وهنا: الصفر (null) وما فوق العشرين، وhundert (مئة) وtausend (ألف).`}),
 P('f7','F','core','Basic sentence order',
 `The conjugated verb is always in second position in a statement. A yes/no question starts with the verb. With a modal verb (können, müssen, möchten) the second verb goes to the end as an infinitive.`,
 `Ich lerne Deutsch.|I am learning German.|أتعلم الألمانية.|Subject, verb, rest. Verb in position 2.|الفاعل ثم الفعل ثم الباقي. الفعل في الموضع الثاني.
@@ -917,6 +931,196 @@ Der nächste Bus kommt in zehn Minuten.|The next bus comes in ten minutes.|ال�
 {noteAr:`للسؤال عن الطريق: Wo ist ...؟ أو Wie komme ich zum ...؟ وللجواب: links يسار، rechts يمين، geradeaus إلى الأمام.
 zum هي zu + dem: zum Bahnhof، zum Krankenhaus.`})
 ];
+const A1W=[
+P('a1-case','A1','core','Nominative and accusative: der becomes den',
+`The subject of the sentence is in the nominative. The thing that receives the action (the direct object) is in the accusative. Only the masculine changes: der becomes den, ein becomes einen. Die, das, eine, ein stay the same.
+"Der Mann kauft einen Tisch": the man is the subject (der), the table is the object (einen).`,
+`Der Hund ist groß.|The dog is big.|الكلب كبير.|Subject: nominative, so "der".|الفاعل في حالة الرفع، لذلك der.
+Ich sehe den Hund.|I see the dog.|أرى الكلب.|Object: accusative, so "den".|المفعول به في حالة النصب، لذلك den.
+Ich sehe die Frau.|I see the woman.|أرى المرأة.|Feminine does not change.|المؤنث لا يتغيّر.
+Ich sehe das Kind.|I see the child.|أرى الطفل.|Neuter does not change.|المحايد لا يتغيّر.
+Ich kaufe einen Tisch.|I buy a table.|أشتري طاولة.|der Tisch becomes einen Tisch.|der Tisch تصبح einen Tisch.
+Ich kaufe eine Lampe.|I buy a lamp.|أشتري مصباحًا.
+Ich kaufe ein Buch.|I buy a book.|أشتري كتابًا.
+Der Mann kauft einen Apfel.|The man buys an apple.|الرجل يشتري تفاحة.|Der Mann is the subject, einen Apfel the object.|Der Mann هو الفاعل وeinen Apfel هو المفعول به.
+Die Frau liest den Brief.|The woman reads the letter.|المرأة تقرأ الرسالة.
+Ich brauche einen Stift.|I need a pen.|أحتاج إلى قلم.
+Er hat einen Hund.|He has a dog.|عنده كلب.
+Ich trinke den Tee.|I drink the tea.|أشرب الشاي.
+Kennst du den Arzt?|Do you know the doctor?|هل تعرف الطبيب؟
+Ich suche den Schlüssel.|I am looking for the key.|أبحث عن المفتاح.
+Der Schlüssel ist hier.|The key is here.|المفتاح هنا.
+Ich lese eine Zeitung.|I read a newspaper.|أقرأ جريدة.
+Er isst einen Fisch.|He eats a fish.|هو يأكل سمكة.
+Ich nehme den Bus.|I take the bus.|أركب الحافلة.
+Wir besuchen einen Freund.|We visit a friend.|نزور صديقًا.
+Hast du einen Stift?|Do you have a pen?|هل عندك قلم؟
+Er kauft ein Handy.|He buys a mobile phone.|هو يشتري هاتفًا.
+Sie hat eine Wohnung in Berlin.|She has a flat in Berlin.|عندها شقة في برلين.`,
+{th:1,tbl:[['','nominative','accusative'],['masculine','der / ein','den / einen'],['feminine','die / eine','die / eine'],['neuter','das / ein','das / ein'],['plural','die','die']],noteAr:`فاعل الجملة في حالة الرفع (Nominativ). والشيء الذي يقع عليه الفعل (المفعول به) في حالة النصب (Akkusativ). المذكر وحده يتغيّر: der يصبح den، وein يصبح einen. أما die وdas وeine وein فتبقى كما هي.
+Der Mann kauft einen Tisch: الرجل هو الفاعل (der)، والطاولة هي المفعول به (einen).`}),
+P('a1-possessive','A1','core','Possessives: mein, dein, sein, ihr',
+`mein (my), dein (your), sein (his), ihr (her), unser (our), euer (your, plural), ihr (their), Ihr (your, formal). They take the same endings as ein: meine for feminine and plural, meinen for masculine accusative.
+The word depends on the owner: "sein Vater" (his father), "ihre Mutter" (her mother).`,
+`Das ist mein Bruder.|That is my brother.|هذا أخي.
+Das ist meine Schwester.|That is my sister.|هذه أختي.|Feminine: meine.|المؤنث: meine.
+Das ist mein Kind.|That is my child.|هذا طفلي.
+Das sind meine Eltern.|These are my parents.|هؤلاء والداي.|Plural: meine.|الجمع: meine.
+Wie heißt dein Bruder?|What is your brother called?|ما اسم أخيك؟
+Wo wohnt deine Familie?|Where does your family live?|أين تسكن عائلتك؟
+Sein Vater ist Arzt.|His father is a doctor.|أبوه طبيب.|sein = his.|sein تعني «له» للمذكر.
+Ihre Mutter ist Lehrerin.|Her mother is a teacher.|أمها معلمة.|ihr = her.|ihr تعني «لها» للمؤنث.
+Unser Haus ist klein.|Our house is small.|بيتنا صغير.
+Euer Auto ist schön.|Your car is nice. (to several people)|سيارتكم جميلة.
+Ist das Ihr Auto?|Is that your car? (formal)|هل هذه سيارتك؟ (رسمي)
+Ich liebe meine Familie.|I love my family.|أحب عائلتي.
+Ich besuche meinen Bruder.|I visit my brother.|أزور أخي.|Masculine accusative: meinen.|المذكر في النصب: meinen.
+Er besucht seinen Vater.|He visits his father.|هو يزور أباه.
+Sie besucht ihre Mutter.|She visits her mother.|هي تزور أمها.
+Wir besuchen unsere Eltern.|We visit our parents.|نزور والدينا.
+Hast du deinen Schlüssel?|Do you have your key?|هل معك مفتاحك؟
+Das ist mein Handy.|That is my phone.|هذا هاتفي.
+Meine Tasche ist hier.|My bag is here.|حقيبتي هنا.`,
+{noteAr:`الضمائر الملكية: mein (لي)، dein (لك)، sein (له)، ihr (لها)، unser (لنا)، euer (لكم)، ihr (لهم)، Ihr (لحضرتك). وتأخذ نهايات ein نفسها: meine للمؤنث والجمع، وmeinen للمذكر في النصب.
+الكلمة تتبع المالك: sein Vater (أبوه)، ihre Mutter (أمها).`}),
+P('a1-family','A1','core','Family',
+`Learn each family word with its article. die Eltern (parents) and die Geschwister (siblings) exist only in the plural.`,
+`die Familie|the family|العائلة
+der Vater|the father|الأب
+der Sohn|the son|الابن
+die Tochter|the daughter|الابنة
+die Eltern|the parents|الوالدان|Only plural.|تُستخدم في الجمع فقط.
+die Geschwister|the siblings|الإخوة والأخوات|Only plural.|تُستخدم في الجمع فقط.
+der Großvater|the grandfather|الجد
+die Großmutter|the grandmother|الجدة
+der Onkel|the uncle|العم أو الخال
+die Tante|the aunt|العمة أو الخالة
+Ich habe zwei Geschwister.|I have two siblings.|عندي أخوان (أخ وأخت أو أخوان).
+Wie viele Geschwister hast du?|How many siblings do you have?|كم أخًا وأختًا عندك؟
+Mein Vater ist Ingenieur.|My father is an engineer.|أبي مهندس.
+Meine Mutter arbeitet als Lehrerin.|My mother works as a teacher.|أمي تعمل معلمة.
+Ich bin verheiratet.|I am married.|أنا متزوج.
+Ich bin ledig.|I am single.|أنا أعزب.
+Das ist meine Frau.|That is my wife.|هذه زوجتي.
+Das ist mein Mann.|That is my husband.|هذا زوجي.
+Meine Familie wohnt in Ägypten.|My family lives in Egypt.|عائلتي تسكن في مصر.`,
+{noteAr:`تعلّم كل كلمة مع أداة تعريفها. die Eltern (الوالدان) وdie Geschwister (الإخوة) لا تُستخدمان إلا في الجمع.`}),
+P('a1-daily','A1','core','A normal day',
+`Putting it together: time words, separable verbs and the verb in second place. "Um sieben Uhr stehe ich auf" and "Ich stehe um sieben Uhr auf" are both correct: the verb stays in second place.`,
+`Ich frühstücke um halb acht.|I have breakfast at half past seven.|أتناول الفطور في السابعة والنصف.
+Ich dusche am Morgen.|I shower in the morning.|أستحم في الصباح.
+Ich fahre um acht Uhr zur Arbeit.|I go to work at eight o'clock.|أذهب إلى العمل في الثامنة.
+Ich arbeite von neun bis siebzehn Uhr.|I work from nine to five (17:00).|أعمل من التاسعة حتى الخامسة مساءً.
+Um zwölf Uhr esse ich zu Mittag.|At twelve o'clock I have lunch.|في الثانية عشرة أتناول الغداء.|The verb "esse" stays in second place.|الفعل esse يبقى في المكان الثاني.
+Nach der Arbeit gehe ich einkaufen.|After work I go shopping.|بعد العمل أذهب للتسوق.
+Ich koche das Abendessen.|I cook dinner.|أطبخ العشاء.
+Am Abend sehe ich fern.|In the evening I watch TV.|في المساء أشاهد التلفاز.
+Ich gehe um elf Uhr ins Bett.|I go to bed at eleven o'clock.|أذهب إلى السرير في الحادية عشرة.
+Ich lerne zwei Stunden Deutsch.|I study German for two hours.|أتعلم الألمانية ساعتين.
+Am Wochenende schlafe ich lange.|At the weekend I sleep late.|في عطلة نهاية الأسبوع أنام طويلًا.
+Wir gehen zusammen spazieren.|We go for a walk together.|نذهب معًا في نزهة.
+Ich putze die Wohnung.|I clean the flat.|أنظّف الشقة.
+Ich mache Sport.|I do sport.|أمارس الرياضة.`,
+{noteAr:`نجمع الآن ما تعلمناه: كلمات الوقت والأفعال المنفصلة والفعل في المكان الثاني. الجملتان Um sieben Uhr stehe ich auf وIch stehe um sieben Uhr auf صحيحتان: الفعل يبقى في المكان الثاني.`}),
+P('a1-weather','A1','core','Weather',
+`German uses "es" for the weather: Es regnet (it rains), Es schneit (it snows). "Die Sonne scheint" means the sun shines.`,
+`Wie ist das Wetter?|What is the weather like?|كيف الطقس؟
+Es regnet.|It is raining.|السماء تمطر.
+Es schneit.|It is snowing.|الثلج يتساقط.
+Die Sonne scheint.|The sun is shining.|الشمس مشرقة.
+Heute scheint die Sonne.|Today the sun is shining.|اليوم الشمس مشرقة.
+Morgen regnet es.|Tomorrow it will rain.|غدًا ستمطر.|German often uses the present for the near future.|تستخدم الألمانية المضارع غالبًا للمستقبل القريب.
+Es ist heiß.|It is hot.|الجو حار.
+Es ist warm.|It is warm.|الجو دافئ.
+Es ist windig.|It is windy.|الجو عاصف.
+Es ist bewölkt.|It is cloudy.|الجو غائم.
+Wie warm ist es?|How warm is it?|كم درجة الحرارة؟
+Es sind zehn Grad.|It is ten degrees.|الحرارة عشر درجات.
+Im Winter schneit es in Deutschland.|In winter it snows in Germany.|في الشتاء يتساقط الثلج في ألمانيا.
+In Ägypten ist es im Sommer sehr heiß.|In Egypt it is very hot in summer.|في مصر يكون الجو حارًا جدًا في الصيف.`,
+{noteAr:`تستخدم الألمانية es مع الطقس: Es regnet (تمطر)، Es schneit (يتساقط الثلج). و Die Sonne scheint تعني «الشمس مشرقة».`}),
+P('a1-phone','A1','core','On the phone',
+`On the phone people say their name first: "Hier ist Ahmed." Ask "Mit wem spreche ich?" to find out who is calling. Use Sie with strangers.`,
+`Hallo, hier ist Ahmed.|Hello, this is Ahmed.|مرحبًا، معك أحمد.
+Mit wem spreche ich?|Who am I speaking to?|مع من أتكلم؟
+Kann ich bitte Frau Schmidt sprechen?|May I speak to Mrs Schmidt, please?|هل يمكنني التحدث إلى السيدة شميت من فضلك؟
+Frau Schmidt ist leider nicht da.|Mrs Schmidt is unfortunately not here.|السيدة شميت ليست هنا للأسف.
+Rufen Sie später noch einmal an.|Call again later.|اتصل مرة أخرى لاحقًا.
+Ich rufe Sie später zurück.|I will call you back later.|سأعاود الاتصال بك لاحقًا.
+Wie ist Ihre Telefonnummer?|What is your phone number?|ما هو رقم هاتفك؟
+Ich möchte einen Termin vereinbaren.|I would like to arrange an appointment.|أريد أن أحجز موعدًا.
+Haben Sie am Dienstag Zeit?|Do you have time on Tuesday?|هل لديك وقت يوم الثلاثاء؟
+Die Leitung ist besetzt.|The line is busy.|الخط مشغول.
+Ich verstehe Sie schlecht.|I cannot hear you well.|لا أسمعك جيدًا.
+Können Sie das bitte wiederholen?|Can you repeat that, please?|هل يمكنك أن تعيد ذلك من فضلك؟`,
+{noteAr:`في الهاتف يقول الناس اسمهم أولًا: Hier ist Ahmed. وللسؤال عن المتصل: Mit wem spreche ich؟ استخدم Sie مع الغرباء.`}),
+P('a1-prepositions','A1','core','Small words: in, mit, zu, aus, bei, für',
+`Prepositions decide the case. mit, zu, aus, bei, von, nach always take the dative: "mit dem Bus", "zu der Apotheke" (zur). für, ohne take the accusative: "für den Arzt".
+in, auf, an, vor, unter, neben take the dative for "where?" and the accusative for "where to?": "Ich bin im Büro" (where) but "Ich gehe ins Büro" (where to).
+The dative changes the article: der and das become dem, die becomes der, and in the plural add -n.`,
+`Ich wohne in der Stadt.|I live in the city.|أسكن في المدينة.
+Er ist im Büro.|He is in the office.|هو في المكتب.|im = in dem. Where? dative.|im هي in dem. سؤال «أين؟» يأخذ الجر.
+Wir sind im Krankenhaus.|We are in the hospital.|نحن في المستشفى.
+Ich gehe ins Büro.|I go to the office.|أذهب إلى المكتب.|ins = in das. Where to? accusative.|ins هي in das. سؤال «إلى أين؟» يأخذ النصب.
+Ich gehe ins Krankenhaus.|I go to the hospital.|أذهب إلى المستشفى.
+Ich fahre mit dem Zug.|I travel by train.|أسافر بالقطار.|mit + dative: dem.|mit مع حالة الجر: dem.
+Ich gehe mit meiner Schwester.|I go with my sister.|أذهب مع أختي.
+Ich gehe zum Arzt.|I go to the doctor.|أذهب إلى الطبيب.|zum = zu dem.|zum هي zu dem.
+Ich gehe zur Apotheke.|I go to the pharmacy.|أذهب إلى الصيدلية.|zur = zu der.|zur هي zu der.
+Ich komme aus der Schweiz.|I come from Switzerland.|أنا من سويسرا.
+Das Geschenk ist von meinem Bruder.|The present is from my brother.|الهدية من أخي.
+Ich wohne bei meinen Eltern.|I live with my parents.|أسكن عند والديّ.
+Das ist für dich.|That is for you.|هذا لك.
+Ich trinke Kaffee ohne Zucker.|I drink coffee without sugar.|أشرب القهوة بدون سكر.
+Ich warte auf den Bus.|I wait for the bus.|أنتظر الحافلة.
+Das Buch liegt auf dem Tisch.|The book is on the table.|الكتاب على الطاولة.
+Die Tasche steht unter dem Tisch.|The bag is under the table.|الحقيبة تحت الطاولة.
+Das Bild hängt an der Wand.|The picture hangs on the wall.|الصورة معلّقة على الجدار.
+Das Auto steht vor dem Haus.|The car is in front of the house.|السيارة أمام البيت.`,
+{noteAr:`حرف الجر يحدد الحالة الإعرابية. mit وzu وaus وbei وvon وnach تأخذ دائمًا حالة الجر (Dativ): mit dem Bus، zur Apotheke. وfür وohne تأخذان النصب (Akkusativ): für den Arzt.
+in وauf وan وvor وunter وneben تأخذ الجر للسؤال «أين؟» والنصب للسؤال «إلى أين؟»: Ich bin im Büro (أين) لكن Ich gehe ins Büro (إلى أين).
+الجر يغيّر الأداة: der وdas تصبحان dem، وdie تصبح der، وفي الجمع نضيف -n.`}),
+P('a1-body','A1','health','The body',
+`Body words with their articles. To say something hurts: "Mein Kopf tut weh" (singular) and "Meine Augen tun weh" (plural, so "tun").`,
+`der Kopf|the head|الرأس
+der Hals|the neck, the throat|الرقبة أو الحلق
+der Arm|the arm|الذراع
+das Bein|the leg|الساق
+der Fuß|the foot|القدم
+der Bauch|the stomach, the belly|البطن
+der Rücken|the back|الظهر
+das Herz|the heart|القلب
+das Auge|the eye|العين
+das Ohr|the ear|الأذن
+die Nase|the nose|الأنف
+der Mund|the mouth|الفم
+der Zahn|the tooth|السن
+der Finger|the finger|الإصبع
+das Knie|the knee|الركبة
+die Schulter|the shoulder|الكتف
+Mein Kopf tut weh.|My head hurts.|رأسي يؤلمني.
+Meine Augen tun weh.|My eyes hurt.|عيناي تؤلمانني.|Plural: "tun", not "tut".|الجمع: tun وليس tut.
+Mein Bein tut weh.|My leg hurts.|ساقي تؤلمني.
+Mir tut der Fuß weh.|My foot hurts.|قدمي تؤلمني.
+Ich habe Zahnschmerzen.|I have a toothache.|عندي ألم في الأسنان.
+Mein Herz schlägt schnell.|My heart is beating fast.|قلبي يخفق بسرعة.`,
+{noteAr:`كلمات الجسم مع أدوات تعريفها. لتقول إن شيئًا يؤلمك: Mein Kopf tut weh (مفرد) وMeine Augen tun weh (جمع، لذلك tun).`}),
+P('a1-clinic','A1','health','At the clinic or hospital',
+`First visit to a practice or hospital: registration, forms, the waiting room, the insurance card. Use Sie with staff.`,
+`Wo ist die Anmeldung?|Where is the registration desk?|أين مكتب التسجيل؟
+Bitte füllen Sie das Formular aus.|Please fill in the form.|املأ الاستمارة من فضلك.|ausfüllen is separable.|ausfüllen فعل منفصل.
+Haben Sie eine Versicherung?|Do you have insurance?|هل لديك تأمين؟
+Hier ist meine Gesundheitskarte.|Here is my health insurance card.|هذه بطاقتي الصحية.
+Bitte warten Sie im Wartezimmer.|Please wait in the waiting room.|انتظر في غرفة الانتظار من فضلك.
+Das Wartezimmer ist dort.|The waiting room is over there.|غرفة الانتظار هناك.
+Die Ärztin kommt gleich.|The doctor (female) will come right away.|الطبيبة ستأتي حالًا.
+Ich habe einen Termin um zehn Uhr.|I have an appointment at ten o'clock.|لدي موعد في العاشرة.
+Wie ist Ihr Geburtsdatum?|What is your date of birth?|ما هو تاريخ ميلادك؟
+Ich bin am zehnten Mai geboren.|I was born on the tenth of May.|وُلدت في العاشر من مايو.
+Der Patient liegt auf Station drei.|The patient is on ward three.|المريض في القسم الثالث.
+Die Krankenschwester bringt die Medikamente.|The nurse brings the medicines.|الممرضة تحضر الأدوية.`,
+{noteAr:`أول زيارة لعيادة أو مستشفى: التسجيل والاستمارات وغرفة الانتظار وبطاقة التأمين. استخدم Sie مع الموظفين.`})
+];
 const REST=[
 {id:'a2a',lvl:'A2',trk:'core',t:'The past: Perfekt',note:'Everyday past = haben or sein (conjugated, position 2) + Partizip II at the very end. Verbs of movement or change of state use sein: ich bin gefahren. Most others use haben: ich habe gearbeitet.',items:[
 ['Gestern habe ich lange gearbeitet.','Yesterday I worked for a long time.'],['Am Wochenende bin ich nach Kairo gefahren.','At the weekend I went to Cairo.'],['Ich habe einen Termin gemacht.','I made an appointment.'],['Haben Sie schon gegessen?','Have you eaten yet?'],['Wir sind gestern ins Kino gegangen.','We went to the cinema yesterday.'],['Ich habe drei Jahre Deutsch gelernt.','I have studied German for three years.'],['Er hat mich gestern angerufen.','He called me yesterday.']]},
@@ -949,7 +1153,7 @@ const REST=[
 {id:'b2h1',lvl:'B2',trk:'health',t:'Health IT and data in professional German',note:'Technical German is dense: long noun phrases and the passive. Break each sentence at its verb and its nouns to read it. Interoperabilität, Datenschutz and Routinedaten are core terms for hospital IT roles.',items:[
 ['Die Einführung der elektronischen Patientenakte erfordert eine sorgfältige Schulung des Personals.','Introducing the electronic patient record requires careful training of the staff.'],['Die Interoperabilität zwischen den Systemen ist eine zentrale Herausforderung.','Interoperability between the systems is a central challenge.'],['Die Auswertung der Routinedaten ermöglicht eine bessere Steuerung der Ressourcen.','Analysing routine data enables better control of resources.'],['Datenschutzrechtlich ist die Weitergabe nur mit Einwilligung zulässig.','Under data protection law, passing it on is only permitted with consent.'],['Die Qualitätssicherung stützt sich auf standardisierte Kennzahlen.','Quality assurance relies on standardised indicators.'],['Wir haben die Abläufe in der Notaufnahme analysiert und Engpässe identifiziert.','We analysed the processes in the emergency department and identified bottlenecks.']]}
 ]
-const ALL=[...S0U,...FU,...A1U,...A1V,...REST];
+const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...REST];
 const UNITS=ALL.filter(u=>u.items.every(i=>i[3]));const PENDING=ALL.filter(u=>!u.items.every(i=>i[3]));
 
 const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',flame:'<path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-8-2 2-2 3-3 3 0-3-1-6-4-8 0 4-4 6-4 12 0 4 3 8 7 8z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',turtle:'<path d="M3 15c0-5 4-8 9-8s9 3 9 8zM3 15h18M8 18v2M16 18v2"/>',play:'<path d="M7 4l13 8-13 8z"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6"/><path d="M20 4v14h-6"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>'};

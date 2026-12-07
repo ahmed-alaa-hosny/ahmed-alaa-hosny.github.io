@@ -1406,7 +1406,7 @@ With a preposition the preposition comes first: "die Firma, bei der ich arbeite"
 `Der Arzt, der mich untersucht hat, ist sehr freundlich.|The doctor who examined me is very friendly.|الطبيب الذي فحصني لطيف جدًا.
 Die Kollegin, die das Projekt leitet, ist heute nicht da.|The colleague who leads the project is not here today.|الزميلة التي تقود المشروع ليست هنا اليوم.
 Das System, das wir benutzen, ist alt.|The system that we use is old.|النظام الذي نستخدمه قديم.
-Die Patienten, die heute kommen, sind acht.|The patients who are coming today are eight.|المرضى الذين سيأتون اليوم ثمانية.
+Die Patienten, die heute kommen, warten im Wartezimmer.|The patients who are coming today are waiting in the waiting room.|المرضى الذين سيأتون اليوم ينتظرون في غرفة الانتظار.
 Das ist der Kollege, mit dem ich arbeite.|That is the colleague I work with.|هذا هو الزميل الذي أعمل معه.|Preposition first, dative pronoun.|حرف الجر أولًا، والضمير في حالة الجر.
 Die Firma, bei der ich arbeite, ist in Berlin.|The company I work for is in Berlin.|الشركة التي أعمل بها في برلين.
 Der Bericht, den ich geschickt habe, ist fertig.|The report I sent is finished.|التقرير الذي أرسلته جاهز.|Accusative: den.|نصب: den.
@@ -1558,7 +1558,7 @@ Zwar ist die Lösung schnell, aber sie ist nicht sicher.|The solution is fast, b
 Zusammenfassend lässt sich sagen, dass das Projekt gut läuft.|In summary it can be said that the project is going well.|خلاصة القول إن المشروع يسير جيدًا.
 Ich bin mir nicht sicher, ob das stimmt.|I am not sure whether that is right.|لست متأكدًا من صحة ذلك.`,
 {noteAr:`كيف تعرض رأيك وتختلف مع غيرك دون حدة. صيغ مفيدة: meiner Meinung nach وaus meiner Sicht وich bin der Ansicht, dass، وeinerseits ... andererseits، وzwar ... aber، وes kommt darauf an.
-وللاعتراض بأدب: Da muss ich Ihnen widersprechen، أو الألطف منها Das sehe ich etwas anders.`}),
+وللاعتراض بأدب: Da muss ich Ihnen widersprechen، أو الأكثر لطفًا منها Das sehe ich etwas anders.`}),
 P('b2-presentation','B2','core','Reports and presentations',
 `Structuring a short presentation in German and describing figures. Useful: die Folie (slide), die Grafik (chart), um ... Prozent steigen/sinken, im Vergleich zu, der Trend, der Ausblick (outlook).
 Open with what you will cover, close with a summary and an invitation for questions.`,

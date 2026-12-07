@@ -164,14 +164,247 @@ table.tb{border-collapse:collapse;margin:8px 0;font-size:15px;width:100%}table.t
 .en+.ar,.ar+.ar{margin-top:2px}.en+.ar{font-size:18px;margin-bottom:6px}
 .tip .ar,.ex .ar,.hint .ar,.lesson .ar{font-size:15px;margin-top:4px;color:#d8e6ff}
 .lesson p.ar{padding-top:2px;border-top:1px dashed var(--line);margin-top:8px}
+
+.ar2{font-family:"Noto Sans Arabic",system-ui,sans-serif;opacity:.88}.ar2 s{text-decoration:none;margin:0 .35em;opacity:.6}.ar2 bdi{unicode-bidi:isolate}
+nav.dock .ar2,.steps .ar2{display:block;font-size:.88em;line-height:1.3}nav.dock .ar2 s,.steps .ar2 s{display:none}.btn .ar2,.chip .ar2{font-size:.9em}
+.stat span{overflow-wrap:anywhere}.stat .ar2{display:block;font-size:10.5px}.stat .ar2 s{display:none}.lvhead{flex-wrap:wrap}.card,.hero>div{min-width:0}.hero .mut,.chip,.btn{overflow-wrap:anywhere}html,body{overflow-x:hidden}
+h1 .ar2,h2 .ar2{display:block;font-size:.62em;font-weight:600;margin-top:2px}h1 .ar2 s,h2 .ar2 s{display:none}
 </style></head><body><div class="aurora"><i></i><i></i><i></i></div><div class="app" id="app"></div><nav class="dock"></nav><canvas id="fx"></canvas><script>const LEVELS=[
+{id:'S0',name:'Stage 0',sub:'First words and everyday basics: greet, order a coffee, numbers, time'},
 {id:'F',name:'Foundations',sub:'Sounds, letters, numbers, greetings, sentence order, articles'},
 {id:'A1',name:'A1',sub:'Beginner: first conversations'},
 {id:'A2',name:'A2',sub:'Elementary: everyday life, past tense, work'},
 {id:'B1',name:'B1',sub:'Intermediate: opinions, interviews, subordinate clauses'},
 {id:'B2',name:'B2',sub:'Upper intermediate: formal, abstract, professional'}];
 const P=(id,lvl,trk,t,note,text,o={})=>Object.assign({id,lvl,trk,t,note,items:text.trim().split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const x=l.split('|').map(s=>s.trim());return[x[0],x[1],x[3]||'',x[2]||'',x[4]||'']})},o);
-const FU=[
+const S0U=[
+P('s0-greet','S0','core','First words: greetings and names',
+`Day one: you can greet someone and say who you are before you learn any grammar. German has two ways to say "you": du (friends, family, children) and Sie (strangers, work, shops, doctors). Sie is always written with a capital S. When unsure, use Sie.
+Learn each phrase as one block. Do not translate it word by word yet.`,
+`Hallo!|Hello!|مرحبًا!
+Guten Morgen!|Good morning!|صباح الخير!|Used until about 10 or 11 in the morning.|تُستخدم حتى العاشرة أو الحادية عشرة صباحًا تقريبًا.
+Guten Tag!|Good day! (hello)|نهارك سعيد! (تحية نهارية)|The standard polite hello during the day.|التحية المهذبة المعتادة أثناء النهار.
+Guten Abend!|Good evening!|مساء الخير!
+Gute Nacht!|Good night!|تصبح على خير!|Only said when someone is going to bed.|تُقال فقط عندما يذهب أحد للنوم.
+Wie geht es dir?|How are you? (informal)|كيف حالك؟ (لصديق)
+Wie geht es Ihnen?|How are you? (formal)|كيف حالك؟ (بصيغة رسمية)|Ihnen is the formal "you". It starts with a capital letter.|Ihnen هي صيغة «أنت» الرسمية وتُكتب بحرف كبير.
+Mir geht es gut.|I am fine.|أنا بخير.
+Es geht mir gut, danke.|I am fine, thank you.|أنا بخير، شكرًا.
+Und dir?|And you? (informal)|وأنت؟
+Und Ihnen?|And you? (formal)|وحضرتك؟
+Nicht so gut.|Not so good.|لستُ بخير تمامًا.
+Wie heißt du?|What is your name? (informal)|ما اسمك؟ (لصديق)
+Wie heißen Sie?|What is your name? (formal)|ما اسمك؟ (بصيغة رسمية)
+Ich heiße Ahmed.|My name is Ahmed.|اسمي أحمد.
+Freut mich!|Nice to meet you!|تشرفت بمعرفتك!
+Willkommen!|Welcome!|أهلًا وسهلًا!
+Ja.|Yes.|نعم.
+Nein.|No.|لا.
+Tschüss!|Bye!|مع السلامة!|Informal goodbye.|وداع غير رسمي.
+Auf Wiedersehen!|Goodbye!|إلى اللقاء!|The polite goodbye.|وداع مهذب.
+Bis später!|See you later!|أراك لاحقًا!
+Bis morgen!|See you tomorrow!|أراك غدًا!`,
+{noteAr:`في اليوم الأول تستطيع أن تحيّي أحدًا وتعرّف بنفسك قبل أي قواعد. في الألمانية طريقتان لقول «أنت»: du للأصدقاء والعائلة والأطفال، وSie للغرباء والعمل والمحلات والأطباء. تُكتب Sie دائمًا بحرف S كبير. إذا شككت فاستخدم Sie.
+احفظ كل عبارة ككتلة واحدة ولا تترجمها كلمة بكلمة الآن.`}),
+P('s0-polite','S0','core','Polite phrases for shops and offices',
+`These phrases open doors in a shop, an office or a hospital. Say Bitte and Danke often. Germans notice.
+Entschuldigung gets someone's attention and also means "sorry" for a small thing. Es tut mir leid is a real apology.`,
+`Danke!|Thank you!|شكرًا!
+Danke schön!|Thank you very much!|شكرًا جزيلًا!
+Vielen Dank!|Many thanks!|شكرًا كثيرًا!
+Bitte!|You are welcome! / Please|عفوًا! / من فضلك|Bitte means both "please" and "you are welcome".|كلمة Bitte تعني «من فضلك» و«عفوًا» معًا.
+Bitte schön.|Here you are.|تفضّل.
+Gern geschehen.|My pleasure.|على الرحب والسعة.
+Kein Problem.|No problem.|لا مشكلة.
+Entschuldigung!|Excuse me! / Sorry!|عفوًا! / آسف!
+Es tut mir leid.|I am sorry.|أنا آسف.
+Wie bitte?|Pardon? What did you say?|عفوًا؟ ماذا قلت؟
+Noch einmal, bitte.|Once more, please.|مرة أخرى من فضلك.
+Langsamer, bitte.|Slower, please.|أبطأ من فضلك.
+Einen Moment, bitte.|One moment, please.|لحظة من فضلك.
+Ich verstehe.|I understand.|أنا أفهم.
+Ich verstehe nicht.|I do not understand.|أنا لا أفهم.
+Sprechen Sie Englisch?|Do you speak English?|هل تتكلم الإنجليزية؟
+Ich spreche ein bisschen Deutsch.|I speak a little German.|أتكلم القليل من الألمانية.
+Können Sie mir helfen?|Can you help me?|هل يمكنك مساعدتي؟
+Wo ist die Toilette?|Where is the toilet?|أين الحمّام؟
+Was kostet das?|How much is that?|بكم هذا؟
+Ich möchte bezahlen.|I would like to pay.|أريد أن أدفع.
+Guten Appetit!|Enjoy your meal!|بالهناء والشفاء!
+Gesundheit!|Bless you! (after a sneeze)|يرحمك الله! (عند العطس)
+Viel Glück!|Good luck!|حظًا موفقًا!
+Alles Gute!|All the best!|كل التمنيات الطيبة!
+Schönen Tag noch!|Have a nice day!|يومًا سعيدًا!`,
+{noteAr:`هذه العبارات تفتح لك الأبواب في المحل والمكتب والمستشفى. قل Bitte وDanke كثيرًا، فالألمان ينتبهون لذلك.
+Entschuldigung تلفت انتباه شخص وتعني «عفوًا» في الأمور الصغيرة. أما Es tut mir leid فهي اعتذار حقيقي.`}),
+P('s0-day','S0','core','Times of day and today, tomorrow, yesterday',
+`Every noun in German has an article: der, die or das. Learn the article together with the word. Here: der Morgen, der Vormittag, der Mittag, der Nachmittag, der Abend, but die Nacht.
+heute, morgen and gestern are small words that never change. Careful: morgen alone means "tomorrow", while der Morgen means "the morning".`,
+`der Morgen|the morning|الصباح|der = masculine.|der للمذكر.
+der Vormittag|the late morning (about 9 to 12)|ما قبل الظهر
+der Mittag|midday, noon|الظهيرة
+der Nachmittag|the afternoon|بعد الظهر
+der Abend|the evening|المساء
+die Nacht|the night|الليل|die = feminine.|die للمؤنث.
+der Tag|the day|اليوم (النهار)
+heute|today|اليوم
+morgen|tomorrow|غدًا
+gestern|yesterday|أمس
+Heute habe ich Zeit.|Today I have time.|اليوم لدي وقت.|The verb stays in second place, so "habe" comes right after "Heute".|الفعل يبقى في المكان الثاني، لذلك تأتي habe بعد Heute مباشرة.
+Morgen habe ich Zeit.|Tomorrow I have time.|غدًا لدي وقت.
+Gestern war ich zu Hause.|Yesterday I was at home.|أمس كنت في البيت.
+Am Abend esse ich Brot.|In the evening I eat bread.|في المساء آكل خبزًا.
+In der Nacht schlafe ich.|At night I sleep.|في الليل أنام.
+Heute ist der Tag gut.|Today the day is good.|اليوم يوم جيد.`,
+{noteAr:`لكل اسم في الألمانية أداة تعريف: der أو die أو das. احفظ الأداة مع الكلمة. هنا: der Morgen وder Vormittag وder Mittag وder Nachmittag وder Abend، لكن die Nacht.
+heute وmorgen وgestern كلمات صغيرة لا تتغير. انتبه: morgen وحدها تعني «غدًا»، أما der Morgen فتعني «الصباح».`}),
+P('s0-eat','S0','core','Eating and drinking: order a coffee',
+`With Ich möchte ("I would like") you can order anything. After it, the thing you want comes at the end: Ich möchte Kaffee.
+Ich habe Hunger means "I have hunger", so German says "I have" where English says "I am". The same with Durst (thirst).
+gern after a verb means "like doing it": Ich trinke gern Kaffee.`,
+`essen|to eat|يأكل
+trinken|to drink|يشرب
+das Wasser|the water|الماء
+der Kaffee|the coffee|القهوة
+der Tee|the tea|الشاي
+das Brot|the bread|الخبز
+die Milch|the milk|الحليب
+der Zucker|the sugar|السكر
+das Frühstück|breakfast|الفطور
+das Mittagessen|lunch|الغداء
+das Abendessen|dinner|العشاء
+der Hunger|hunger|الجوع
+der Durst|thirst|العطش
+Ich möchte Kaffee.|I would like coffee.|أريد قهوة.
+Ich möchte Wasser, bitte.|I would like water, please.|أريد ماءً من فضلك.
+Ein Kaffee, bitte.|A coffee, please.|قهوة من فضلك.
+Ein Wasser, bitte.|A water, please.|ماء من فضلك.
+Mit Milch, bitte.|With milk, please.|مع حليب من فضلك.
+Ohne Zucker, bitte.|Without sugar, please.|بدون سكر من فضلك.
+Ich habe Hunger.|I am hungry.|أنا جائع.|Literally "I have hunger".|حرفيًا: «لديّ جوع».
+Ich habe Durst.|I am thirsty.|أنا عطشان.
+Hast du Hunger?|Are you hungry?|هل أنت جائع؟
+Ich trinke Wasser.|I drink water.|أنا أشرب ماءً.
+Ich esse Brot.|I eat bread.|أنا آكل خبزًا.
+Ich trinke gern Kaffee.|I like drinking coffee.|أحب شرب القهوة.
+Ich esse gern Brot.|I like eating bread.|أحب أكل الخبز.
+Möchten Sie Kaffee?|Would you like coffee? (formal)|هل تريد قهوة؟ (رسمي)
+Möchtest du Tee?|Would you like tea? (informal)|هل تريد شايًا؟ (لصديق)
+Das Frühstück ist um acht Uhr.|Breakfast is at eight o'clock.|الفطور في الثامنة.
+Lecker!|Tasty!|لذيذ!`,
+{noteAr:`بعبارة Ich möchte («أريد» بأدب) تستطيع أن تطلب أي شيء. بعدها يأتي ما تريده في آخر الجملة: Ich möchte Kaffee.
+Ich habe Hunger تعني حرفيًا «لديّ جوع»، فالألمانية تقول «لدي» حيث نقول «أنا جائع». وكذلك Durst (العطش).
+كلمة gern بعد الفعل تعني «أحب أن أفعل ذلك»: Ich trinke gern Kaffee.`}),
+P('s0-num','S0','core','Numbers 1 to 20, and the tens',
+`Learn 1 to 12 by heart. From 13 to 19 the pattern is: the unit + zehn (drei + zehn = dreizehn). Exceptions: sechzehn (not sechszehn) and siebzehn (not siebenzehn).
+The tens end in -zig: zwanzig, vierzig, fünfzig, sechzig, siebzig, achtzig, neunzig. Exceptions: dreißig ends in -ßig. ß is a sharp "ss".`,
+`eins|one (1)|واحد (1)
+zwei|two (2)|اثنان (2)
+drei|three (3)|ثلاثة (3)
+vier|four (4)|أربعة (4)
+fünf|five (5)|خمسة (5)
+sechs|six (6)|ستة (6)
+sieben|seven (7)|سبعة (7)
+acht|eight (8)|ثمانية (8)
+neun|nine (9)|تسعة (9)
+zehn|ten (10)|عشرة (10)
+elf|eleven (11)|أحد عشر (11)
+zwölf|twelve (12)|اثنا عشر (12)
+dreizehn|thirteen (13)|ثلاثة عشر (13)
+vierzehn|fourteen (14)|أربعة عشر (14)
+fünfzehn|fifteen (15)|خمسة عشر (15)
+sechzehn|sixteen (16)|ستة عشر (16)|Not "sechszehn": the s drops out.|ليست sechszehn: يسقط حرف s.
+siebzehn|seventeen (17)|سبعة عشر (17)|Not "siebenzehn": the "en" drops out.|ليست siebenzehn: يسقط المقطع en.
+achtzehn|eighteen (18)|ثمانية عشر (18)
+neunzehn|nineteen (19)|تسعة عشر (19)
+zwanzig|twenty (20)|عشرون (20)
+dreißig|thirty (30)|ثلاثون (30)|Written with ß, not "dreizig".|تُكتب بحرف ß وليس dreizig.
+vierzig|forty (40)|أربعون (40)
+fünfzig|fifty (50)|خمسون (50)
+sechzig|sixty (60)|ستون (60)
+siebzig|seventy (70)|سبعون (70)
+achtzig|eighty (80)|ثمانون (80)
+neunzig|ninety (90)|تسعون (90)
+hundert|one hundred (100)|مئة (100)
+Ich bin dreißig Jahre alt.|I am thirty years old.|عمري ثلاثون سنة.
+Das kostet zehn Euro.|That costs ten euros.|هذا يكلّف عشرة يورو.
+Das kostet fünf Euro.|That costs five euros.|هذا يكلّف خمسة يورو.
+Ich habe zwei Kinder.|I have two children.|لدي طفلان.`,
+{noteAr:`احفظ الأرقام من 1 إلى 12 عن ظهر قلب. من 13 إلى 19 القاعدة: الوحدة + zehn (drei + zehn = dreizehn). استثناءان: sechzehn (وليس sechszehn) وsiebzehn (وليس siebenzehn).
+العشرات تنتهي بـ -zig: zwanzig وvierzig وfünfzig وsechzig وsiebzig وachtzig وneunzig. والاستثناء dreißig تنتهي بـ -ßig، وحرف ß ينطق «س» حادة.`}),
+P('s0-time','S0','core','Telling the time',
+`Wie viel Uhr ist es? or Wie spät ist es? asks the time. Answer with Es ist ... Uhr.
+Careful with halb: halb drei means half past two (2:30), because it is "half way to three". Viertel nach = quarter past. Viertel vor = quarter to. nach = past, vor = to.`,
+`Wie viel Uhr ist es?|What time is it?|كم الساعة الآن؟
+Wie spät ist es?|What time is it? (how late is it?)|كم الساعة؟ (ما مدى تأخر الوقت؟)
+Es ist ein Uhr.|It is one o'clock.|الساعة الواحدة.|One o'clock is "ein Uhr", not "eins Uhr".|الواحدة تُقال ein Uhr وليس eins Uhr.
+Es ist zwei Uhr.|It is two o'clock.|الساعة الثانية.
+Es ist drei Uhr.|It is three o'clock.|الساعة الثالثة.
+Es ist acht Uhr.|It is eight o'clock.|الساعة الثامنة.
+Es ist zwölf Uhr.|It is twelve o'clock.|الساعة الثانية عشرة.
+Es ist Viertel nach drei.|It is a quarter past three (3:15).|الساعة الثالثة والربع.
+Es ist Viertel vor vier.|It is a quarter to four (3:45).|الساعة الرابعة إلا ربعًا.
+Es ist fünf nach zwei.|It is five past two (2:05).|الساعة الثانية وخمس دقائق.
+Es ist zehn vor sechs.|It is ten to six (5:50).|الساعة السادسة إلا عشر دقائق.
+Es ist zwanzig nach acht.|It is twenty past eight (8:20).|الساعة الثامنة والثلث.
+Es ist fünf vor zwölf.|It is five to twelve (11:55).|الثانية عشرة إلا خمس دقائق.
+Es ist Mittag.|It is noon.|إنه وقت الظهر.
+Es ist früh.|It is early.|الوقت مبكر.
+Es ist spät.|It is late.|الوقت متأخر.
+Um wie viel Uhr?|At what time?|في أي ساعة؟
+Um acht Uhr.|At eight o'clock.|في الساعة الثامنة.
+Der Termin ist um zehn Uhr.|The appointment is at ten o'clock.|الموعد في العاشرة.
+Der Zug kommt um halb neun.|The train comes at half past eight.|القطار يصل في الثامنة والنصف.`,
+{noteAr:`للسؤال عن الوقت: Wie viel Uhr ist es? أو Wie spät ist es؟ والجواب: Es ist ... Uhr.
+انتبه إلى halb: halb drei تعني الثانية والنصف (2:30) لأنها «نصف الطريق إلى الثالثة». Viertel nach = والربع، وViertel vor = إلا ربعًا. nach = بعد، وvor = قبل.`}),
+P('s0-uhr','S0','core','Uhrzeit: the clock, in full',
+`Two systems. Official (trains, shops, doctors, TV): 24 hours, said as numbers: 14:30 = vierzehn Uhr dreißig, 18:45 = achtzehn Uhr fünfundvierzig. Everyday speech: 12 hours, with halb, Viertel, nach, vor: Es ist halb drei.
+um = at an exact time (um neun Uhr). gegen = around (gegen acht). kurz nach / kurz vor = shortly after / shortly before. von ... bis ... = from ... to ...
+THE TRAP: halb drei is 2:30, NOT 3:30. German counts the half hour toward the NEXT hour: "half to three". So halb acht = 7:30, halb eins = 12:30.
+Five minutes around the half: fünf vor halb vier = 3:25 (five before half-four). fünf nach halb vier = 3:35 (five after half-four).`,
+`Es ist vierzehn Uhr dreißig.|It is 14:30 (official).|الساعة 14:30 بالنظام الرسمي.|Official time is just the numbers: 14 Uhr 30.|الوقت الرسمي مجرد أرقام: 14 ثم 30.
+Der Zug fährt um achtzehn Uhr fünfundvierzig.|The train leaves at 18:45.|القطار يغادر في 18:45.
+Es ist drei Uhr nachmittags.|It is three in the afternoon.|الساعة الثالثة بعد الظهر.|In everyday speech the 12-hour clock needs nachmittags, abends, morgens.|في الكلام اليومي نستخدم نظام 12 ساعة مع nachmittags وabends وmorgens.
+Um zwölf Uhr mittags.|At twelve noon.|في الثانية عشرة ظهرًا.
+Es ist drei Uhr nachts.|It is three at night.|الساعة الثالثة ليلًا.
+Es ist Viertel nach zehn.|It is a quarter past ten (10:15).|الساعة العاشرة والربع.
+Es ist Viertel vor acht.|It is a quarter to eight (7:45).|الساعة الثامنة إلا ربعًا.
+Es ist kurz nach drei.|It is shortly after three.|الساعة الثالثة وبضع دقائق.
+Es ist kurz vor vier.|It is shortly before four.|الساعة الرابعة إلا قليلًا.
+Ich komme gegen acht Uhr.|I come at around eight o'clock.|آتي في حوالي الثامنة.|gegen means "around", not exact.|gegen تعني «حوالي» وليست وقتًا دقيقًا.
+Es ist halb eins.|It is 12:30 (half past twelve), not 1:30.|الساعة 12:30 (الثانية عشرة والنصف)، وليست 1:30.|halb eins = half an hour BEFORE eins.|halb eins = قبل eins بنصف ساعة.
+Es ist halb zwei.|It is 1:30 (half past one), not 2:30.|الساعة 1:30 (الواحدة والنصف)، وليست 2:30.|halb zwei = half an hour BEFORE zwei.|halb zwei = قبل zwei بنصف ساعة.
+Es ist halb drei.|It is 2:30 (half past two), not 3:30.|الساعة 2:30 (الثانية والنصف)، وليست 3:30.|halb drei = half an hour BEFORE drei.|halb drei = قبل drei بنصف ساعة.
+Es ist halb vier.|It is 3:30 (half past three), not 4:30.|الساعة 3:30 (الثالثة والنصف)، وليست 4:30.|halb vier = half an hour BEFORE vier.|halb vier = قبل vier بنصف ساعة.
+Es ist halb fünf.|It is 4:30 (half past four), not 5:30.|الساعة 4:30 (الرابعة والنصف)، وليست 5:30.|halb fünf = half an hour BEFORE fünf.|halb fünf = قبل fünf بنصف ساعة.
+Es ist halb sechs.|It is 5:30 (half past five), not 6:30.|الساعة 5:30 (الخامسة والنصف)، وليست 6:30.|halb sechs = half an hour BEFORE sechs.|halb sechs = قبل sechs بنصف ساعة.
+Es ist halb sieben.|It is 6:30 (half past six), not 7:30.|الساعة 6:30 (السادسة والنصف)، وليست 7:30.|halb sieben = half an hour BEFORE sieben.|halb sieben = قبل sieben بنصف ساعة.
+Es ist halb acht.|It is 7:30 (half past seven), not 8:30.|الساعة 7:30 (السابعة والنصف)، وليست 8:30.|halb acht = half an hour BEFORE acht.|halb acht = قبل acht بنصف ساعة.
+Es ist halb neun.|It is 8:30 (half past eight), not 9:30.|الساعة 8:30 (الثامنة والنصف)، وليست 9:30.|halb neun = half an hour BEFORE neun.|halb neun = قبل neun بنصف ساعة.
+Es ist halb zehn.|It is 9:30 (half past nine), not 10:30.|الساعة 9:30 (التاسعة والنصف)، وليست 10:30.|halb zehn = half an hour BEFORE zehn.|halb zehn = قبل zehn بنصف ساعة.
+Es ist halb elf.|It is 10:30 (half past ten), not 11:30.|الساعة 10:30 (العاشرة والنصف)، وليست 11:30.|halb elf = half an hour BEFORE elf.|halb elf = قبل elf بنصف ساعة.
+Es ist halb zwölf.|It is 11:30 (half past eleven), not 12:30.|الساعة 11:30 (الحادية عشرة والنصف)، وليست 12:30.|halb zwölf = half an hour BEFORE zwölf.|halb zwölf = قبل zwölf بنصف ساعة.
+Es ist fünf vor halb vier.|It is 3:25 (five before half-four).|الساعة 3:25 (قبل 3:30 بخمس دقائق).|fünf vor halb vier: count back five minutes from 3:30.|fünf vor halb vier: ارجع خمس دقائق من 3:30.
+Es ist fünf nach halb vier.|It is 3:35 (five after half-four).|الساعة 3:35 (بعد 3:30 بخمس دقائق).
+Es ist zehn vor halb acht.|It is 7:20 (ten before half-eight).|الساعة 7:20.
+Es ist zehn nach halb acht.|It is 7:40 (ten after half-eight).|الساعة 7:40.
+Ich komme um halb acht.|I am coming at half past seven (7:30).|آتي في السابعة والنصف.
+Wann ist der Termin?|When is the appointment?|متى الموعد؟
+Der Termin ist um neun Uhr.|The appointment is at nine o'clock.|الموعد في التاسعة.
+Haben Sie heute um fünfzehn Uhr Zeit?|Do you have time today at 15:00?|هل لديك وقت اليوم في الساعة 15:00؟
+Wann öffnet die Praxis?|When does the practice open?|متى تفتح العيادة؟
+Die Praxis öffnet um acht Uhr.|The practice opens at eight o'clock.|العيادة تفتح في الثامنة.
+Die Praxis schließt um achtzehn Uhr.|The practice closes at 18:00.|العيادة تغلق في 18:00.
+Von acht bis zwölf Uhr.|From eight to twelve o'clock.|من الثامنة إلى الثانية عشرة.
+Wir sind von acht bis zwölf Uhr geöffnet.|We are open from eight to twelve.|نحن مفتوحون من الثامنة حتى الثانية عشرة.
+Der Unterricht beginnt um halb zehn.|The class begins at half past nine (9:30).|الدرس يبدأ في التاسعة والنصف.
+Bis wann sind Sie da?|Until when are you here?|حتى متى ستكون هنا؟
+Bis fünf Uhr.|Until five o'clock.|حتى الخامسة.`,
+{tbl:[['German','Time','الوقت'],['halb drei','2:30','2:30 وليس 3:30'],['Viertel nach drei','3:15','3:15'],['Viertel vor vier','3:45','3:45'],['fünf vor halb vier','3:25','3:25'],['fünf nach halb vier','3:35','3:35']],th:1,noteAr:`نظامان للوقت. الرسمي (القطارات والمحلات والأطباء): 24 ساعة بالأرقام، مثل 14:30 = vierzehn Uhr dreißig. والكلام اليومي: 12 ساعة مع halb وViertel وnach وvor.
+um = في وقت دقيق (um neun Uhr). gegen = حوالي. kurz nach / kurz vor = بعد بقليل / قبل بقليل. von ... bis ... = من ... إلى ...
+الفخ الأكبر لمن يتكلم العربية: halb drei تعني 2:30 وليس 3:30! في العربية نقول «الثالثة إلا نصفًا» أو «الثانية والنصف»، لكن الألماني يفكر هكذا: «نصف ساعة في اتجاه الثالثة». أي أن halb تشير دائمًا إلى الساعة التالية: halb acht = 7:30، وhalb eins = 12:30. تذكّر: halb + رقم = ذلك الرقم ناقص نصف ساعة.
+حول النصف: fünf vor halb vier = 3:25 (قبل 3:30 بخمس دقائق)، وfünf nach halb vier = 3:35 (بعد 3:30 بخمس دقائق).`})
+];const FU=[
 P('f1','F','core','Alphabet, part 1',
 `German uses the same 26 Latin letters you know, plus ä, ö, ü and ß. Spelling is regular: once you know the sounds, you can read any word aloud. Almost every letter is pronounced.
 German is written left to right, like English.`,
@@ -246,20 +479,6 @@ siebzehn, achtzehn, neunzehn, zwanzig|17, 18, 19, 20|سبعة عشر، ثمان�
 einundzwanzig, zweiundzwanzig, dreiundzwanzig|21, 22, 23|واحد وعشرون، اثنان وعشرون، ثلاثة وعشرون|Same order as Arabic: units first, then tens.|الترتيب نفسه كالعربية: الآحاد أولاً ثم العشرات.
 dreißig, vierzig, fünfzig, hundert|30, 40, 50, 100|ثلاثون، أربعون، خمسون، مئة`,
 {noteAr:`الأعداد فوق العشرين تُقال بترتيب الآحاد ثم العشرات، تماماً كما في العربية: واحد وعشرون = einundzwanzig. ستحتاج الأعداد للوقت والأسعار والتواريخ وأرقام الهاتف.`}),
-P('f6','F','core','Greetings and politeness',
-`Use "Sie" (formal you) with strangers, at work and with officials. Use "du" with friends and family. When unsure, use "Sie".`,
-`Hallo!|Hello!|مرحباً!
-Guten Morgen!|Good morning!|صباح الخير!
-Guten Tag!|Good day! (hello, daytime)|مرحباً! (تحية النهار)
-Guten Abend!|Good evening!|مساء الخير!
-Auf Wiedersehen!|Goodbye!|إلى اللقاء!
-Tschüss!|Bye! (informal)|مع السلامة! (غير رسمي)
-Wie geht es Ihnen?|How are you? (formal)|كيف حالك؟ (رسمي)
-Mir geht es gut, danke.|I am fine, thank you.|أنا بخير، شكراً.
-Bitte schön.|Please. / You are welcome.|تفضّل. / عفواً.
-Danke schön!|Thank you very much!|شكراً جزيلاً!
-Entschuldigung!|Excuse me! / Sorry!|عفواً! / آسف!`,
-{noteAr:`استخدم Sie (صيغة المخاطب الرسمية) مع الغرباء وفي العمل ومع الموظفين الرسميين. واستخدم du مع الأصدقاء والعائلة. وإذا شككت فاستخدم Sie.`}),
 P('f7','F','core','Basic sentence order',
 `The conjugated verb is always in second position in a statement. A yes/no question starts with the verb. With a modal verb (können, müssen, möchten) the second verb goes to the end as an infinitive.`,
 `Ich lerne Deutsch.|I am learning German.|أتعلم الألمانية.|Subject, verb, rest. Verb in position 2.|الفاعل ثم الفعل ثم الباقي. الفعل في الموضع الثاني.
@@ -303,7 +522,7 @@ noteAr:`الفعل sein (يكون) أهم فعل في الألمانية وهو 
 الضمائر الشخصية تسمى die Personalpronomen، وهي مبيّنة في الجدول أدناه. انتبه: Sie بحرف S كبير تعني «حضرتك» (رسمي)، أما sie بحرف صغير فتعني «هي» أو «هم».`}),
 P('a1-haben','A1','core','haben: to have',
 `"haben" (to have) is also irregular. Many German expressions use "haben" where English uses "to be": Ich habe Hunger means "I am hungry" (literally "I have hunger"). Arabic does the same with "عندي".`,
-`Ich habe Hunger.|I am hungry.|أنا جائع. (حرفياً: عندي جوع)
+`Ich habe einen Termin.|I have an appointment.|لدي موعد.|Termin is masculine: einen Termin.|Termin مذكر، لذلك einen Termin.
 Du hast Durst.|You are thirsty.|أنت عطشان.
 Er hat einen Bruder.|He has a brother.|عنده أخ.|einen: masculine after haben is Akkusativ (more on this soon).|einen: المذكر بعد haben يكون في حالة Akkusativ (سنشرحها قريباً).
 Sie hat eine Schwester.|She has a sister.|عندها أخت.
@@ -352,7 +571,6 @@ Sie isst kein Fleisch.|She does not eat meat.|هي لا تأكل اللحم.
 Er fährt nach Berlin.|He is travelling to Berlin.|هو يسافر إلى برلين.|fahren: to go by vehicle. The a becomes ä for er.|fahren: الذهاب بوسيلة نقل. والحرف a يصبح ä مع er.
 Du fährst mit dem Bus.|You go by bus.|أنت تذهب بالحافلة.
 Sie liest ein Buch.|She is reading a book.|هي تقرأ كتاباً.
-Ich sehe den Arzt.|I see the doctor.|أرى الطبيب.
 Du siehst müde aus.|You look tired.|تبدو متعباً.|aussehen: to look (like). It is a separable verb: du siehst ... aus.|aussehen: يبدو. وهو فعل منفصل: du siehst ... aus.
 Er schläft lange.|He sleeps for a long time.|هو ينام طويلاً.
 Nimmst du den Bus?|Are you taking the bus?|هل تركب الحافلة؟
@@ -376,7 +594,6 @@ das Zimmer|the room|الغرفة
 die Küche|the kitchen|المطبخ
 das Bad|the bathroom|الحمّام
 der Schlüssel|the key|المفتاح
-die Wohnung|the flat|الشقة
 das Haus|the house|البيت
 der Computer|the computer|الحاسوب
 das Handy|the mobile phone|الهاتف المحمول
@@ -461,7 +678,7 @@ const REST=[
 {id:'b2h1',lvl:'B2',trk:'health',t:'Health IT and data in professional German',note:'Technical German is dense: long noun phrases and the passive. Break each sentence at its verb and its nouns to read it. Interoperabilität, Datenschutz and Routinedaten are core terms for hospital IT roles.',items:[
 ['Die Einführung der elektronischen Patientenakte erfordert eine sorgfältige Schulung des Personals.','Introducing the electronic patient record requires careful training of the staff.'],['Die Interoperabilität zwischen den Systemen ist eine zentrale Herausforderung.','Interoperability between the systems is a central challenge.'],['Die Auswertung der Routinedaten ermöglicht eine bessere Steuerung der Ressourcen.','Analysing routine data enables better control of resources.'],['Datenschutzrechtlich ist die Weitergabe nur mit Einwilligung zulässig.','Under data protection law, passing it on is only permitted with consent.'],['Die Qualitätssicherung stützt sich auf standardisierte Kennzahlen.','Quality assurance relies on standardised indicators.'],['Wir haben die Abläufe in der Notaufnahme analysiert und Engpässe identifiziert.','We analysed the processes in the emergency department and identified bottlenecks.']]}
 ]
-const ALL=[...FU,...A1U,...REST];
+const ALL=[...S0U,...FU,...A1U,...REST];
 const UNITS=ALL.filter(u=>u.items.every(i=>i[3]));const PENDING=ALL.filter(u=>!u.items.every(i=>i[3]));
 
 const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',flame:'<path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-8-2 2-2 3-3 3 0-3-1-6-4-8 0 4-4 6-4 12 0 4 3 8 7 8z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',turtle:'<path d="M3 15c0-5 4-8 9-8s9 3 9 8zM3 15h18M8 18v2M16 18v2"/>',play:'<path d="M7 4l13 8-13 8z"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6"/><path d="M20 4v14h-6"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>'};
@@ -471,7 +688,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const KEY='deutschweg.v1';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let S=load();
-function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1)return j}catch(e){}return{v:1,xp:0,streak:0,last:'',days:{},items:{},cur:{u:'f1',i:0},set:{dict:false,en:true,snd:true,goal:5},best:0}}
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1)return j}catch(e){}return{v:1,xp:0,streak:0,last:'',days:{},items:{},cur:{u:'s0-greet',i:0},set:{dict:false,en:true,snd:true,goal:5},best:0}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const unitById=id=>UNITS.find(u=>u.id===id);
 const iid=(u,i)=>u+':'+i;
@@ -566,35 +783,71 @@ const AR_GLOSS={TYPOS:'إملاء: الكلمة غير موجودة في الق�
 const arH=t=>esc(t).replace(/([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9\s,.\-\/'+:]*[A-Za-zÄÖÜäöüß0-9])/g,'<bdi dir="ltr">$1</bdi>');
 const arLine=t=>t?`<div class="ar" dir="rtl" lang="ar">${arH(t)}</div>`:'';
 
+// ---------- INTERFACE STRINGS: [en, ar, de] ----------
+const I18N={
+home:['Home','الرئيسية','Heute'],path:['Path','المسار','Pfad'],practice:['Practice','تمرين','Üben'],free:['Write','كتابة','Frei'],
+read:['Read','اقرأ','Lesen'],listen:['Listen','استمع','Hören'],speak:['Speak','تكلّم','Sprechen'],write:['Write','اكتب','Schreiben'],
+normal:['Normal','عادي','Normal'],slow:['Slow','بطيء','Langsam'],
+check:['Check my writing','تحقق من كتابتي','Schreiben prüfen'],skip:['Skip','تخطَّ','Überspringen'],
+next:['Next sentence','الجملة التالية','Nächster Satz'],finish:['Finish unit','أنهِ الوحدة','Einheit beenden'],
+showEn:['Show English','أظهر الإنجليزية','Englisch zeigen'],hideEn:['Hide English','أخفِ الإنجليزية','Englisch ausblenden'],rule:['Rule','القاعدة','Regel'],
+yourPath:['Your path to B2','طريقك إلى B2','Dein Weg zu B2'],week:['This week','هذا الأسبوع','Diese Woche'],
+streak:['day streak','أيام متتالية','Tage in Folge'],best:['best streak','أفضل سلسلة','beste Serie'],
+how:['How a round works','كيف تعمل الجولة','So funktioniert eine Runde'],
+core:['Core German','الألمانية الأساسية','Kerndeutsch'],health:['Health and hospital','الصحة والمستشفى','Gesundheit und Klinik'],
+freeT:['Free writing','كتابة حرة','Freies Schreiben'],freeChk:['Check my German','صحّح ألماني','Mein Deutsch prüfen'],
+morning:['Good morning','صباح الخير','Guten Morgen'],day:['Hello','مرحبًا','Guten Tag'],evening:['Good evening','مساء الخير','Guten Abend'],
+start:['Start','ابدأ','Start'],cont:['Continue','تابع','Weiter'],
+settings:['Settings','الإعدادات','Einstellungen'],close:['Close','إغلاق','Schließen'],reset:['Reset progress','مسح التقدم','Fortschritt löschen'],
+sound:['Sound','الصوت','Ton'],on:['on','تشغيل','an'],off:['off','إيقاف','aus'],goal:['Daily goal','الهدف اليومي','Tagesziel'],rounds:['rounds','جولات','Runden'],
+lang:['Interface language','لغة الواجهة','Sprache der Oberfläche'],
+modeAuto:['Auto','تلقائي','Automatisch'],modeAe:['Arabic + English','عربي + إنجليزي','Arabisch + Englisch'],modeDe:['German','ألماني','Deutsch'],
+goalDone:['Daily goal reached. Every extra round counts.','وصلت إلى هدفك اليومي. كل جولة إضافية تحسب.','Tagesziel erreicht. Jede weitere Runde zählt.'],
+stage0:['Stage 0: first words','المرحلة 0: كلمات أولى','Stufe 0: erste Wörter'],foundations:['Foundations','الأساسيات','Grundlagen'],
+dictOn:['Dictation: hide sentence','إملاء: أخفِ الجملة','Diktat: Satz ausblenden'],dictOff:['Show sentence','أظهر الجملة','Satz zeigen']
+};
+const A2GATE='A2';
+function a2Done(){const p=levelProg(A2GATE);return p.t>0&&p.d>=p.t}
+function uiMode(){return S.set.lang||(a2Done()?'de':'ae')}
+const _ix=(k,i)=>(I18N[k]||[k,k,k])[i];
+// html: English with Arabic beside it (before A2), or German only
+function tx(k){const m=uiMode();if(m==='de')return _ix(k,2);return _ix(k,0)+`<span class="ar2"><s>·</s><bdi dir="rtl" lang="ar">${_ix(k,1)}</bdi></span>`}
+// plain text for textContent and toasts
+function tp(k){const m=uiMode();return m==='de'?_ix(k,2):_ix(k,0)+' · '+_ix(k,1)}
+
+const lvName=id=>id==='S0'?tx('stage0'):id==='F'?tx('foundations'):esc(id);
+
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const NOUNS=new Set();UNITS.forEach(u=>u.items.forEach(it=>it[0].split(/,\s*/).forEach(p=>{const m=p.match(/^(der|die|das)\s+(\p{Lu}[\p{L}-]+)/u);if(m)NOUNS.add(m[2])})));
 let L=null,rec=null,route='home',trk='core';
 const GLOSS={TYPOS:'Spelling: this word is not in the dictionary.',CASING:'Capital letters: German nouns and sentence starts are capitalised.',GRAMMAR:'Grammar: check endings, articles or verb form.',PUNCTUATION:'Punctuation.',TYPOGRAPHY:'Typography: spacing or quotation marks.',CONFUSED_WORDS:'Two words that are easy to confuse.',COMPOUNDING:'Compound words are written together in German.',STYLE:'Style suggestion, not an error.',REDUNDANCY:'Redundant wording.',SEMANTICS:'Meaning: the words do not fit together.',MISC:'Other suggestion.'};
 const app=()=>$('#app');
+function navRender(){const n=$('nav.dock');n.innerHTML=[['home','home','home'],['path','map','path'],['loop','target','practice'],['free','pen','free']].map(x=>`<button data-r="${x[0]}"><span>${ico(x[1])}</span>${tx(x[2])}</button>`).join('');$$('nav.dock button').forEach(b=>b.classList.toggle('on',b.dataset.r===route))}
+const sndL=()=>tx('sound')+': '+tx(S.set.snd?'on':'off');const goalL=()=>tx('goal')+': '+S.set.goal+' '+tx('rounds');const langL=()=>tx('lang')+': '+tx(S.set.lang==='de'?'modeDe':S.set.lang==='ae'?'modeAe':'modeAuto');
 function go(r){route=r;if(r!=='loop'){stopAll()}render();scrollTo({top:0});$$('nav.dock button').forEach(b=>b.classList.toggle('on',b.dataset.r===r))}
 function stopAll(){try{rec&&rec.abort()}catch(e){}rec=null;if(canSpeak)speechSynthesis.cancel()}
 function header(){const st=curStreak();return`<header class="top"><div class="logo"><div class="flag"><b></b><b></b><b></b></div><div>Deutsch-Weg<small>Null bis B2</small></div></div><div class="sp"></div><div class="chip fire" title="Day streak">${ico("flame")} <span>${st}</span></div><div class="chip">${ico("bolt")} <span>${S.xp}</span></div><button class="icon-b" id="info" aria-label="About">${ico("info")}</button></header>`}
-function render(){const v=route==='home'?home():route==='path'?pathView():route==='loop'?loopView():freeView();app().innerHTML=header()+`<main class="view" id="v">${v}</main>`;$('#info').onclick=infoModal;wire();animRings(app())}
+function render(){navRender();const v=route==='home'?home():route==='path'?pathView():route==='loop'?loopView():freeView();app().innerHTML=header()+`<main class="view" id="v">${v}</main>`;$('#info').onclick=infoModal;wire();animRings(app())}
 // ---------- HOME ----------
 function nextTarget(){let u=unitById(S.cur.u)||UNITS[0],i=Math.min(S.cur.i,u.items.length-1);return{u,i}}
-function home(){const t=nextTarget(),it=t.u.items[t.i];const td=S.days[today()]||0,goal=S.set.goal;const h=new Date().getHours();const gr=h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend';
+function home(){const t=nextTarget(),it=t.u.items[t.i];const td=S.days[today()]||0,goal=S.set.goal;const h=new Date().getHours();const gr=tx(h<11?'morning':h<18?'day':'evening');
 const days=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-(6-k));const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return{n:S.days[key]||0,l:['S','M','T','W','T','F','S'][d.getDay()]}});const mx=Math.max(5,...days.map(d=>d.n));
 const tot=UNITS.reduce((a,u)=>a+u.items.length,0),dn=UNITS.reduce((a,u)=>a+unitDone(u.id),0);
 const rev=Object.entries(S.items).filter(([k,v])=>v.n>0&&v.m===0).length;
-const lv=LEVELS.map(l=>{const p=levelProg(l.id);return`<div>${ringSVG(p.t?p.d/p.t:0,64,7,'url(#g)',l.id==='F'?'F':l.id,'')}<div style="margin-top:4px">${p.d}/${p.t}</div></div>`}).join('');
-return`<div class="grid two"><div class="grid"><div class="card"><div class="hero">${ringSVG(Math.min(1,td/goal),104,10,'url(#g)',td,'of '+goal+' today')}<div><h1>${gr}, Ahmed</h1><div class="mut">${td>=goal?'Daily goal reached. Every extra round counts.':'Complete '+(goal-td)+' more round'+(goal-td===1?'':'s')+' to hit today\'s goal.'}</div></div></div>
-<button class="cont" id="cont"><div class="k">${unitDone(t.u.id)?'Continue':'Start'} · ${esc(t.u.lvl==='F'?'Foundations':t.u.lvl)} · ${t.u.trk==='health'?'Health':'Core'}</div><div class="t">${esc(t.u.t)}</div><div class="mut">${esc(it[0])}</div></button>
+const lv=LEVELS.map(l=>{const p=levelProg(l.id);return`<div>${ringSVG(p.t?p.d/p.t:0,64,7,'url(#g)',l.id==='F'?'F':l.id==='S0'?'0':l.id,'')}<div style="margin-top:4px">${p.d}/${p.t}</div></div>`}).join('');
+return`<div class="grid two"><div class="grid"><div class="card"><div class="hero">${ringSVG(Math.min(1,td/goal),104,10,'url(#g)',td,'of '+goal+' today')}<div><h1>${gr}, Ahmed</h1><div class="mut">${td>=goal?tx('goalDone'):'Complete '+(goal-td)+' more round'+(goal-td===1?'':'s')+' to hit today\'s goal.'}</div></div></div>
+<button class="cont" id="cont"><div class="k">${tx(unitDone(t.u.id)?'cont':'start')} · ${lvName(t.u.lvl)} · ${t.u.trk==='health'?tx('health'):tx('core')}</div><div class="t">${esc(t.u.t)}</div><div class="mut">${esc(it[0])}</div></button>
 ${rev?`<button class="btn ghost block" id="rev" style="margin-top:10px">Review ${rev} sentence${rev>1?'s':''} you attempted but have not written correctly yet</button>`:''}</div>
-<div class="card"><h2>Your path to B2</h2><div class="lv">${lv}</div><div class="bar"><i style="width:${dn/tot*100}%"></i></div><div class="sm mut">${dn} of ${tot} sentences completed once or more. B2 is the target.</div></div></div>
-<div class="grid"><div class="card"><h2>This week</h2><div class="week">${days.map((d,k)=>`<div><i class="${d.n?'on':''}" style="height:${Math.max(6,d.n/mx*58)}px;animation-delay:${k*70}ms"></i>${d.l}</div>`).join('')}</div>
-<div class="stat"><div><b>${curStreak()}</b><span>day streak</span></div><div><b>${S.best}</b><span>best streak</span></div><div><b>${S.xp}</b><span>XP</span></div></div></div>
-<div class="card"><h2>How a round works</h2><ul class="pl sm"><li><b>Read</b> the sentence. Tap any word to hear it.</li><li><b>Listen</b> at normal or slow speed.</li><li><b>Speak</b> it and see every word marked.</li><li><b>Write</b> it from memory and get each mistake explained.</li></ul><div class="mut sm">Start with the Foundations if you are at zero. You can skip any unit you already know from the path.</div></div></div></div>`}
+<div class="card"><h2>${tx('yourPath')}</h2><div class="lv">${lv}</div><div class="bar"><i style="width:${dn/tot*100}%"></i></div><div class="sm mut">${dn} of ${tot} sentences completed once or more. B2 is the target.</div></div></div>
+<div class="grid"><div class="card"><h2>${tx('week')}</h2><div class="week">${days.map((d,k)=>`<div><i class="${d.n?'on':''}" style="height:${Math.max(6,d.n/mx*58)}px;animation-delay:${k*70}ms"></i>${d.l}</div>`).join('')}</div>
+<div class="stat"><div><b>${curStreak()}</b><span>${tx('streak')}</span></div><div><b>${S.best}</b><span>${tx('best')}</span></div><div><b>${S.xp}</b><span>XP</span></div></div></div>
+<div class="card"><h2>${tx('how')}</h2><ul class="pl sm"><li><b>${tx('read')}</b> the sentence. Tap any word to hear it.</li><li><b>${tx('listen')}</b> at normal or slow speed.</li><li><b>${tx('speak')}</b> it and see every word marked.</li><li><b>${tx('write')}</b> it from memory and get each mistake explained.</li></ul><div class="mut sm">Start with the Foundations if you are at zero. You can skip any unit you already know from the path.</div></div></div></div>`}
 // ---------- PATH ----------
-function pathView(){let h=`<div class="seg"><button data-t="core" class="${trk==='core'?'on':''}">Core German</button><button data-t="health" class="${trk==='health'?'on':''}">Health and hospital</button></div>`;
+function pathView(){let h=`<div class="seg"><button data-t="core" class="${trk==='core'?'on':''}">${tx('core')}</button><button data-t="health" class="${trk==='health'?'on':''}">${tx('health')}</button></div>`;
 if(trk==='core'&&levelProg('F').d<levelProg('F').t)h+=`<div class="card" style="margin-bottom:6px"><b>Starting from zero?</b> Do the Foundations in order. Already know the alphabet or numbers? Use "I know this" on a unit to skip it.</div>`;
 if(trk==='health')h+=`<div class="card" style="margin-bottom:6px"><b>Health track.</b> Vocabulary and sentences you will meet in a German hospital or at a health-IT employer. It starts at A1 and runs alongside the core path. Foundations is not part of this track, do it in Core first.</div>`;
 const cur=nextTarget().u.id;
-LEVELS.forEach(l=>{const us=UNITS.filter(u=>u.lvl===l.id&&u.trk===trk);if(!us.length)return;const p=levelProg(l.id,trk);h+=`<div class="lvhead"><b>${l.id==='F'?'Foundations':l.id}</b><span class="mut sm">${esc(l.sub)}</span></div><div class="bar"><i style="width:${p.t?p.d/p.t*100:0}%"></i></div><div class="sm mut">${p.d} of ${p.t} sentences</div><div class="path">${us.map((u,k)=>{const d=unitDone(u.id),n=u.items.length;return`<button class="node ${d===n?'done':''} ${u.id===cur?'cur':''}" data-u="${u.id}" style="animation-delay:${k*60}ms">${ringSVG(d/n,52,6,'url(#g)',d===n?'✓':d,'')}<div><div class="t">${esc(u.t)}</div><div class="s">${n} sentences${u.trk==='health'?' · health':''}</div></div>${d<n?`<span class="skipb" data-k="${u.id}">I know this</span>`:''}</button>`}).join('')}</div>`});
+LEVELS.forEach(l=>{const us=UNITS.filter(u=>u.lvl===l.id&&u.trk===trk);if(!us.length)return;const p=levelProg(l.id,trk);h+=`<div class="lvhead"><b>${lvName(l.id)}</b><span class="mut sm">${esc(l.sub)}</span></div><div class="bar"><i style="width:${p.t?p.d/p.t*100:0}%"></i></div><div class="sm mut">${p.d} of ${p.t} sentences</div><div class="path">${us.map((u,k)=>{const d=unitDone(u.id),n=u.items.length;return`<button class="node ${d===n?'done':''} ${u.id===cur?'cur':''}" data-u="${u.id}" style="animation-delay:${k*60}ms">${ringSVG(d/n,52,6,'url(#g)',d===n?'✓':d,'')}<div><div class="t">${esc(u.t)}</div><div class="s">${n} sentences${u.trk==='health'?' · health':''}</div></div>${d<n?`<span class="skipb" data-k="${u.id}">I know this</span>`:''}</button>`}).join('')}</div>`});
 const pend=PENDING.filter(u=>u.trk===trk).length;h+=`<div class="card" style="margin-top:22px"><b>Still being built.</b> <span class="mut">Only units that are checked and have Arabic explanations are shown. ${trk==='core'?'A1 is being built first, grammar point by grammar point, then A2, B1 and B2.':'The health track starts at A1 and grows with the core path.'} ${pend} more units are in preparation and are not shown yet.</span></div><div class="card ar" style="margin-top:10px">لا تظهر هنا إلا الوحدات التي روجعت وفيها شرح بالعربية. يجري بناء A1 أولاً، ثم A2 وB1 وB2.</div>`;
 return h}
 // ---------- LOOP ----------
@@ -603,17 +856,17 @@ function sentenceHTML(it){return it[0].split(/\s+/).map((w,k)=>`<button data-w="
 function loopView(){if(!L)return home();const u=unitById(L.u),it=u.items[L.i],n=u.items.length;
 const ds=!deVoice()&&canSpeak&&VOICES.length?`<div class="banner">No German voice found on this device, so the playback may sound wrong. On iPhone: Settings, Accessibility, Spoken Content, Voices, German. On Android: Settings, System, Languages, Text-to-speech.</div>`:'';
 return`<div class="prog">${u.items.map((_,k)=>`<i class="${k<L.i||itemState(L.u,k).m>0&&k!==L.i?'d':k===L.i?'c':''}"></i>`).join('')}</div>
-<div class="row sm mut" style="margin-bottom:8px"><span>${esc(u.lvl==='F'?'Foundations':u.lvl)} · ${esc(u.t)}</span><span class="sp"></span><span>${L.i+1}/${n}</span></div>
-<div class="card" id="loopc"><div class="steps" id="steps"><span data-s="read">Read</span><span data-s="listen">Listen</span><span data-s="speak">Speak</span><span data-s="write">Write</span></div>
+<div class="row sm mut" style="margin-bottom:8px"><span>${lvName(u.lvl)} · ${esc(u.t)}</span><span class="sp"></span><span>${L.i+1}/${n}</span></div>
+<div class="card" id="loopc"><div class="steps" id="steps"><span data-s="read">${tx('read')}</span><span data-s="listen">${tx('listen')}</span><span data-s="speak">${tx('speak')}</span><span data-s="write">${tx('write')}</span></div>
 <div class="sent ${S.set.dict?'hide':''}" id="sent">${sentenceHTML(it)}</div>
 ${S.set.en?`<p class="en" id="en">${esc(it[1])}</p>${arLine(it[3])}`:''}
-<div class="row sm" style="margin-top:6px"><button class="chip" id="t-en">${S.set.en?'Hide':'Show'} English</button><button class="chip" id="t-dict">${S.set.dict?'Show sentence':'Dictation: hide sentence'}</button><button class="chip" id="t-rule">Rule</button></div>
+<div class="row sm" style="margin-top:6px"><button class="chip" id="t-en">${tx(S.set.en?'hideEn':'showEn')}</button><button class="chip" id="t-dict">${tx(S.set.dict?'dictOff':'dictOn')}</button><button class="chip" id="t-rule">${tx('rule')}</button></div>
 <div id="rule" ${L.i===0?'':'hidden'} class="lesson">${lessonHTML(u)}</div>
 ${it[2]||it[4]?`<div class="hint"><span>${ico("bulb")}</span><span>${esc(it[2]||'')}${arLine(it[4])}</span></div>`:''}
-<div class="sec"><div class="lab"><em>2</em>Listen</div><div class="row"><button class="play" id="p1"><span class="eq"><i></i><i></i><i></i><i></i></span>Normal</button><button class="play" id="p2"><span class="eq"><i></i><i></i><i></i><i></i></span>${ico("turtle")} Slow</button></div>${ds}</div>
-<div class="sec"><div class="lab"><em>3</em>Speak</div><div class="row"><button class="mic" id="mic" aria-label="Record">${ico("mic")}</button><div class="mut sm" id="micmsg">${SR?'Tap the microphone, say the sentence, and stop. Allow the microphone when the browser asks.':'This browser cannot transcribe speech, so the app cannot judge your pronunciation here. Use Chrome on Android or Safari on iPhone.'}</div></div><div id="spk"></div></div>
-<div class="sec"><div class="lab"><em>4</em>Write</div><textarea class="in" id="in" lang="de" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${S.set.dict?'Write what you heard':'Type the sentence in German'}"></textarea><div class="row" style="margin-top:10px"><button class="btn good" id="chk">Check my writing</button><button class="btn ghost sm" id="umk">ä</button><button class="btn ghost sm" id="umk2">ö</button><button class="btn ghost sm" id="umk3">ü</button><button class="btn ghost sm" id="umk4">ß</button></div><div id="wr"></div></div></div>
-<div class="next row"><button class="btn ghost" id="skip">Skip</button><button class="btn block" id="nxt" style="flex:1">${L.i+1<n?'Next sentence':'Finish unit'} →</button></div>`}
+<div class="sec"><div class="lab"><em>2</em>${tx('listen')}</div><div class="row"><button class="play" id="p1"><span class="eq"><i></i><i></i><i></i><i></i></span>${tx('normal')}</button><button class="play" id="p2"><span class="eq"><i></i><i></i><i></i><i></i></span>${ico("turtle")} ${tx('slow')}</button></div>${ds}</div>
+<div class="sec"><div class="lab"><em>3</em>${tx('speak')}</div><div class="row"><button class="mic" id="mic" aria-label="Record">${ico("mic")}</button><div class="mut sm" id="micmsg">${SR?'Tap the microphone, say the sentence, and stop. Allow the microphone when the browser asks.':'This browser cannot transcribe speech, so the app cannot judge your pronunciation here. Use Chrome on Android or Safari on iPhone.'}</div></div><div id="spk"></div></div>
+<div class="sec"><div class="lab"><em>4</em>${tx('write')}</div><textarea class="in" id="in" lang="de" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${S.set.dict?'Write what you heard':'Type the sentence in German'}"></textarea><div class="row" style="margin-top:10px"><button class="btn good" id="chk">${tx('check')}</button><button class="btn ghost sm" id="umk">ä</button><button class="btn ghost sm" id="umk2">ö</button><button class="btn ghost sm" id="umk3">ü</button><button class="btn ghost sm" id="umk4">ß</button></div><div id="wr"></div></div></div>
+<div class="next row"><button class="btn ghost" id="skip">${tx('skip')}</button><button class="btn block" id="nxt" style="flex:1">${tx(L.i+1<n?'next':'finish')} →</button></div>`}
 function lessonHTML(u){const ps=String(u.note).split('\n').map(p=>`<p>${esc(p)}</p>`).join('')+(u.noteAr?String(u.noteAr).split('\n').map(p=>`<p class="ar" dir="rtl" lang="ar">${arH(p)}</p>`).join(''):'');const tb=u.tbl?`<table class="tb">${u.tbl.map((r,k)=>`<tr>${r.map(c=>k===0&&u.th?`<th>${esc(c)}</th>`:`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:'';return`<div class="lt">${ico("book")} Lesson: ${esc(u.t)}</div>${ps}${tb}`}
 function stepMark(s){L.steps[s]=true;const e=$(`#steps [data-s=${s}]`);if(e)e.classList.add('d')}
 function wireLoop(){if(!L)return;const u=unitById(L.u),it=u.items[L.i];stepMark('read');
@@ -657,7 +910,7 @@ const cnt=unitDone(u.id)===u.items.length;sfx.win();confetti(160);const same=UNI
 const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:54px">🎉</div><h1>${cnt?'Unit complete':'Unit finished'}</h1><p class="mut">${esc(u.t)}: ${unitDone(u.id)} of ${u.items.length} sentences written correctly.${cnt?'':' Come back to the skipped ones from the path.'}</p><div class="row" style="justify-content:center;margin-top:10px">${nx?`<button class="btn" id="m-n">Next: ${esc(nx.t)}</button>`:''}<button class="btn ghost" id="m-h">Home</button></div></div>`;document.body.appendChild(m);
 const cl=()=>m.remove();if(nx)$('#m-n',m).onclick=()=>{cl();startItem(nx.id,0)};$('#m-h',m).onclick=()=>{cl();go('home')}}
 // ---------- FREE WRITE ----------
-function freeView(){return`<div class="card"><h1>Free writing</h1><p class="mut">Write any German you like: a sentence for work, an email line, a question. You get every mistake marked, with a short explanation.</p><textarea class="in" id="fin" lang="de" spellcheck="false" autocapitalize="sentences" placeholder="z. B. Ich habe heute einen Termin beim Arzt."></textarea><div class="row" style="margin-top:10px"><button class="btn good" id="fchk">Check my German</button><button class="btn ghost sm" id="fu1">ä</button><button class="btn ghost sm" id="fu2">ö</button><button class="btn ghost sm" id="fu3">ü</button><button class="btn ghost sm" id="fu4">ß</button></div><div id="fout"></div><div class="note">Your text is sent to the LanguageTool service (languagetool.org) to be checked. Do not type patient data or private details here.</div></div>`}
+function freeView(){return`<div class="card"><h1>${tx('freeT')}</h1><p class="mut">Write any German you like: a sentence for work, an email line, a question. You get every mistake marked, with a short explanation.</p><textarea class="in" id="fin" lang="de" spellcheck="false" autocapitalize="sentences" placeholder="z. B. Ich habe heute einen Termin beim Arzt."></textarea><div class="row" style="margin-top:10px"><button class="btn good" id="fchk">${tx('freeChk')}</button><button class="btn ghost sm" id="fu1">ä</button><button class="btn ghost sm" id="fu2">ö</button><button class="btn ghost sm" id="fu3">ü</button><button class="btn ghost sm" id="fu4">ß</button></div><div id="fout"></div><div class="note">Your text is sent to the LanguageTool service (languagetool.org) to be checked. Do not type patient data or private details here.</div></div>`}
 function localCheck(text){const out=[];const t=text.trim();if(!t)return out;if(/^\p{Ll}/u.test(t))out.push({m:'Sentences start with a capital letter.',s:0,l:1});
 if(!/[.!?:]$/.test(t))out.push({m:'The sentence has no final punctuation (. ? !).',s:t.length,l:0});
 if(/ {2,}/.test(t))out.push({m:'Double space.',s:t.search(/ {2,}/),l:2});
@@ -676,9 +929,9 @@ if(route==='free'){const ta=$('#fin'),out=$('#fout');$('#fchk').onclick=()=>runF
 function infoModal(){const tot=UNITS.reduce((a,u)=>a+u.items.length,0);const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card"><h1>About Deutsch-Weg</h1><p class="mut">A personal German trainer, built for one learner, from zero to B2. One loop for every sentence: read, listen, speak, write.</p>
 <h2>What it can and cannot judge</h2><ul class="pl sm"><li><b>Speaking:</b> uses your browser's speech recognition. It shows which words it understood. It cannot judge accent precisely and may be generous, because it guesses likely German words.</li><li><b>Playback:</b> uses your phone's German voice. Quality depends on the voice installed.</li><li><b>Writing:</b> your sentence is compared with the target here, on your device. Free writing is checked by LanguageTool online. If it is unreachable you get only basic offline checks.</li><li><b>Progress</b> is stored in this browser only. Clearing site data erases it.</li></ul>
 <h2>Content</h2><p class="sm mut">${tot} sentences in ${UNITS.length} units are ready, written for this app. Only units with checked German and Arabic are shown. More units (A1 first, then A2, B1, B2) are being added. If you spot an error, tell me and it gets fixed.</p>
-<h2>Settings</h2><div class="row"><button class="chip" id="s-snd">Sound: ${S.set.snd?'on':'off'}</button><button class="chip" id="s-goal">Daily goal: ${S.set.goal} rounds</button></div>
-<div class="row" style="margin-top:16px"><button class="btn" id="m-c">Close</button><button class="btn ghost sm" id="m-r">Reset progress</button></div></div>`;document.body.appendChild(m);
-$('#m-c',m).onclick=()=>{m.remove();render()};$('#s-snd',m).onclick=e=>{S.set.snd=!S.set.snd;save();e.target.textContent='Sound: '+(S.set.snd?'on':'off');sfx.tap()};$('#s-goal',m).onclick=e=>{S.set.goal=S.set.goal>=20?3:S.set.goal===3?5:S.set.goal===5?10:20;save();e.target.textContent='Daily goal: '+S.set.goal+' rounds'};
+<h2>${tx('settings')}</h2><div class="row"><button class="chip" id="s-snd">${sndL()}</button><button class="chip" id="s-goal">${goalL()}</button><button class="chip" id="s-lang">${langL()}</button></div>
+<div class="row" style="margin-top:16px"><button class="btn" id="m-c">${tx('close')}</button><button class="btn ghost sm" id="m-r">${tx('reset')}</button></div></div>`;document.body.appendChild(m);
+$('#m-c',m).onclick=()=>{m.remove();render()};$('#s-snd',m).onclick=e=>{S.set.snd=!S.set.snd;save();e.currentTarget.innerHTML=sndL();sfx.tap()};$('#s-goal',m).onclick=e=>{S.set.goal=S.set.goal>=20?3:S.set.goal===3?5:S.set.goal===5?10:20;save();e.currentTarget.innerHTML=goalL()};$('#s-lang',m).onclick=e=>{const o=[undefined,'ae','de'];S.set.lang=o[(o.indexOf(S.set.lang)+1)%3];if(!S.set.lang)delete S.set.lang;save();render();m.remove();infoModal()};
 $('#m-r',m).onclick=e=>{if(e.target.dataset.s){localStorage.removeItem(KEY);S=load();m.remove();go('home')}else{e.target.dataset.s=1;e.target.textContent='Tap again to erase everything'}};m.onclick=e=>{if(e.target===m){m.remove()}}}
-document.addEventListener('DOMContentLoaded',()=>{$('nav.dock').innerHTML=[['home','home','Heute'],['path','map','Pfad'],['loop','target','Üben'],['free','pen','Frei']].map(x=>`<button data-r="${x[0]}"><span>${ico(x[1])}</span>${x[2]}</button>`).join('');$('nav.dock').onclick=e=>{const b=e.target.closest('button');if(!b)return;sfx.tap();if(b.dataset.r==='loop'&&!L){const t=nextTarget();return startItem(t.u.id,t.i)}go(b.dataset.r)};go('home')});
+document.addEventListener('DOMContentLoaded',()=>{$('nav.dock').innerHTML=[['home','home','home'],['path','map','path'],['loop','target','practice'],['free','pen','free']].map(x=>`<button data-r="${x[0]}"><span>${ico(x[1])}</span>${tx(x[2])}</button>`).join('');$('nav.dock').onclick=e=>{const b=e.target.closest('button');if(!b)return;sfx.tap();if(b.dataset.r==='loop'&&!L){const t=nextTarget();return startItem(t.u.id,t.i)}go(b.dataset.r)};go('home')});
 </script></body></html>

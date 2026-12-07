@@ -567,7 +567,7 @@ Ich muss arbeiten.|I have to work.|يجب أن أعمل.
 Du musst viel lernen.|You have to study a lot.|عليك أن تتعلم كثيرًا.
 Sie muss zum Arzt gehen.|She has to go to the doctor.|عليها أن تذهب إلى الطبيب.
 Wir müssen jetzt gehen.|We have to go now.|علينا أن نذهب الآن.
-Ich muss heute nicht arbeiten.|I do not have to work today.|لا يجب أن أعمل اليوم.|müssen + nicht means "do not need to".|müssen مع nicht تعني «ليس مضطرًا».
+Ich muss heute nicht arbeiten.|I do not have to work today.|لا يلزم أن أعمل اليوم.|müssen + nicht means "do not need to".|müssen مع nicht تعني «ليس مضطرًا».
 Ich will Deutsch lernen.|I want to learn German.|أريد أن أتعلم الألمانية.
 Er will nach Deutschland ziehen.|He wants to move to Germany.|يريد أن ينتقل إلى ألمانيا.
 Ich möchte einen Termin machen.|I would like to make an appointment.|أريد أن أحجز موعدًا.
@@ -579,7 +579,7 @@ Du darfst jetzt gehen.|You may go now.|يمكنك أن تذهب الآن.
 Du sollst mehr Wasser trinken.|You should drink more water.|عليك أن تشرب ماءً أكثر.
 Der Patient soll viel schlafen.|The patient should sleep a lot.|على المريض أن ينام كثيرًا.
 Ihr müsst pünktlich sein.|You (plural) must be on time.|عليكم أن تكونوا في الموعد.
-Sie können hier warten.|You can wait here.|يمكنك الانتظار هنا.
+Sie können hier warten.|You can wait here.|يمكنكم الانتظار هنا.
 Kannst du langsamer sprechen?|Can you speak more slowly?|هل تستطيع أن تتكلم ببطء أكثر؟
 Ich kann das nicht lesen.|I cannot read that.|لا أستطيع قراءة هذا.`,
 {th:1,tbl:[['','können','müssen','wollen','dürfen','sollen'],['ich','kann','muss','will','darf','soll'],['du','kannst','musst','willst','darfst','sollst'],['er/sie/es','kann','muss','will','darf','soll'],['wir','können','müssen','wollen','dürfen','sollen'],['ihr','könnt','müsst','wollt','dürft','sollt'],['sie/Sie','können','müssen','wollen','dürfen','sollen']],noteAr:`الفعل المساعد (das Modalverb) يأخذ المكان الثاني، والفعل الأساسي يذهب إلى آخر الجملة بصيغة المصدر: Ich muss heute arbeiten.
@@ -811,7 +811,7 @@ der Großvater|the grandfather|الجد
 die Großmutter|the grandmother|الجدة
 der Onkel|the uncle|العم أو الخال
 die Tante|the aunt|العمة أو الخالة
-Ich habe zwei Geschwister.|I have two siblings.|عندي أخوان (أخ وأخت أو أخوان).
+Ich habe zwei Geschwister.|I have two siblings.|عندي أخوان (أخ وأخت، أو أخوان، أو أختان).
 Wie viele Geschwister hast du?|How many siblings do you have?|كم أخًا وأختًا عندك؟
 Mein Vater ist Ingenieur.|My father is an engineer.|أبي مهندس.
 Meine Mutter arbeitet als Lehrerin.|My mother works as a teacher.|أمي تعمل معلمة.
@@ -993,7 +993,7 @@ Er hilft seinem Vater.|He helps his father.|يساعد أباه.|Possessive in t
 Mit dem Auto fahre ich zur Arbeit.|I drive to work by car.|أذهب إلى العمل بالسيارة.
 Nach dem Essen gehe ich spazieren.|After the meal I go for a walk.|بعد الأكل أذهب في نزهة.
 Seit einem Jahr lerne ich Deutsch.|I have been learning German for a year.|أتعلم الألمانية منذ سنة.
-Von wem ist das Geschenk?|Who is the present from?|من صاحب الهدية؟
+Von wem ist das Geschenk?|Who is the present from?|مِمَّن الهدية؟
 Ich spreche mit ihm.|I speak with him.|أتحدث معه.`,
 {th:1,tbl:[['','masculine','feminine','neuter','plural'],['nominative','der','die','das','die'],['accusative','den','die','das','die'],['dative','dem','der','dem','den + n']],noteAr:`الجر (Dativ) حالة المفعول به غير المباشر: الشخص الذي يُعطى له شيء أو يُساعد أو يُنتمي إليه شيء. Ich helfe dem Mann.
 أدوات الجر: der وdas تصبحان dem، وdie تصبح der، والجمع يضيف n: den Kindern.
@@ -1014,7 +1014,7 @@ Ich hänge das Bild an die Wand.|I hang the picture on the wall.|أعلّق ال
 Der Bus steht vor der Praxis.|The bus is in front of the practice.|الحافلة أمام العيادة.
 Ich stelle das Auto vor das Haus.|I put the car in front of the house.|أضع السيارة أمام البيت.
 Der Garten ist hinter dem Haus.|The garden is behind the house.|الحديقة خلف البيت.
-Das Krankenhaus ist neben dem Park.|The hospital is next to the park.|المستشفى بجانب الحديقة.
+Das Krankenhaus ist neben dem Park.|The hospital is next to the park.|المستشفى بجانب المنتزه.
 Ich gehe in die Schule.|I go to school.|أذهب إلى المدرسة.|Feminine: die stays die.|المؤنث: die تبقى die.
 Wir sind in der Stadt.|We are in the city.|نحن في المدينة.
 Er arbeitet in einem Krankenhaus.|He works in a hospital.|يعمل في مستشفى.
@@ -1183,7 +1183,7 @@ Some verbs need the dative pronoun: sich etwas ansehen, sich die Hände waschen.
 Common ones: sich freuen, sich interessieren für, sich anmelden, sich beeilen, sich fühlen, sich setzen, sich erholen, sich treffen.`,
 `Ich wasche mich.|I wash myself.|أغسل نفسي.
 Du musst dich beeilen.|You have to hurry.|عليك أن تسرع.
-Er fühlt sich nicht gut.|He does not feel well.|لا يشعر بحال جيدة.
+Er fühlt sich nicht gut.|He does not feel well.|لا يشعر بخير.
 Wir freuen uns auf den Urlaub.|We are looking forward to the holiday.|نتطلع إلى العطلة.
 Ich interessiere mich für Medizin.|I am interested in medicine.|أهتم بالطب.
 Sie erholt sich zu Hause.|She is recovering at home.|تتعافى في البيت.
@@ -1297,7 +1297,7 @@ der Arztbrief|the discharge letter, the doctor's letter|تقرير الطبيب
 die Verlegung|the transfer to another ward|النقل إلى قسم آخر
 Die Anamnese wird bei der Aufnahme erhoben.|The medical history is taken at admission.|يُؤخذ التاريخ المرضي عند القبول.
 Der Aufnahmebefund wird dokumentiert.|The findings at admission are documented.|تُوثَّق نتائج الفحص عند القبول.
-Die Diagnose steht noch nicht fest.|The diagnosis is not yet confirmed.|التشخيص لم يُثبت بعد.
+Die Diagnose steht noch nicht fest.|The diagnosis is not yet confirmed.|التشخيص لم يتحدد بعد.
 Die Therapie wird angepasst.|The treatment is adjusted.|يُعدَّل العلاج.
 Der Verlauf ist unauffällig.|The course is unremarkable.|مسار المرض طبيعي.
 Die Vitalwerte werden alle vier Stunden gemessen.|The vital signs are measured every four hours.|تُقاس العلامات الحيوية كل أربع ساعات.

@@ -241,6 +241,13 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:150px;backg
 .morep .lesson{margin-top:10px}
 
 .bigbtn.rec{box-shadow:0 0 0 6px rgba(255,107,122,.22)}
+
+@media(max-width:430px){
+ .hero{grid-template-columns:1fr;gap:10px}
+ .hero .ring{margin:0 auto}
+ .hero h1{font-size:23px;line-height:1.25}
+ .hero .mut{font-size:14px}
+}
 </style></head><body><div class="aurora"><i></i><i></i><i></i></div><div class="app" id="app"></div><nav class="dock"></nav><canvas id="fx"></canvas>
 <script src="data.js"></script>
 <script>const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',flame:'<path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-8-2 2-2 3-3 3 0-3-1-6-4-8 0 4-4 6-4 12 0 4 3 8 7 8z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',turtle:'<path d="M3 15c0-5 4-8 9-8s9 3 9 8zM3 15h18M8 18v2M16 18v2"/>',play:'<path d="M7 4l13 8-13 8z"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6"/><path d="M20 4v14h-6"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>'};
@@ -269,7 +276,8 @@ function countUp(el,to){const t0=performance.now();(function s(t){const p=Math.m
 function ringSVG(p,size=96,w=9,col='url(#g)',lab,sub){const r=(size-w)/2,c=2*Math.PI*r;return`<div class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#35e0c2"/></linearGradient></defs><circle class="bg" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke-width="${w}"/><circle class="fg" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-to="${c*(1-Math.min(1,p))}"/></svg><div class="c"><b>${lab??''}</b><span>${sub??''}</span></div></div>`}
 function animRings(root=document){requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.ring .fg',root).forEach(e=>e.style.strokeDashoffset=e.dataset.to)))}
 // ---------- speech out ----------
-let VOICES=[];function loadVoices(){try{VOICES=speechSynthesis.getVoices()||[]}catch(e){VOICES=[]}}
+let VOICES=[];function loadVoices(){try{VOICES=speechSynthesis.getVoices()||[]}catch(e){VOICES=[]}
+ const box=document.getElementById('speechNote');if(box&&box.dataset.k==='voice'&&deVoice()){box.dataset.k='';box.innerHTML=''}}
 if(typeof window.speechSynthesis!=='undefined'&&window.speechSynthesis){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}}
 function deVoice(){return VOICES.find(v=>/^de[-_]DE/i.test(v.lang))||VOICES.find(v=>/^de/i.test(v.lang))||null}
 const canSpeak=(typeof window.speechSynthesis!=='undefined')&&!!window.speechSynthesis&&typeof window.speechSynthesis.speak==='function';
@@ -474,7 +482,8 @@ $('#t-en').onclick=()=>{S.set.en=!S.set.en;save();render();wireLoop()};$('#t-dic
 $('#mic').onclick=()=>recordAttempt(it);
 const ta=$('#in');[['#umk','ä'],['#umk2','ö'],['#umk3','ü'],['#umk4','ß']].forEach(([s,c])=>{const el=$(s);if(el)el.onclick=()=>{const a=ta.selectionStart;ta.setRangeText(c,a,ta.selectionEnd,'end');ta.focus()}});
 $('#chk').onclick=()=>checkWrite(it);ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();checkWrite(it)}});
-$('#nxt').onclick=advance;$('#skip').onclick=()=>advance(true)}
+$('#nxt').onclick=advance;$('#skip').onclick=()=>advance(true);
+setTimeout(()=>{if(canSpeak&&!deVoice())speechNote('voice')},1500)}
 function micNote(kind){const m=$('#micmsg');if(!m)return;const T={
  denied:['Microphone is blocked for this site. Tap the lock icon next to the address, choose Permissions, allow the microphone, then tap Record again.','الميكروفون محظور لهذا الموقع. اضغط رمز القفل بجانب العنوان، اختر «الأذونات»، اسمح بالميكروفون، ثم اضغط سجّل مرة أخرى.'],
  nomedia:['This browser cannot record audio. Open the link in Chrome.','هذا المتصفح لا يستطيع التسجيل. افتح الرابط في كروم.'],
@@ -565,5 +574,5 @@ function inAppGate(){
  $('#gateurl').onclick=()=>{try{const r=document.createRange();r.selectNodeContents($('#gateurl'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);document.execCommand('copy');toast('تم نسخ الرابط · Link copied')}catch(e){}};
  return true;
 }
-document.addEventListener('DOMContentLoaded',()=>{$('nav.dock').innerHTML=[['home','home','home'],['path','map','path'],['loop','target','practice'],['free','pen','free']].map(x=>`<button data-r="${x[0]}"><span>${ico(x[1])}</span>${tx(x[2])}</button>`).join('');$('nav.dock').onclick=e=>{const b=e.target.closest('button');if(!b)return;sfx.tap();if(b.dataset.r==='loop'&&!L){const t=nextTarget();return startItem(t.u.id,t.i)}go(b.dataset.r)};if(!inAppGate())go('home')});
+document.addEventListener('DOMContentLoaded',()=>{$('nav.dock').innerHTML=[['home','home','home'],['path','map','path'],['loop','target','practice'],['free','pen','free']].map(x=>`<button data-r="${x[0]}"><span>${ico(x[1])}</span>${tx(x[2])}</button>`).join('');$('nav.dock').onclick=e=>{const b=e.target.closest('button');if(!b)return;sfx.tap();if(b.dataset.r==='loop'&&!L){const t=nextTarget();return startItem(t.u.id,t.i)}go(b.dataset.r)};if(inAppGate())return;const qp=new URLSearchParams(location.search),vw=qp.get('v');if(vw==='path'||vw==='free'||vw==='home'){go(vw)}else if(vw==='loop'){const qu=qp.get('u'),qi=parseInt(qp.get('i')||'0',10);if(qu&&unitById(qu)){const uu=unitById(qu);startItem(qu,(isFinite(qi)&&qi>=0&&qi<uu.items.length)?qi:0)}else go('home')}else go('home')});
 </script></body></html>

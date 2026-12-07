@@ -1376,6 +1376,67 @@ Die Wartung ist für Samstag geplant.|The maintenance is planned for Saturday.|�
 {noteAr:`لغة دعم التطبيقات اليومية في المستشفى: العطل هو Störung، والمستخدم der Anwender، والوصول der Zugriff، والصيانة die Wartung.
 وللإبلاغ عن عطل: Das System ist ausgefallen (تعطّل النظام)، وDer Fehler tritt nur morgens auf (الخطأ يظهر في الصباح فقط).`})
 ];
+const B1V=[
+P('b1-passivepast','B1','core','The passive in the past',
+`Past passive: wurde (from werden) in second place, participle at the end. "Das System wurde installiert."
+Perfect passive: sein + participle + worden. "Das System ist installiert worden." Note "worden", not "geworden", in the passive.
+Plural: wurden. "Die Daten wurden gespeichert."`,
+`Das System wurde letzte Woche installiert.|The system was installed last week.|ثُبّت النظام الأسبوع الماضي.
+Der Patient wurde gestern operiert.|The patient was operated on yesterday.|أُجريت للمريض عملية أمس.
+Die Daten wurden gespeichert.|The data were stored.|حُفظت البيانات.
+Das Problem wurde schnell gelöst.|The problem was solved quickly.|حُلّت المشكلة بسرعة.
+Die Software ist aktualisiert worden.|The software has been updated.|تم تحديث البرنامج.|Perfect passive uses "worden".|التام في المبني للمجهول يستخدم worden.
+Die Akte ist geschlossen worden.|The record has been closed.|تم إغلاق الملف.
+Wann wurde das Krankenhaus gebaut?|When was the hospital built?|متى بُني المستشفى؟
+Die Station wurde 1998 eröffnet.|The ward was opened in 1998.|افتُتح القسم في عام 1998.
+Die Ergebnisse wurden dokumentiert.|The results were documented.|وُثّقت النتائج.
+Der Fehler wurde behoben.|The error was fixed.|أُصلح الخطأ.
+Die Anwender wurden informiert.|The users were informed.|أُبلغ المستخدمون.
+Das Formular wurde nicht ausgefüllt.|The form was not filled in.|لم تُملأ الاستمارة.
+Das Projekt wurde verschoben.|The project was postponed.|أُجّل المشروع.
+Die Schulung ist abgesagt worden.|The training has been cancelled.|أُلغي التدريب.
+Die Geräte werden jedes Jahr geprüft.|The devices are checked every year.|تُفحص الأجهزة كل عام.|Present passive for contrast.|مبني للمجهول في المضارع للمقارنة.`,
+{noteAr:`المبني للمجهول في الماضي: wurde (من werden) في المكان الثاني واسم المفعول في الآخر. Das System wurde installiert.
+وفي الزمن التام: sein ثم اسم المفعول ثم worden. Das System ist installiert worden. ولاحظ worden وليس geworden في المبني للمجهول.
+والجمع wurden: Die Daten wurden gespeichert.`}),
+P('b1-relative','B1','core','Relative clauses: der, die, das',
+`A relative clause describes a noun. The relative pronoun takes the gender and number of that noun, and its case from its job in the relative clause.
+The verb goes to the end: "Der Arzt, der mich untersucht hat, ist freundlich."
+With a preposition the preposition comes first: "die Firma, bei der ich arbeite".`,
+`Der Arzt, der mich untersucht hat, ist sehr freundlich.|The doctor who examined me is very friendly.|الطبيب الذي فحصني لطيف جدًا.
+Die Kollegin, die das Projekt leitet, ist heute nicht da.|The colleague who leads the project is not here today.|الزميلة التي تقود المشروع ليست هنا اليوم.
+Das System, das wir benutzen, ist alt.|The system that we use is old.|النظام الذي نستخدمه قديم.
+Die Patienten, die heute kommen, sind acht.|The patients who are coming today are eight.|المرضى الذين سيأتون اليوم ثمانية.
+Das ist der Kollege, mit dem ich arbeite.|That is the colleague I work with.|هذا هو الزميل الذي أعمل معه.|Preposition first, dative pronoun.|حرف الجر أولًا، والضمير في حالة الجر.
+Die Firma, bei der ich arbeite, ist in Berlin.|The company I work for is in Berlin.|الشركة التي أعمل بها في برلين.
+Der Bericht, den ich geschickt habe, ist fertig.|The report I sent is finished.|التقرير الذي أرسلته جاهز.|Accusative: den.|نصب: den.
+Das Zimmer, in dem der Patient liegt, ist ruhig.|The room in which the patient lies is quiet.|الغرفة التي يرقد فيها المريض هادئة.
+Ich kenne den Mann, der dort steht.|I know the man who is standing there.|أعرف الرجل الواقف هناك.
+Das ist die Ärztin, deren Termin ich habe.|That is the doctor whose appointment I have.|هذه هي الطبيبة التي عندها موعدي.|"deren" = whose, feminine.|deren تعني «التي لها».
+Die Software, die wir nutzen, ist veraltet.|The software that we use is outdated.|البرنامج الذي نستخدمه قديم.
+Der Patient, dem ich geholfen habe, ist gegangen.|The patient I helped has left.|المريض الذي ساعدته ذهب.|Dative: dem.|جر: dem.`,
+{noteAr:`الجملة الوصلية تصف اسمًا. وضمير الوصل يأخذ جنس ذلك الاسم وعدده، وحالته الإعرابية من وظيفته في الجملة الوصلية.
+والفعل يذهب إلى آخر الجملة: Der Arzt, der mich untersucht hat, ist freundlich.
+ومع حرف جر يأتي حرف الجر أولًا: die Firma, bei der ich arbeite.`}),
+P('b1-calls','B1','core','Complaints and work calls',
+`Phrases for a work call about a problem: reporting it, asking to be connected, asking for written confirmation, and staying polite while being firm.
+"Bleiben Sie bitte in der Leitung" means please hold the line. "Ich gebe das weiter" means I will pass it on.`,
+`Ich rufe wegen der Störung an.|I am calling about the fault.|أتصل بخصوص العطل.
+Können Sie mich bitte mit der Technik verbinden?|Could you connect me to the technical team, please?|هل يمكنك تحويلي إلى الفريق التقني من فضلك؟
+Ich habe eine Beschwerde.|I have a complaint.|لدي شكوى.
+Das Problem besteht seit gestern.|The problem has existed since yesterday.|المشكلة قائمة منذ أمس.
+Ich habe das schon zweimal gemeldet.|I have already reported this twice.|أبلغت عن هذا مرتين بالفعل.
+Wir kümmern uns darum.|We will take care of it.|سنتولى الأمر.
+Ich gebe das weiter.|I will pass it on.|سأحوّل الأمر.
+Können Sie mir das schriftlich bestätigen?|Can you confirm that in writing?|هل يمكنك تأكيد ذلك كتابيًا؟
+Ich rufe später noch einmal an.|I will call again later.|سأتصل مرة أخرى لاحقًا.
+Es tut mir leid, das war unser Fehler.|I am sorry, that was our mistake.|أعتذر، كان هذا خطأنا.
+Bleiben Sie bitte in der Leitung.|Please hold the line.|ابقَ على الخط من فضلك.
+Wann können Sie das erledigen?|When can you get that done?|متى يمكنك إنجاز ذلك؟
+Vielen Dank für Ihre Hilfe.|Thank you for your help.|شكرًا على مساعدتك.`,
+{noteAr:`عبارات لمكالمة عمل بخصوص مشكلة: الإبلاغ عنها، وطلب التحويل، وطلب تأكيد كتابي، والبقاء مؤدبًا مع الحزم.
+وBleiben Sie bitte in der Leitung تعني «ابقَ على الخط». وIch gebe das weiter تعني «سأحوّل الأمر».`})
+];
 const REST=[
 {id:'a2a',lvl:'A2',trk:'core',t:'The past: Perfekt',note:'Everyday past = haben or sein (conjugated, position 2) + Partizip II at the very end. Verbs of movement or change of state use sein: ich bin gefahren. Most others use haben: ich habe gearbeitet.',items:[
 ['Gestern habe ich lange gearbeitet.','Yesterday I worked for a long time.'],['Am Wochenende bin ich nach Kairo gefahren.','At the weekend I went to Cairo.'],['Ich habe einen Termin gemacht.','I made an appointment.'],['Haben Sie schon gegessen?','Have you eaten yet?'],['Wir sind gestern ins Kino gegangen.','We went to the cinema yesterday.'],['Ich habe drei Jahre Deutsch gelernt.','I have studied German for three years.'],['Er hat mich gestern angerufen.','He called me yesterday.']]},
@@ -1408,5 +1469,5 @@ const REST=[
 {id:'b2h1',lvl:'B2',trk:'health',t:'Health IT and data in professional German',note:'Technical German is dense: long noun phrases and the passive. Break each sentence at its verb and its nouns to read it. Interoperabilität, Datenschutz and Routinedaten are core terms for hospital IT roles.',items:[
 ['Die Einführung der elektronischen Patientenakte erfordert eine sorgfältige Schulung des Personals.','Introducing the electronic patient record requires careful training of the staff.'],['Die Interoperabilität zwischen den Systemen ist eine zentrale Herausforderung.','Interoperability between the systems is a central challenge.'],['Die Auswertung der Routinedaten ermöglicht eine bessere Steuerung der Ressourcen.','Analysing routine data enables better control of resources.'],['Datenschutzrechtlich ist die Weitergabe nur mit Einwilligung zulässig.','Under data protection law, passing it on is only permitted with consent.'],['Die Qualitätssicherung stützt sich auf standardisierte Kennzahlen.','Quality assurance relies on standardised indicators.'],['Wir haben die Abläufe in der Notaufnahme analysiert und Engpässe identifiziert.','We analysed the processes in the emergency department and identified bottlenecks.']]}
 ]
-const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...A2H,...A2B,...A2C,...B1U,...REST];
+const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...A2H,...A2B,...A2C,...B1U,...B1V,...REST];
 const UNITS=ALL.filter(u=>u.items.every(i=>i[3]));const PENDING=ALL.filter(u=>!u.items.every(i=>i[3]));

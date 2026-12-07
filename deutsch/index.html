@@ -1123,6 +1123,141 @@ Der Patient liegt auf Station drei.|The patient is on ward three.|المريض �
 Die Krankenschwester bringt die Medikamente.|The nurse brings the medicines.|الممرضة تحضر الأدوية.`,
 {noteAr:`أول زيارة لعيادة أو مستشفى: التسجيل والاستمارات وغرفة الانتظار وبطاقة التأمين. استخدم Sie مع الموظفين.`})
 ];
+const A2U=[
+P('a2-perfect','A2','core','The perfect tense: talking about the past',
+`Most past events use the perfect tense: haben or sein in second place, and the participle at the end. "Ich habe gearbeitet."
+Regular participles: ge + stem + t (arbeiten, gearbeitet). Strong verbs: ge + changed stem + en (lesen, gelesen).
+No ge- with verbs on be-, ver-, er- (besucht, verstanden) or on -ieren (studiert).
+sein, not haben, with movement and change: gegangen, gefahren, gekommen, geblieben, geworden, aufgestanden.
+Separable verbs put ge- inside: aufgestanden, angerufen, angekommen.`,
+`Ich habe heute viel gearbeitet.|I worked a lot today.|عملت كثيرًا اليوم.|Regular: ge + arbeit + et.|فعل منتظم: ge + arbeit + et.
+Hast du das Buch gelesen?|Have you read the book?|هل قرأت الكتاب؟|Strong verb: lesen, gelesen.|فعل قوي: lesen ثم gelesen.
+Wir haben in Berlin gewohnt.|We lived in Berlin.|سكنّا في برلين.
+Er ist nach Hause gegangen.|He went home.|ذهب إلى البيت.|Movement: sein, not haben.|حركة: نستخدم sein لا haben.
+Ich bin mit dem Zug gefahren.|I travelled by train.|سافرت بالقطار.
+Sie ist gestern gekommen.|She came yesterday.|جاءت أمس.
+Wir sind zu Hause geblieben.|We stayed at home.|بقينا في البيت.|bleiben takes sein.|الفعل bleiben يأخذ sein.
+Ich habe einen Termin gemacht.|I made an appointment.|حجزت موعدًا.
+Der Arzt hat mich untersucht.|The doctor examined me.|فحصني الطبيب.|untersuchen has no ge-.|الفعل untersuchen بلا ge-.
+Ich habe die Tabletten genommen.|I took the tablets.|أخذت الأقراص.
+Hast du schon gegessen?|Have you eaten yet?|هل أكلت بعد؟
+Ich habe noch nicht gegessen.|I have not eaten yet.|لم آكل بعد.
+Sie hat mir geholfen.|She helped me.|ساعدتني.
+Er hat das nicht verstanden.|He did not understand that.|لم يفهم ذلك.|verstehen has no ge-.|الفعل verstehen بلا ge-.
+Ich habe Medizin studiert.|I studied medicine.|درست الطب.|Verbs on -ieren take no ge-.|الأفعال المنتهية بـ -ieren بلا ge-.
+Das hat gut funktioniert.|That worked well.|هذا نجح جيدًا.
+Ich bin früh aufgestanden.|I got up early.|استيقظت باكرًا.|Separable: ge- goes inside.|الفعل المنفصل: ge- في الوسط.
+Er hat mich angerufen.|He called me.|اتصل بي.
+Wann bist du angekommen?|When did you arrive?|متى وصلت؟
+Die Schmerzen sind besser geworden.|The pain has got better.|تحسّن الألم.|werden, geworden, with sein.|werden ثم geworden مع sein.
+Ich habe nichts gegessen.|I ate nothing.|لم آكل شيئًا.`,
+{th:1,tbl:[['','haben','sein'],['most verbs','gearbeitet, gelesen, gemacht',''],['movement and change','','gegangen, gefahren, gekommen'],['stay, become','','geblieben, geworden']],noteAr:`معظم أحداث الماضي تُقال بالزمن التام (Perfekt): haben أو sein في المكان الثاني، واسم المفعول (Partizip) في آخر الجملة. Ich habe gearbeitet.
+الأفعال المنتظمة: ge + الجذر + t (arbeiten ثم gearbeitet). والأفعال القوية: ge + الجذر المتغير + en (lesen ثم gelesen).
+ولا نضيف ge- مع الأفعال المبدوءة بـ be- أو ver- أو er- (besucht، verstanden) ولا مع المنتهية بـ -ieren (studiert).
+ونستخدم sein لا haben مع الحركة والتغيّر: gegangen، gefahren، gekommen، geblieben، geworden، aufgestanden.
+والأفعال المنفصلة تضع ge- في وسطها: aufgestanden، angerufen، angekommen.`}),
+P('a2-dative','A2','core','The dative case',
+`The dative is the case of the indirect object: the person something is given to, helped, or belongs to. "Ich helfe dem Mann."
+Articles in the dative: der and das become dem, die becomes der, and the plural adds -n: den Kindern.
+Some verbs always take the dative: helfen, danken, gefallen, gehören, passen, schmecken, antworten, folgen.
+The dative pronouns: mir, dir, ihm, ihr, uns, euch, ihnen.`,
+`Ich helfe dem Mann.|I help the man.|أساعد الرجل.|helfen always takes the dative.|الفعل helfen يأخذ الجر دائمًا.
+Wir danken Ihnen für die Hilfe.|We thank you for the help.|نشكركم على المساعدة.
+Ich danke dir.|I thank you.|أشكرك.
+Das Buch gehört dem Lehrer.|The book belongs to the teacher.|الكتاب للمعلم.
+Der Termin passt mir gut.|The appointment suits me well.|الموعد يناسبني.
+Die Suppe schmeckt dem Kind.|The soup tastes good to the child.|الحساء يعجب الطفل.
+Ich antworte der Ärztin.|I answer the doctor (female).|أجيب الطبيبة.
+Ich gebe dem Patienten die Tabletten.|I give the patient the tablets.|أعطي المريض الأقراص.
+Ich gebe der Patientin das Rezept.|I give the patient (female) the prescription.|أعطي المريضة الوصفة.
+Er zeigt mir den Weg.|He shows me the way.|يُظهر لي الطريق.
+Das gefällt mir sehr.|I like that very much.|هذا يعجبني كثيرًا.
+Ich wünsche dir gute Besserung.|I wish you a speedy recovery.|أتمنى لك الشفاء العاجل.
+Es geht mir gut.|I am well.|أنا بخير.
+Das tut mir leid.|I am sorry.|أنا آسف.
+Er hilft seinem Vater.|He helps his father.|يساعد أباه.|Possessive in the dative: seinem.|الملكية في الجر: seinem.
+Mit dem Auto fahre ich zur Arbeit.|I drive to work by car.|أذهب إلى العمل بالسيارة.
+Nach dem Essen gehe ich spazieren.|After the meal I go for a walk.|بعد الأكل أذهب في نزهة.
+Seit einem Jahr lerne ich Deutsch.|I have been learning German for a year.|أتعلم الألمانية منذ سنة.
+Von wem ist das Geschenk?|Who is the present from?|من صاحب الهدية؟
+Ich spreche mit ihm.|I speak with him.|أتحدث معه.`,
+{th:1,tbl:[['','masculine','feminine','neuter','plural'],['nominative','der','die','das','die'],['accusative','den','die','das','die'],['dative','dem','der','dem','den + n']],noteAr:`الجر (Dativ) حالة المفعول به غير المباشر: الشخص الذي يُعطى له شيء أو يُساعد أو يُنتمي إليه شيء. Ich helfe dem Mann.
+أدوات الجر: der وdas تصبحان dem، وdie تصبح der، والجمع يضيف n: den Kindern.
+وهناك أفعال تأخذ الجر دائمًا: helfen وdanken وgefallen وgehören وpassen وschmecken وantworten وfolgen.
+وضمائر الجر: mir وdir وihm وihr وuns وeuch وihnen.`}),
+P('a2-twoway','A2','core','Where and where to: in, an, auf, über, unter, vor, hinter, neben',
+`These nine prepositions take the dative for a place (wo?) and the accusative for a direction (wohin?).
+"Ich bin im Büro" (where, dative). "Ich gehe ins Büro" (where to, accusative).
+in + dem = im, in + das = ins, an + dem = am, an + das = ans.`,
+`Ich bin im Büro.|I am in the office.|أنا في المكتب.|Place: dative, im = in dem.|مكان: جر، وim هي in dem.
+Ich gehe in die Apotheke.|I go into the pharmacy.|أدخل إلى الصيدلية.|Direction: accusative, so in die.|اتجاه: نصب، لذلك in die.
+Die Tabletten liegen auf dem Tisch.|The tablets are on the table.|الأقراص على الطاولة.|Place: dative, auf dem.|مكان: جر، auf dem.
+Ich lege das Buch auf den Tisch.|I put the book on the table.|أضع الكتاب على الطاولة.|Direction: accusative.|اتجاه: نصب.
+Die Katze sitzt unter dem Stuhl.|The cat is sitting under the chair.|القطة جالسة تحت الكرسي.
+Die Katze läuft unter den Stuhl.|The cat runs under the chair.|القطة تركض تحت الكرسي.
+Der Schrank steht an der Wand.|The cupboard stands against the wall.|الخزانة عند الجدار.
+Ich hänge das Bild an die Wand.|I hang the picture on the wall.|أعلّق الصورة على الجدار.
+Der Bus steht vor der Praxis.|The bus is in front of the practice.|الحافلة أمام العيادة.
+Ich stelle das Auto vor das Haus.|I put the car in front of the house.|أضع السيارة أمام البيت.
+Der Garten ist hinter dem Haus.|The garden is behind the house.|الحديقة خلف البيت.
+Das Krankenhaus ist neben dem Park.|The hospital is next to the park.|المستشفى بجانب الحديقة.
+Ich gehe in die Schule.|I go to school.|أذهب إلى المدرسة.|Feminine: die stays die.|المؤنث: die تبقى die.
+Wir sind in der Stadt.|We are in the city.|نحن في المدينة.
+Er arbeitet in einem Krankenhaus.|He works in a hospital.|يعمل في مستشفى.
+Wir treffen uns am Bahnhof.|We meet at the station.|نتقابل في محطة القطار.|am = an dem.|am هي an dem.
+Wir warten auf den Arzt.|We are waiting for the doctor.|ننتظر الطبيب.|auf + accusative with warten.|auf مع النصب بعد warten.
+Ich freue mich auf das Wochenende.|I look forward to the weekend.|أتطلع إلى عطلة نهاية الأسبوع.
+Ich denke an dich.|I think of you.|أفكر فيك.
+Sie wohnt in einer kleinen Wohnung.|She lives in a small flat.|تسكن في شقة صغيرة.`,
+{noteAr:`حروف الجر التسعة هذه تأخذ الجر للمكان (wo؟) والنصب للاتجاه (wohin؟).
+Ich bin im Büro (أين، جر). وIch gehe ins Büro (إلى أين، نصب).
+وin + dem = im، وin + das = ins، وan + dem = am، وan + das = ans.`}),
+P('a2-compare','A2','core','Comparing: faster, better, best',
+`Comparative: add -er to the adjective, then "als" for the comparison. "schneller als ich" (faster than me). Many short adjectives add an umlaut: alt, älter; groß, größer.
+Superlative: "am" + adjective + -sten: "am schnellsten". With "der/die/das" it is "-ste": "der beste Arzt".
+Irregular: gut, besser, am besten; gern, lieber, am liebsten; viel, mehr, am meisten; hoch, höher, am höchsten.`,
+`Der Zug ist schneller als der Bus.|The train is faster than the bus.|القطار أسرع من الحافلة.
+Mein Bruder ist älter als ich.|My brother is older than me.|أخي أكبر مني.
+Berlin ist größer als Bonn.|Berlin is bigger than Bonn.|برلين أكبر من بون.
+Ich bin genauso müde wie du.|I am as tired as you.|أنا متعب مثلك تمامًا.|"so ... wie" for equal.|so ... wie للمساواة.
+Das Wetter ist heute besser als gestern.|The weather is better today than yesterday.|الطقس اليوم أفضل من أمس.
+Dieses Medikament ist besser.|This medicine is better.|هذا الدواء أفضل.
+Der Arzt sagt, ich soll mehr schlafen.|The doctor says I should sleep more.|يقول الطبيب إن عليّ أن أنام أكثر.
+Ich trinke lieber Tee.|I prefer to drink tea.|أفضّل شرب الشاي.
+Am liebsten trinke ich Wasser.|Most of all I like drinking water.|أكثر ما أحب أن أشرب الماء.
+Der schnellste Zug fährt um acht.|The fastest train leaves at eight.|أسرع قطار يغادر في الثامنة.
+Das ist die beste Lösung.|That is the best solution.|هذا أفضل حل.
+Er ist der jüngste Patient hier.|He is the youngest patient here.|هو أصغر مريض هنا.
+Ich gehe am liebsten zu Fuß.|I prefer to walk.|أفضل المشي.
+Das Zimmer ist kleiner als das andere.|The room is smaller than the other one.|الغرفة أصغر من الأخرى.
+Welches ist billiger?|Which one is cheaper?|أيهما أرخص؟
+Je mehr ich lerne, desto besser verstehe ich.|The more I learn, the better I understand.|كلما تعلمت أكثر فهمت أفضل.|"je ... desto" grows together.|je ... desto تعني «كلما».`,
+{noteAr:`المقارنة: نضيف -er إلى الصفة ثم als للمقارنة: schneller als ich (أسرع مني). وكثير من الصفات القصيرة تضيف umlaut: alt ثم älter، وgroß ثم größer.
+والتفضيل: am + الصفة + sten، مثل am schnellsten. ومع der/die/das تكون -ste: der beste Arzt.
+والشاذة: gut ثم besser ثم am besten، وgern ثم lieber ثم am liebsten، وviel ثم mehr ثم am meisten، وhoch ثم höher ثم am höchsten.`}),
+P('a2-subordinate','A2','core','Joining sentences: weil, dass, wenn, obwohl',
+`With weil (because), dass (that), wenn (if, when) and obwohl (although), the conjugated verb moves to the very end of the clause. "Ich lerne Deutsch, weil ich in Deutschland arbeiten will."
+With "denn" the word order stays normal: "Ich bleibe zu Hause, denn ich bin krank."
+If the clause comes first, the main clause starts with the verb: "Weil ich krank bin, bleibe ich zu Hause."`,
+`Ich lerne Deutsch, weil ich in Deutschland arbeiten will.|I am learning German because I want to work in Germany.|أتعلم الألمانية لأنني أريد العمل في ألمانيا.|"will" goes to the end.|الفعل will في الآخر.
+Ich bleibe zu Hause, weil ich krank bin.|I am staying at home because I am ill.|أبقى في البيت لأنني مريض.
+Er kann nicht kommen, weil er arbeiten muss.|He cannot come because he has to work.|لا يستطيع المجيء لأنه يجب أن يعمل.
+Ich glaube, dass er Recht hat.|I think that he is right.|أعتقد أنه على حق.|dass sends "hat" to the end.|dass تُرسل hat إلى الآخر.
+Sie sagt, dass sie morgen kommt.|She says that she is coming tomorrow.|تقول إنها ستأتي غدًا.
+Ich weiß, dass das schwer ist.|I know that this is difficult.|أعرف أن هذا صعب.
+Wenn ich Zeit habe, gehe ich schwimmen.|When I have time, I go swimming.|عندما يكون لدي وقت أذهب للسباحة.|Clause first: the main verb follows.|الجملة الثانوية أولًا: يأتي الفعل بعدها.
+Wenn es morgen regnet, bleibe ich zu Hause.|If it rains tomorrow, I will stay at home.|إذا أمطرت غدًا سأبقى في البيت.
+Ich rufe dich an, wenn ich angekommen bin.|I will call you when I have arrived.|سأتصل بك عندما أصل.
+Obwohl ich müde bin, lerne ich weiter.|Although I am tired, I keep studying.|رغم أنني متعب، أستمر في التعلم.
+Er geht zur Arbeit, obwohl er Fieber hat.|He goes to work although he has a fever.|يذهب إلى العمل رغم أن عنده حرارة.
+Ich bleibe zu Hause, denn ich bin krank.|I am staying at home, because I am ill.|أبقى في البيت، لأنني مريض.|After "denn" the word order is normal.|بعد denn يبقى ترتيب الكلمات عاديًا.
+Ich komme nicht, weil ich keine Zeit habe.|I am not coming because I have no time.|لن آتي لأنه ليس لدي وقت.
+Sie arbeitet im Krankenhaus, weil sie Ärztin ist.|She works in the hospital because she is a doctor.|تعمل في المستشفى لأنها طبيبة.
+Ich hoffe, dass du bald gesund wirst.|I hope that you get well soon.|أرجو أن تتعافى قريبًا.`,
+{noteAr:`مع weil (لأن) وdass (أن) وwenn (إذا أو عندما) وobwohl (رغم أن) ينتقل الفعل المصرّف إلى آخر الجملة الثانوية. Ich lerne Deutsch, weil ich in Deutschland arbeiten will.
+ومع denn يبقى ترتيب الكلمات عاديًا: Ich bleibe zu Hause, denn ich bin krank.
+وإذا جاءت الجملة الثانوية أولًا، بدأت الجملة الرئيسية بالفعل: Weil ich krank bin, bleibe ich zu Hause.`})
+];
 const REST=[
 {id:'a2a',lvl:'A2',trk:'core',t:'The past: Perfekt',note:'Everyday past = haben or sein (conjugated, position 2) + Partizip II at the very end. Verbs of movement or change of state use sein: ich bin gefahren. Most others use haben: ich habe gearbeitet.',items:[
 ['Gestern habe ich lange gearbeitet.','Yesterday I worked for a long time.'],['Am Wochenende bin ich nach Kairo gefahren.','At the weekend I went to Cairo.'],['Ich habe einen Termin gemacht.','I made an appointment.'],['Haben Sie schon gegessen?','Have you eaten yet?'],['Wir sind gestern ins Kino gegangen.','We went to the cinema yesterday.'],['Ich habe drei Jahre Deutsch gelernt.','I have studied German for three years.'],['Er hat mich gestern angerufen.','He called me yesterday.']]},
@@ -1155,7 +1290,7 @@ const REST=[
 {id:'b2h1',lvl:'B2',trk:'health',t:'Health IT and data in professional German',note:'Technical German is dense: long noun phrases and the passive. Break each sentence at its verb and its nouns to read it. Interoperabilität, Datenschutz and Routinedaten are core terms for hospital IT roles.',items:[
 ['Die Einführung der elektronischen Patientenakte erfordert eine sorgfältige Schulung des Personals.','Introducing the electronic patient record requires careful training of the staff.'],['Die Interoperabilität zwischen den Systemen ist eine zentrale Herausforderung.','Interoperability between the systems is a central challenge.'],['Die Auswertung der Routinedaten ermöglicht eine bessere Steuerung der Ressourcen.','Analysing routine data enables better control of resources.'],['Datenschutzrechtlich ist die Weitergabe nur mit Einwilligung zulässig.','Under data protection law, passing it on is only permitted with consent.'],['Die Qualitätssicherung stützt sich auf standardisierte Kennzahlen.','Quality assurance relies on standardised indicators.'],['Wir haben die Abläufe in der Notaufnahme analysiert und Engpässe identifiziert.','We analysed the processes in the emergency department and identified bottlenecks.']]}
 ]
-const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...REST];
+const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...REST];
 const UNITS=ALL.filter(u=>u.items.every(i=>i[3]));const PENDING=ALL.filter(u=>!u.items.every(i=>i[3]));
 
 const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',flame:'<path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-8-2 2-2 3-3 3 0-3-1-6-4-8 0 4-4 6-4 12 0 4 3 8 7 8z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',turtle:'<path d="M3 15c0-5 4-8 9-8s9 3 9 8zM3 15h18M8 18v2M16 18v2"/>',play:'<path d="M7 4l13 8-13 8z"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6"/><path d="M20 4v14h-6"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>'};
@@ -1285,7 +1420,7 @@ stage0:['Stage 0','المرحلة صفر','Stufe 0'],foundations:['Foundations',
 dictOn:['Dictation: hide sentence','إملاء: أخفِ الجملة','Diktat: Satz ausblenden'],dictOff:['Show sentence','أظهر الجملة','Satz zeigen']
 };
 const A2GATE='A2';
-function a2Done(){const p=levelProg(A2GATE);return p.t>0&&p.d>=p.t}
+function a2Done(){const p=levelProg(A2GATE,'core');return p.t>0&&p.d>=p.t}
 function uiMode(){return S.set.lang||(a2Done()?'de':'ae')}
 const _ix=(k,i)=>(I18N[k]||[k,k,k])[i];
 // html: English with Arabic beside it (before A2), or German only
@@ -1329,7 +1464,7 @@ function pathView(){let h=`<div class="seg"><button data-t="core" class="${trk==
 if(trk==='core'&&levelProg('F').d<levelProg('F').t)h+=`<div class="card" style="margin-bottom:6px">${bi('Starting from zero? Start with Stage 0, then the Foundations, in order. Already know a unit? Use "I know this" to skip it.','تبدأ من الصفر؟ ابدأ بالمرحلة صفر ثم الأساسيات بالترتيب. تعرف وحدة بالفعل؟ استخدم «أعرف هذا» لتخطيها.')}</div>`;
 if(trk==='health')h+=`<div class="card" style="margin-bottom:6px">${bi('Health track. Vocabulary and sentences you will meet in a German hospital or at a health-IT employer. It starts at A1 and runs alongside the core path. Do Stage 0 and the Foundations in Core first.','مسار الصحة: مفردات وجمل ستقابلها في مستشفى ألماني أو عند جهة عمل في تقنية الصحة. يبدأ من A1 ويسير بجانب المسار الأساسي. أنهِ المرحلة صفر والأساسيات في المسار الأساسي أولًا.')}</div>`;
 const cur=nextTarget().u.id;
-LEVELS.forEach(l=>{const us=UNITS.filter(u=>u.lvl===l.id&&u.trk===trk);if(!us.length)return;const p=levelProg(l.id,trk);h+=`<div class="lvhead"><b>${lvName(l.id)}</b><span class="mut sm">${esc(l.sub)}</span></div><div class="bar"><i style="width:${p.t?p.d/p.t*100:0}%"></i></div><div class="sm mut">${p.d} / ${p.t} · ${tx('sentences')}</div><div class="path">${us.map((u,k)=>{const d=unitDone(u.id),n=u.items.length;return`<button class="node ${d===n?'done':''} ${u.id===cur?'cur':''}" data-u="${u.id}" style="animation-delay:${k*60}ms">${ringSVG(d/n,52,6,'url(#g)',d===n?'✓':d,'')}<div><div class="t">${esc(u.t)}</div><div class="s">${n} · ${tx('sentences')}${u.trk==='health'?' · '+tx('health'):''}</div></div>${d<n?`<span class="skipb" data-k="${u.id}">${tx('know')}</span>`:''}</button>`}).join('')}</div>`});
+LEVELS.forEach(l=>{const us=UNITS.filter(u=>u.lvl===l.id&&u.trk===trk);if(!us.length)return;const p=levelProg(l.id,trk);h+=`<div class="lvhead"><b>${lvName(l.id)}</b><span class="mut sm">${esc(l.sub)}</span></div><div class="bar"><i style="width:${p.t?p.d/p.t*100:0}%"></i></div><div class="sm mut">${p.d} / ${p.t} ${tx('sentences')}</div><div class="path">${us.map((u,k)=>{const d=unitDone(u.id),n=u.items.length;return`<button class="node ${d===n?'done':''} ${u.id===cur?'cur':''}" data-u="${u.id}" style="animation-delay:${k*60}ms">${ringSVG(d/n,52,6,'url(#g)',d===n?'✓':d,'')}<div><div class="t">${esc(u.t)}</div><div class="s">${n} ${tx('sentences')}${u.trk==='health'?' · '+tx('health'):''}</div></div>${d<n?`<span class="skipb" data-k="${u.id}">${tx('know')}</span>`:''}</button>`}).join('')}</div>`});
 const pend=PENDING.filter(u=>u.trk===trk).length;h+=`<div class="card" style="margin-top:22px">${bi('Still being built. Only units that are checked and have Arabic explanations are shown. '+(trk==='core'?'Stage 0 and A1 come first, then A2, B1 and B2.':'The health track starts at A1 and grows with the core path.')+' '+pend+' more units are in preparation and are not shown yet.','ما زال البناء مستمرًا. لا تظهر هنا إلا الوحدات التي روجعت وفيها شرح بالعربية. '+(trk==='core'?'تأتي المرحلة صفر وA1 أولًا، ثم A2 وB1 وB2.':'يبدأ مسار الصحة من A1 وينمو مع المسار الأساسي.')+' هناك '+pend+' وحدات أخرى قيد الإعداد ولم تظهر بعد.')}</div>`;
 return h}
 // ---------- LOOP ----------

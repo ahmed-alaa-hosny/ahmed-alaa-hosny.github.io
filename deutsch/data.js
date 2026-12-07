@@ -1102,8 +1102,8 @@ Ich dokumentiere die Aufnahme im System.|I document the admission in the system.
 Der Befund ist noch nicht da.|The report is not there yet.|النتيجة لم تصل بعد.
 Bitte schicken Sie den Befund an die Station.|Please send the report to the ward.|أرسل النتيجة إلى القسم من فضلك.
 Die Datenbank wird jede Nacht gesichert.|The database is backed up every night.|تُؤخذ نسخة احتياطية من قاعدة البيانات كل ليلة.`,
-{noteAr:`كلمات تقابلها في قسم تقنية المعلومات في مستشفى ألماني. النهايات -ung و-heit و-keit و-schaft و-tät و-tion تجعل الاسم مؤنثاً دائماً. ومن الأمثلة: die Aufnahme، die Entlassung، die Berechtigung، die Datenbank.
-وder Zugang تعني الوصول إلى نظام، وتعني أيضًا خط الوريد. وdie Schnittstelle هي الواجهة بين نظامين.
+{noteAr:`كلمات تقابلها في قسم تقنية المعلومات في مستشفى ألماني. الأسماء التي تنتهي بـ ung أو heit أو keit أو schaft أو tät أو tion مؤنثة دائماً. ومن الأمثلة: die Aufnahme، die Entlassung، die Berechtigung، die Datenbank.
+كلمة der Zugang تعني الوصول إلى نظام، وتعني أيضًا خط الوريد. أما die Schnittstelle فهي الواجهة بين نظامين.
 حماية البيانات (der Datenschutz) والسرية (die Schweigepflicht) صارمتان في ألمانيا: لا تكتب أسماء المرضى في أي مكان لا يجب أن تكون فيه.`}),
 P('a2-passive','A2','health','The passive: what is done, not who does it',
 `The passive says what happens to something. Present passive: werden in second place, the participle at the end. "Die Akte wird geöffnet."

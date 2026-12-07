@@ -164,7 +164,7 @@ P('s0-time','S0','core','Telling the time',
 `Wie viel Uhr ist es? or Wie spät ist es? asks the time. Answer with Es ist ... Uhr.
 Careful with halb: halb drei means half past two (2:30), because it is "half way to three". Viertel nach = quarter past. Viertel vor = quarter to. nach = past, vor = to.`,
 `Wie viel Uhr ist es?|What time is it?|كم الساعة الآن؟
-Wie spät ist es?|What time is it? (how late is it?)|كم الساعة؟ (ما مدى تأخر الوقت؟)
+Wie spät ist es?|What time is it? (how late is it?)|كم الساعة؟ (صيغة أخرى)
 Es ist ein Uhr.|It is one o'clock.|الساعة الواحدة.|One o'clock is "ein Uhr", not "eins Uhr".|الواحدة تُقال ein Uhr وليس eins Uhr.
 Es ist zwei Uhr.|It is two o'clock.|الساعة الثانية.
 Es ist drei Uhr.|It is three o'clock.|الساعة الثالثة.
@@ -174,7 +174,7 @@ Es ist Viertel nach drei.|It is a quarter past three (3:15).|الساعة الث
 Es ist Viertel vor vier.|It is a quarter to four (3:45).|الساعة الرابعة إلا ربعًا.
 Es ist fünf nach zwei.|It is five past two (2:05).|الساعة الثانية وخمس دقائق.
 Es ist zehn vor sechs.|It is ten to six (5:50).|الساعة السادسة إلا عشر دقائق.
-Es ist zwanzig nach acht.|It is twenty past eight (8:20).|الساعة الثامنة والثلث.
+Es ist zwanzig nach acht.|It is twenty past eight (8:20).|الساعة الثامنة وعشرون دقيقة.
 Es ist fünf vor zwölf.|It is five to twelve (11:55).|الثانية عشرة إلا خمس دقائق.
 Es ist Mittag.|It is noon.|إنه وقت الظهر.
 Es ist früh.|It is early.|الوقت مبكر.

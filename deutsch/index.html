@@ -1348,6 +1348,94 @@ Können Sie mir den Dienstplan für nächste Woche schicken?|Can you send me nex
 {noteAr:`يوم العمل في القسم. Visite هي جولة الأطباء، وÜbergabe هي تسليم المناوبة، وDienstplan جدول المناوبات، وDienst مناوبة أو خدمة.
 وأفعال مفيدة: aufnehmen يقبل المريض، وentlassen يخرجه، وverlegen ينقله إلى قسم آخر، وeintragen يُدخل في السجل، وdokumentieren يوثّق.`})
 ];
+const A2B=[
+P('a2-modalpast','A2','core','The past of modal verbs',
+`In the past, modals use the Präteritum even in speech: konnte, musste, wollte, durfte, sollte. There is no ge- form in normal use.
+With another verb, the second verb goes to the end as an infinitive: "Ich konnte nicht kommen."
+If you do use the perfect, the word order is haben + infinitive + modal infinitive: "Ich habe nicht kommen können."`,
+`Ich konnte nicht kommen.|I could not come.|لم أستطع المجيء.
+Ich musste gestern arbeiten.|I had to work yesterday.|اضطررت للعمل أمس.
+Er wollte nach Deutschland fahren.|He wanted to go to Germany.|أراد أن يذهب إلى ألمانيا.
+Wir durften nicht rauchen.|We were not allowed to smoke.|لم يكن مسموحًا لنا بالتدخين.
+Sie sollte mehr schlafen.|She was supposed to sleep more.|كان يُفترض أن تنام أكثر.
+Ich konnte nicht schlafen.|I could not sleep.|لم أستطع النوم.
+Konntest du den Arzt erreichen?|Were you able to reach the doctor?|هل استطعت الوصول إلى الطبيب؟
+Ich musste einen Termin machen.|I had to make an appointment.|اضطررت لحجز موعد.
+Der Patient musste lange warten.|The patient had to wait a long time.|اضطر المريض للانتظار طويلًا.
+Ich habe nicht kommen können.|I was not able to come.|لم أستطع المجيء.|Perfect: haben, then both infinitives at the end.|التام: haben ثم المصدران في الآخر.
+Er hat nicht arbeiten müssen.|He did not have to work.|لم يكن مضطرًا للعمل.
+Wir haben früher gehen dürfen.|We were allowed to leave early.|كان مسموحًا لنا بالمغادرة مبكرًا.
+Ich wollte dich anrufen.|I wanted to call you.|أردت أن أتصل بك.
+Sie konnte nicht einschlafen.|She could not fall asleep.|لم تستطع النوم.
+Was musstest du machen?|What did you have to do?|ماذا كان عليك أن تفعل؟
+Ich sollte zum Arzt gehen.|I was supposed to go to the doctor.|كان يُفترض أن أذهب إلى الطبيب.`,
+{th:1,tbl:[['','present','past'],['können','kann','konnte'],['müssen','muss','musste'],['wollen','will','wollte'],['dürfen','darf','durfte'],['sollen','soll','sollte']],noteAr:`في الماضي تستخدم الأفعال المساعدة صيغة Präteritum حتى في الكلام: konnte وmusste وwollte وdurfte وsollte. ولا تُستخدم صيغة ge- في الكلام العادي.
+ومع فعل آخر يذهب الفعل الثاني إلى آخر الجملة بصيغة المصدر: Ich konnte nicht kommen.
+وإذا استخدمت الزمن التام فالترتيب: haben ثم المصدر ثم الفعل المساعد بصيغة المصدر: Ich habe nicht kommen können.`}),
+P('a2-reflexive','A2','core','Reflexive verbs: sich freuen, sich beeilen',
+`A reflexive verb points back to the subject: "Ich wasche mich." The reflexive pronoun is mich, dich, sich, uns, euch, sich.
+Some verbs need the dative pronoun: sich etwas ansehen, sich die Hände waschen. Then it is mir, dir, sich, uns, euch, sich.
+Common ones: sich freuen, sich interessieren für, sich anmelden, sich beeilen, sich fühlen, sich setzen, sich erholen, sich treffen.`,
+`Ich wasche mich.|I wash myself.|أغسل نفسي.
+Du musst dich beeilen.|You have to hurry.|عليك أن تسرع.
+Er fühlt sich nicht gut.|He does not feel well.|لا يشعر بحال جيدة.
+Wir freuen uns auf den Urlaub.|We are looking forward to the holiday.|نتطلع إلى العطلة.
+Ich interessiere mich für Medizin.|I am interested in medicine.|أهتم بالطب.
+Sie erholt sich zu Hause.|She is recovering at home.|تتعافى في البيت.
+Setzen Sie sich bitte.|Please sit down.|تفضّل بالجلوس.
+Ich muss mich anmelden.|I have to register.|عليّ أن أسجّل.
+Wir treffen uns um acht.|We meet at eight.|نتقابل في الثامنة.
+Ich wasche mir die Hände.|I wash my hands.|أغسل يديّ.|Dative: mir, because "die Hände" is the object.|جر: mir لأن die Hände هي المفعول.
+Er zieht sich die Jacke an.|He puts on his jacket.|يرتدي جاكيته.
+Ich habe mich erkältet.|I have caught a cold.|أصبت بالزكام.
+Beeil dich, der Bus kommt!|Hurry, the bus is coming!|أسرع، الحافلة قادمة!
+Ich freue mich sehr.|I am very glad.|أنا سعيد جدًا.
+Sie interessiert sich für Technik.|She is interested in technology.|تهتم بالتقنية.
+Wir müssen uns ausruhen.|We have to rest.|علينا أن نستريح.`,
+{noteAr:`الفعل الانعكاسي يعود على الفاعل: Ich wasche mich. وضمير الانعكاس: mich وdich وsich وuns وeuch وsich.
+وبعض الأفعال تحتاج ضمير الجر: sich etwas ansehen، وsich die Hände waschen. وحينها يكون الضمير mir وdir وsich وuns وeuch وsich.
+ومن الأفعال الشائعة: sich freuen وsich interessieren für وsich anmelden وsich beeilen وsich fühlen وsich setzen وsich erholen وsich treffen.`}),
+P('a2-pastsein','A2','core','war, hatte, es gab',
+`sein and haben use their own past forms, war and hatte, in speech too. "Es gab" means "there was" or "there were".
+These three carry most of the everyday past that is not in the perfect tense.`,
+`Ich war gestern krank.|I was ill yesterday.|كنت مريضًا أمس.
+Wir waren im Krankenhaus.|We were in the hospital.|كنّا في المستشفى.
+Er hatte Fieber.|He had a fever.|كانت عنده حرارة.
+Ich hatte keine Zeit.|I had no time.|لم يكن لدي وقت.
+Es gab ein Problem.|There was a problem.|كانت هناك مشكلة.
+Es gab keinen Termin.|There was no appointment.|لم يكن هناك موعد.
+Wie war das Wetter?|How was the weather?|كيف كان الطقس؟
+Das Essen war gut.|The food was good.|كان الطعام جيدًا.
+Die Schmerzen waren stark.|The pain was severe.|كان الألم شديدًا.
+Ich hatte Angst.|I was afraid.|كنت خائفًا.
+Wir hatten viel Arbeit.|We had a lot of work.|كان لدينا عمل كثير.
+Sie war sehr müde.|She was very tired.|كانت متعبة جدًا.
+Es war sehr kalt.|It was very cold.|كان الجو باردًا جدًا.
+Wann war der Termin?|When was the appointment?|متى كان الموعد؟
+Wo waren Sie gestern?|Where were you yesterday?|أين كنت أمس؟
+Es gab viele Patienten.|There were many patients.|كان هناك مرضى كثيرون.`,
+{noteAr:`sein وhaben لهما صيغ ماضٍ خاصة تُستخدم في الكلام أيضًا: war وhatte. وEs gab تعني «كان هناك».
+وهذه الثلاثة تحمل معظم الماضي اليومي الذي لا يُقال بالزمن التام.`}),
+P('a2-paperwork','A2','core','Appointments, forms and official letters',
+`Everyday German bureaucracy: registering, signing, certificates, the insurance card, postponing an appointment.
+Useful: sich anmelden (register), unterschreiben (sign), ausfüllen (fill in), verschieben (postpone), die Unterlagen (documents).`,
+`Ich möchte mich anmelden.|I would like to register.|أريد أن أسجّل.
+Bitte unterschreiben Sie hier.|Please sign here.|وقّع هنا من فضلك.
+Ich brauche eine Bescheinigung.|I need a certificate.|أحتاج إلى شهادة.
+Haben Sie Ihren Ausweis dabei?|Do you have your ID with you?|هل معك هويتك؟
+Ich bin bei der Krankenkasse versichert.|I am insured with the health insurance fund.|أنا مؤمَّن لدى صندوق التأمين الصحي.
+Ich muss meine Wohnung anmelden.|I have to register my flat.|عليّ أن أسجّل سكني.
+Der Termin ist am Montag um neun.|The appointment is on Monday at nine.|الموعد يوم الاثنين في التاسعة.
+Kann ich den Termin verschieben?|Can I postpone the appointment?|هل يمكنني تأجيل الموعد؟
+Ich brauche einen neuen Termin.|I need a new appointment.|أحتاج موعدًا جديدًا.
+Bitte schicken Sie mir die Unterlagen.|Please send me the documents.|أرسل لي المستندات من فضلك.
+Ich habe das Formular ausgefüllt.|I have filled in the form.|ملأت الاستمارة.
+Wo muss ich unterschreiben?|Where do I have to sign?|أين يجب أن أوقّع؟
+Die Praxis ist heute geschlossen.|The practice is closed today.|العيادة مغلقة اليوم.
+Ich habe eine Frage zu dem Brief.|I have a question about the letter.|لدي سؤال عن الرسالة.`,
+{noteAr:`البيروقراطية اليومية في ألمانيا: التسجيل والتوقيع والشهادات وبطاقة التأمين وتأجيل المواعيد.
+وأفعال مفيدة: sich anmelden يسجّل، وunterschreiben يوقّع، وausfüllen يملأ، وverschieben يؤجّل، وdie Unterlagen المستندات.`})
+];
 const REST=[
 {id:'a2a',lvl:'A2',trk:'core',t:'The past: Perfekt',note:'Everyday past = haben or sein (conjugated, position 2) + Partizip II at the very end. Verbs of movement or change of state use sein: ich bin gefahren. Most others use haben: ich habe gearbeitet.',items:[
 ['Gestern habe ich lange gearbeitet.','Yesterday I worked for a long time.'],['Am Wochenende bin ich nach Kairo gefahren.','At the weekend I went to Cairo.'],['Ich habe einen Termin gemacht.','I made an appointment.'],['Haben Sie schon gegessen?','Have you eaten yet?'],['Wir sind gestern ins Kino gegangen.','We went to the cinema yesterday.'],['Ich habe drei Jahre Deutsch gelernt.','I have studied German for three years.'],['Er hat mich gestern angerufen.','He called me yesterday.']]},
@@ -1380,7 +1468,7 @@ const REST=[
 {id:'b2h1',lvl:'B2',trk:'health',t:'Health IT and data in professional German',note:'Technical German is dense: long noun phrases and the passive. Break each sentence at its verb and its nouns to read it. Interoperabilität, Datenschutz and Routinedaten are core terms for hospital IT roles.',items:[
 ['Die Einführung der elektronischen Patientenakte erfordert eine sorgfältige Schulung des Personals.','Introducing the electronic patient record requires careful training of the staff.'],['Die Interoperabilität zwischen den Systemen ist eine zentrale Herausforderung.','Interoperability between the systems is a central challenge.'],['Die Auswertung der Routinedaten ermöglicht eine bessere Steuerung der Ressourcen.','Analysing routine data enables better control of resources.'],['Datenschutzrechtlich ist die Weitergabe nur mit Einwilligung zulässig.','Under data protection law, passing it on is only permitted with consent.'],['Die Qualitätssicherung stützt sich auf standardisierte Kennzahlen.','Quality assurance relies on standardised indicators.'],['Wir haben die Abläufe in der Notaufnahme analysiert und Engpässe identifiziert.','We analysed the processes in the emergency department and identified bottlenecks.']]}
 ]
-const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...A2H,...REST];
+const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...A2H,...A2B,...REST];
 const UNITS=ALL.filter(u=>u.items.every(i=>i[3]));const PENDING=ALL.filter(u=>!u.items.every(i=>i[3]));
 
 const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',flame:'<path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-8-2 2-2 3-3 3 0-3-1-6-4-8 0 4-4 6-4 12 0 4 3 8 7 8z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',turtle:'<path d="M3 15c0-5 4-8 9-8s9 3 9 8zM3 15h18M8 18v2M16 18v2"/>',play:'<path d="M7 4l13 8-13 8z"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6"/><path d="M20 4v14h-6"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>'};

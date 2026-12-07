@@ -10,7 +10,7 @@ textarea{font:inherit;color:inherit}
 .aurora i:nth-child(2){background:#10c9b0;right:-20vmax;top:30vh;animation-duration:32s;opacity:.17}
 .aurora i:nth-child(3){background:#7c4dff;left:20vw;bottom:-30vmax;animation-duration:38s;opacity:.18}
 @keyframes drift{to{transform:translate3d(8vmax,5vmax,0) scale(1.15)}}
-.app{max-width:560px;margin:0 auto;padding:14px 16px 118px}
+.app{max-width:560px;margin:0 auto;padding:14px 16px calc(170px + env(safe-area-inset-bottom))}
 @media(min-width:900px){.app{max-width:1040px;padding:22px 32px 130px}}
 header.top{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:20px}
@@ -169,6 +169,12 @@ table.tb{border-collapse:collapse;margin:8px 0;font-size:15px;width:100%}table.t
 nav.dock .ar2,.steps .ar2{display:block;font-size:.88em;line-height:1.3}nav.dock .ar2 s,.steps .ar2 s{display:none}.btn .ar2,.chip .ar2{font-size:.9em}
 .stat span{overflow-wrap:anywhere}.stat .ar2{display:block;font-size:10.5px}.stat .ar2 s{display:none}.lvhead{flex-wrap:wrap}.card,.hero>div{min-width:0}.hero .mut,.chip,.btn{overflow-wrap:anywhere}html,body{overflow-x:hidden}
 h1 .ar2,h2 .ar2{display:block;font-size:.62em;font-weight:600;margin-top:2px}h1 .ar2 s,h2 .ar2 s{display:none}
+
+h1 .gt,h1 .nm{display:block}h1 .nm{margin-top:2px}
+.lesson p.ar{font-size:17px;border-top:0;margin-top:6px}.lesson p.en2{font-size:13.5px;color:var(--mut);margin-top:8px}.lesson p.ar+p.en2{border-top:1px dashed var(--line);padding-top:8px}.lesson p.en2+p.en2{margin-top:4px;border-top:0;padding-top:0}
+.seg button .ar2{display:inline;font-size:.9em}.seg button{white-space:nowrap}.cont .k{font-size:11.5px}.cont .k .ar2{display:inline}
+.cont .k .ar2 s{display:none}.cont .k .ar2{margin-inline-start:.6em}
+.btn{overflow-wrap:normal;word-break:normal}.btn .ar2{display:block;font-size:.88em}.btn .ar2 s{display:none}.btn{text-align:center;line-height:1.3}
 </style></head><body><div class="aurora"><i></i><i></i><i></i></div><div class="app" id="app"></div><nav class="dock"></nav><canvas id="fx"></canvas><script>const LEVELS=[
 {id:'S0',name:'Stage 0',sub:'First words and everyday basics: greet, order a coffee, numbers, time'},
 {id:'F',name:'Foundations',sub:'Sounds, letters, numbers, greetings, sentence order, articles'},
@@ -330,7 +336,7 @@ Ich bin dreißig Jahre alt.|I am thirty years old.|عمري ثلاثون سنة.
 Das kostet zehn Euro.|That costs ten euros.|هذا يكلّف عشرة يورو.
 Das kostet fünf Euro.|That costs five euros.|هذا يكلّف خمسة يورو.
 Ich habe zwei Kinder.|I have two children.|لدي طفلان.`,
-{noteAr:`احفظ الأرقام من 1 إلى 12 عن ظهر قلب. من 13 إلى 19 القاعدة: الوحدة + zehn (drei + zehn = dreizehn). استثناءان: sechzehn (وليس sechszehn) وsiebzehn (وليس siebenzehn).
+{noteAr:`احفظ الأرقام من 1 إلى 12 عن ظهر قلب. من 13 إلى 19 القاعدة: الوحدة + zehn (drei + zehn تعني dreizehn). استثناءان: sechzehn (وليس sechszehn) وsiebzehn (وليس siebenzehn).
 العشرات تنتهي بـ -zig: zwanzig وvierzig وfünfzig وsechzig وsiebzig وachtzig وneunzig. والاستثناء dreißig تنتهي بـ -ßig، وحرف ß ينطق «س» حادة.`}),
 P('s0-time','S0','core','Telling the time',
 `Wie viel Uhr ist es? or Wie spät ist es? asks the time. Answer with Es ist ... Uhr.
@@ -356,7 +362,7 @@ Um acht Uhr.|At eight o'clock.|في الساعة الثامنة.
 Der Termin ist um zehn Uhr.|The appointment is at ten o'clock.|الموعد في العاشرة.
 Der Zug kommt um halb neun.|The train comes at half past eight.|القطار يصل في الثامنة والنصف.`,
 {noteAr:`للسؤال عن الوقت: Wie viel Uhr ist es? أو Wie spät ist es؟ والجواب: Es ist ... Uhr.
-انتبه إلى halb: halb drei تعني الثانية والنصف (2:30) لأنها «نصف الطريق إلى الثالثة». Viertel nach = والربع، وViertel vor = إلا ربعًا. nach = بعد، وvor = قبل.`}),
+انتبه إلى halb: halb drei تعني الثانية والنصف (2:30) لأنها «نصف الطريق إلى الثالثة». Viertel nach تعني والربع، وViertel vor تعني إلا ربعًا. nach تعني بعد، وvor تعني قبل.`}),
 P('s0-uhr','S0','core','Uhrzeit: the clock, in full',
 `Two systems. Official (trains, shops, doctors, TV): 24 hours, said as numbers: 14:30 = vierzehn Uhr dreißig, 18:45 = achtzehn Uhr fünfundvierzig. Everyday speech: 12 hours, with halb, Viertel, nach, vor: Es ist halb drei.
 um = at an exact time (um neun Uhr). gegen = around (gegen acht). kurz nach / kurz vor = shortly after / shortly before. von ... bis ... = from ... to ...
@@ -400,10 +406,10 @@ Wir sind von acht bis zwölf Uhr geöffnet.|We are open from eight to twelve.|ن
 Der Unterricht beginnt um halb zehn.|The class begins at half past nine (9:30).|الدرس يبدأ في التاسعة والنصف.
 Bis wann sind Sie da?|Until when are you here?|حتى متى ستكون هنا؟
 Bis fünf Uhr.|Until five o'clock.|حتى الخامسة.`,
-{tbl:[['German','Time','الوقت'],['halb drei','2:30','2:30 وليس 3:30'],['Viertel nach drei','3:15','3:15'],['Viertel vor vier','3:45','3:45'],['fünf vor halb vier','3:25','3:25'],['fünf nach halb vier','3:35','3:35']],th:1,noteAr:`نظامان للوقت. الرسمي (القطارات والمحلات والأطباء): 24 ساعة بالأرقام، مثل 14:30 = vierzehn Uhr dreißig. والكلام اليومي: 12 ساعة مع halb وViertel وnach وvor.
-um = في وقت دقيق (um neun Uhr). gegen = حوالي. kurz nach / kurz vor = بعد بقليل / قبل بقليل. von ... bis ... = من ... إلى ...
-الفخ الأكبر لمن يتكلم العربية: halb drei تعني 2:30 وليس 3:30! في العربية نقول «الثالثة إلا نصفًا» أو «الثانية والنصف»، لكن الألماني يفكر هكذا: «نصف ساعة في اتجاه الثالثة». أي أن halb تشير دائمًا إلى الساعة التالية: halb acht = 7:30، وhalb eins = 12:30. تذكّر: halb + رقم = ذلك الرقم ناقص نصف ساعة.
-حول النصف: fünf vor halb vier = 3:25 (قبل 3:30 بخمس دقائق)، وfünf nach halb vier = 3:35 (بعد 3:30 بخمس دقائق).`})
+{tbl:[['German','Time','الوقت'],['halb drei','2:30','2:30 وليس 3:30'],['Viertel nach drei','3:15','3:15'],['Viertel vor vier','3:45','3:45'],['fünf vor halb vier','3:25','3:25'],['fünf nach halb vier','3:35','3:35']],th:1,noteAr:`نظامان للوقت. الرسمي (القطارات والمحلات والأطباء): 24 ساعة بالأرقام، مثل 14:30 تعني vierzehn Uhr dreißig. والكلام اليومي: 12 ساعة مع halb وViertel وnach وvor.
+um تعني في وقت دقيق (um neun Uhr). gegen تعني حوالي. kurz nach / kurz vor تعني بعد بقليل / قبل بقليل. von ... bis ... تعني من ... إلى ...
+الفخ الأكبر لمن يتكلم العربية: halb drei تعني 2:30 وليس 3:30! في العربية نقول «الثالثة إلا نصفًا» أو «الثانية والنصف»، لكن الألماني يفكر هكذا: «نصف ساعة في اتجاه الثالثة». أي أن halb تشير دائمًا إلى الساعة التالية: halb acht تعني 7:30، وhalb eins تعني 12:30. تذكّر: halb + رقم تعني ذلك الرقم ناقص نصف ساعة.
+حول النصف: fünf vor halb vier تعني 3:25 (قبل 3:30 بخمس دقائق)، وfünf nach halb vier تعني 3:35 (بعد 3:30 بخمس دقائق).`})
 ];const FU=[
 P('f1','F','core','Alphabet, part 1',
 `German uses the same 26 Latin letters you know, plus ä, ö, ü and ß. Spelling is regular: once you know the sounds, you can read any word aloud. Almost every letter is pronounced.
@@ -780,7 +786,8 @@ return{ok:false,diff,ex}}
 const AR_TIP={'sch':'تُنطق «sch» مثل «ش».','ch-hard':'بعد a وo وu: صوت «ch» خشن من الحلق، قريب من «خ» العربية.','ch-soft':'بعد i وe وä وö وü وl وn وr: صوت «ch» خفيف، قريب من «ه» المهموسة مع رفع اللسان نحو سقف الفم.','x':'تُنطق «chs» مثل «كس».','ö':'انطق حرف الإمالة «e» مع تدوير الشفتين كما عند نطق «o».','ü':'انطق «ي» مع تدوير الشفتين كما عند نطق «و».','ä':'تُنطق مثل «e» في كلمة bed، أي فتحة مائلة إلى الكسرة.','ß':'صوت «سس» حاد، وحرف العلة قبله طويل.','sp':'في أول الكلمة تُنطق sp «شب» وst «شت».','ei':'تُنطق «ei» «آي» مثل eye.','ie':'تُنطق «ie» ياء ممدودة.','eu':'تُنطق «eu» و«äu» «أوي».','z':'تُنطق «z» «تس».','w':'تُنطق «w» مثل «v» الإنجليزية، أي «ڤ».','v':'غالباً تُنطق «v» «ف» في الكلمات الألمانية (Vater, viel).','j':'تُنطق «j» «ي».','pf':'«p» و«f» معاً بنفَس واحد. لا يوجد حرف p في العربية، فتدرّب ببطء.','qu':'تُنطق «qu» «كڤ».','ig':'النهاية -ig تُنطق «ich».','tsch':'تُنطق «tsch» «تش».','r':'يُنطق الراء الألماني من الحلق، وبعد حرف العلة يصبح خفيفاً جداً.','s':'تُنطق «s» قبل حرف العلة مثل «ز».','dbl':'الحرف المضاعف يعني أن حرف العلة قبله قصير.'};
 const AR_EX={'Capital letter':'كل الأسماء في الألمانية تبدأ بحرف كبير.','No capital':'هذه الكلمة ليست اسماً، فتُكتب بحرف صغير (إلا في بداية الجملة).','Capital letters':'تحقق من الحروف الكبيرة.','Umlaut or ß':'الحروف ä وö وü وß حروف حقيقية، وغياب النقطتين قد يغيّر المعنى. على الهاتف اضغط مطولاً على الحرف.','ae/oe/ue/ss':'هذه طريقة بديلة عند الضرورة. الكتابة العادية تستخدم ä وö وü وß.','ei or ie':'تُنطق ei «آي» وie «ي». هذا من أكثر أخطاء الإملاء شيوعاً.','Double letter':'بعد حرف العلة القصير يُضاعَف الحرف الساكن غالباً (kommen, Sonne).','Spelling':'راجع حروف الكلمة حرفاً حرفاً.','Different word':'كلمة مختلفة عن المطلوبة.','Word order':'الكلمات صحيحة لكن ترتيبها خاطئ. في الجملة الخبرية يأتي الفعل المصرَّف في الموضع الثاني.','Comma':'تُوضع الفاصلة قبل الجملة الفرعية (weil, dass, ob, obwohl, damit).','End of sentence':'أنهِ الجملة بعلامة الترقيم المناسبة.','Missing word':'كلمة ناقصة.','Extra word':'كلمة زائدة.','Punctuation':'علامة ترقيم.','Extra punctuation':'علامة ترقيم زائدة.'};
 const AR_GLOSS={TYPOS:'إملاء: الكلمة غير موجودة في القاموس.',CASING:'الحروف الكبيرة: الأسماء وبداية الجملة تُكتب بحرف كبير.',GRAMMAR:'قواعد: تحقق من النهايات والأداة وصيغة الفعل.',PUNCTUATION:'علامات الترقيم.',TYPOGRAPHY:'تنسيق: مسافات أو علامات اقتباس.',CONFUSED_WORDS:'كلمتان يسهل الخلط بينهما.',COMPOUNDING:'الكلمات المركبة تُكتب متصلة في الألمانية.',STYLE:'اقتراح أسلوبي وليس خطأ.',REDUNDANCY:'حشو في الصياغة.',SEMANTICS:'المعنى: الكلمات لا تتناسب مع بعضها.',MISC:'اقتراح آخر.'};
-const arH=t=>esc(t).replace(/([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9\s,.\-\/'+:]*[A-Za-zÄÖÜäöüß0-9])/g,'<bdi dir="ltr">$1</bdi>');
+const arH=t=>arN(esc(t).replace(/([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9\s,.\-\/'+:]*[A-Za-zÄÖÜäöüß0-9])/g,'<bdi dir="ltr">$1</bdi>'));
+const arN=h=>h.split(/(<bdi[\s\S]*?<\/bdi>)/).map(p=>p.startsWith('<bdi')?p:p.replace(/\d+(?:[:.]\d+)?/g,'<bdi dir="ltr">$&</bdi>')).join('');
 const arLine=t=>t?`<div class="ar" dir="rtl" lang="ar">${arH(t)}</div>`:'';
 
 // ---------- INTERFACE STRINGS: [en, ar, de] ----------
@@ -794,7 +801,7 @@ showEn:['Show English','أظهر الإنجليزية','Englisch zeigen'],hideEn
 yourPath:['Your path to B2','طريقك إلى B2','Dein Weg zu B2'],week:['This week','هذا الأسبوع','Diese Woche'],
 streak:['day streak','أيام متتالية','Tage in Folge'],best:['best streak','أفضل سلسلة','beste Serie'],
 how:['How a round works','كيف تعمل الجولة','So funktioniert eine Runde'],
-core:['Core German','الألمانية الأساسية','Kerndeutsch'],health:['Health and hospital','الصحة والمستشفى','Gesundheit und Klinik'],
+core:['Core','الأساسي','Kern'],health:['Health','الصحة','Gesundheit'],
 freeT:['Free writing','كتابة حرة','Freies Schreiben'],freeChk:['Check my German','صحّح ألماني','Mein Deutsch prüfen'],
 morning:['Good morning','صباح الخير','Guten Morgen'],day:['Hello','مرحبًا','Guten Tag'],evening:['Good evening','مساء الخير','Guten Abend'],
 start:['Start','ابدأ','Start'],cont:['Continue','تابع','Weiter'],
@@ -803,7 +810,7 @@ sound:['Sound','الصوت','Ton'],on:['on','تشغيل','an'],off:['off','إي�
 lang:['Interface language','لغة الواجهة','Sprache der Oberfläche'],
 modeAuto:['Auto','تلقائي','Automatisch'],modeAe:['Arabic + English','عربي + إنجليزي','Arabisch + Englisch'],modeDe:['German','ألماني','Deutsch'],
 goalDone:['Daily goal reached. Every extra round counts.','وصلت إلى هدفك اليومي. كل جولة إضافية تحسب.','Tagesziel erreicht. Jede weitere Runde zählt.'],
-stage0:['Stage 0: first words','المرحلة 0: كلمات أولى','Stufe 0: erste Wörter'],foundations:['Foundations','الأساسيات','Grundlagen'],
+stage0:['Stage 0','المرحلة صفر','Stufe 0'],foundations:['Foundations','الأساسيات','Grundlagen'],
 dictOn:['Dictation: hide sentence','إملاء: أخفِ الجملة','Diktat: Satz ausblenden'],dictOff:['Show sentence','أظهر الجملة','Satz zeigen']
 };
 const A2GATE='A2';
@@ -835,8 +842,8 @@ const days=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-(6
 const tot=UNITS.reduce((a,u)=>a+u.items.length,0),dn=UNITS.reduce((a,u)=>a+unitDone(u.id),0);
 const rev=Object.entries(S.items).filter(([k,v])=>v.n>0&&v.m===0).length;
 const lv=LEVELS.map(l=>{const p=levelProg(l.id);return`<div>${ringSVG(p.t?p.d/p.t:0,64,7,'url(#g)',l.id==='F'?'F':l.id==='S0'?'0':l.id,'')}<div style="margin-top:4px">${p.d}/${p.t}</div></div>`}).join('');
-return`<div class="grid two"><div class="grid"><div class="card"><div class="hero">${ringSVG(Math.min(1,td/goal),104,10,'url(#g)',td,'of '+goal+' today')}<div><h1>${gr}, Ahmed</h1><div class="mut">${td>=goal?tx('goalDone'):'Complete '+(goal-td)+' more round'+(goal-td===1?'':'s')+' to hit today\'s goal.'}</div></div></div>
-<button class="cont" id="cont"><div class="k">${tx(unitDone(t.u.id)?'cont':'start')} · ${lvName(t.u.lvl)} · ${t.u.trk==='health'?tx('health'):tx('core')}</div><div class="t">${esc(t.u.t)}</div><div class="mut">${esc(it[0])}</div></button>
+return`<div class="grid two"><div class="grid"><div class="card"><div class="hero">${ringSVG(Math.min(1,td/goal),104,10,'url(#g)',td,'of '+goal+' today')}<div><h1><span class="gt">${gr}</span><span class="nm">Ahmed</span></h1><div class="mut">${td>=goal?tx('goalDone'):'Complete '+(goal-td)+' more round'+(goal-td===1?'':'s')+' to hit today\'s goal.'}</div></div></div>
+<button class="cont" id="cont"><div class="k">${lvName(t.u.lvl)}${t.u.trk==='health'?' · '+tx('health'):''}</div><div class="t">${esc(t.u.t)}</div><div class="mut">${esc(it[0])}</div></button>
 ${rev?`<button class="btn ghost block" id="rev" style="margin-top:10px">Review ${rev} sentence${rev>1?'s':''} you attempted but have not written correctly yet</button>`:''}</div>
 <div class="card"><h2>${tx('yourPath')}</h2><div class="lv">${lv}</div><div class="bar"><i style="width:${dn/tot*100}%"></i></div><div class="sm mut">${dn} of ${tot} sentences completed once or more. B2 is the target.</div></div></div>
 <div class="grid"><div class="card"><h2>${tx('week')}</h2><div class="week">${days.map((d,k)=>`<div><i class="${d.n?'on':''}" style="height:${Math.max(6,d.n/mx*58)}px;animation-delay:${k*70}ms"></i>${d.l}</div>`).join('')}</div>
@@ -867,7 +874,7 @@ ${it[2]||it[4]?`<div class="hint"><span>${ico("bulb")}</span><span>${esc(it[2]||
 <div class="sec"><div class="lab"><em>3</em>${tx('speak')}</div><div class="row"><button class="mic" id="mic" aria-label="Record">${ico("mic")}</button><div class="mut sm" id="micmsg">${SR?'Tap the microphone, say the sentence, and stop. Allow the microphone when the browser asks.':'This browser cannot transcribe speech, so the app cannot judge your pronunciation here. Use Chrome on Android or Safari on iPhone.'}</div></div><div id="spk"></div></div>
 <div class="sec"><div class="lab"><em>4</em>${tx('write')}</div><textarea class="in" id="in" lang="de" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${S.set.dict?'Write what you heard':'Type the sentence in German'}"></textarea><div class="row" style="margin-top:10px"><button class="btn good" id="chk">${tx('check')}</button><button class="btn ghost sm" id="umk">ä</button><button class="btn ghost sm" id="umk2">ö</button><button class="btn ghost sm" id="umk3">ü</button><button class="btn ghost sm" id="umk4">ß</button></div><div id="wr"></div></div></div>
 <div class="next row"><button class="btn ghost" id="skip">${tx('skip')}</button><button class="btn block" id="nxt" style="flex:1">${tx(L.i+1<n?'next':'finish')} →</button></div>`}
-function lessonHTML(u){const ps=String(u.note).split('\n').map(p=>`<p>${esc(p)}</p>`).join('')+(u.noteAr?String(u.noteAr).split('\n').map(p=>`<p class="ar" dir="rtl" lang="ar">${arH(p)}</p>`).join(''):'');const tb=u.tbl?`<table class="tb">${u.tbl.map((r,k)=>`<tr>${r.map(c=>k===0&&u.th?`<th>${esc(c)}</th>`:`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:'';return`<div class="lt">${ico("book")} Lesson: ${esc(u.t)}</div>${ps}${tb}`}
+function lessonHTML(u){const ps=String(u.note).split('\n').map((p,k)=>`<p class="en2">${esc(p)}</p>`).join('');const arPs=u.noteAr?String(u.noteAr).split('\n').map(p=>`<p class="ar" dir="rtl" lang="ar">${arH(p)}</p>`).join(''):'';const tb=u.tbl?`<table class="tb">${u.tbl.map((r,k)=>`<tr>${r.map(c=>k===0&&u.th?`<th>${esc(c)}</th>`:`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:'';return`<div class="lt">${ico("book")} ${esc(u.t)}</div>${arPs}${ps}${tb}`}
 function stepMark(s){L.steps[s]=true;const e=$(`#steps [data-s=${s}]`);if(e)e.classList.add('d')}
 function wireLoop(){if(!L)return;const u=unitById(L.u),it=u.items[L.i];stepMark('read');
 $$('#sent button').forEach(b=>b.onclick=()=>{if($('#sent').classList.contains('hide')){$('#sent').classList.remove('hide');return}sfx.tap();b.classList.add('say');say(b.dataset.w.replace(/[.,!?:;]/g,''),.9,null,()=>b.classList.remove('say'))});

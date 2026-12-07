@@ -248,6 +248,13 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:150px;backg
  .hero h1{font-size:23px;line-height:1.25}
  .hero .mut{font-size:14px}
 }
+
+@media(max-width:430px){
+ .lv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible}
+ .lv>div{min-width:0;text-align:center;font-size:11px}
+ .lv .ring{width:auto!important;height:auto!important;max-width:100%}
+ .lv svg{width:100%;height:auto}
+}
 </style></head><body><div class="aurora"><i></i><i></i><i></i></div><div class="app" id="app"></div><nav class="dock"></nav><canvas id="fx"></canvas>
 <script src="data.js"></script>
 <script>const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',flame:'<path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-8-2 2-2 3-3 3 0-3-1-6-4-8 0 4-4 6-4 12 0 4 3 8 7 8z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',turtle:'<path d="M3 15c0-5 4-8 9-8s9 3 9 8zM3 15h18M8 18v2M16 18v2"/>',play:'<path d="M7 4l13 8-13 8z"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6"/><path d="M20 4v14h-6"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>'};
@@ -284,14 +291,39 @@ const canSpeak=(typeof window.speechSynthesis!=='undefined')&&!!window.speechSyn
 const SP_NO_AUDIO=['Audio does not play in this browser. Open the link in Chrome to hear the sentences. Reading and writing keep working.','الصوت لا يعمل في هذا المتصفح. افتح الرابط في كروم لتسمع الجُمل. القراءة والكتابة تعملان.'];
 const SP_NO_VOICE=['No German voice is installed on this device, so playback can be silent or sound wrong. iPhone: Settings, Accessibility, Spoken Content, Voices, German. Android: Settings, System, Languages, Text-to-speech, install German.','لا يوجد صوت ألماني في هذا الجهاز، لذلك قد لا تسمع شيئًا أو يبدو النطق خاطئًا. آيفون: الإعدادات ثم تسهيلات الاستخدام ثم المحتوى المنطوق ثم الأصوات ثم الألمانية. أندرويد: الإعدادات ثم النظام ثم اللغات ثم تحويل النص إلى كلام ثم تثبيت الألمانية.'];
 function speechNote(kind){const box=document.getElementById('speechNote');if(!box)return;if(box.dataset.k===kind)return;box.dataset.k=kind;const m=kind==='voice'?SP_NO_VOICE:SP_NO_AUDIO;box.innerHTML=`<div class="banner">${bi(m[0],m[1])}</div>`}
-function say(text,rate=1,onstart,onend){if(!canSpeak){speechNote('audio');return}
+// ---------- pre-rendered audio bundles ----------
+const MAN_URL='2-audio-manifest.json';
+let MAN=null,MAN_ERR=false;
+try{fetch(MAN_URL,{cache:'force-cache'}).then(r=>r.ok?r.json():null).then(m=>{if(m&&m.items&&m.items.length)MAN=m}).catch(()=>{MAN_ERR=true})}catch(e){MAN_ERR=true}
+let CURSP=null;
+const AEL=(typeof Audio!=='undefined')?new Audio():null;if(AEL)AEL.preload='auto';
+let AEL_T=null;
+function bundleReady(){return !!(MAN&&AEL)}
+function bundleItem(){if(!MAN||!CURSP)return null;const it=MAN.items.find(x=>x.u===CURSP.u&&x.i===CURSP.i);return it||null}
+function bundleStop(){try{clearTimeout(AEL_T)}catch(e){}try{if(AEL)AEL.pause()}catch(e){}}
+function bundlePlay(rate,onstart,onend){
+ if(!bundleReady())return false;const it=bundleItem();if(!it)return false;
+ bundleStop();const r=rate||1;let fired=false,goed=false;
+ const done=()=>{if(fired)return;fired=true;onend&&onend()};
+ const go=()=>{if(goed)return;goed=true;try{AEL.onloadedmetadata=null}catch(e){}
+  try{AEL.playbackRate=r}catch(e){}
+  try{AEL.currentTime=(it.s/4000)+0.02}catch(e){}
+  let pr;try{pr=AEL.play()}catch(e){speechNote('audio');done();return}
+  const fin=()=>{onstart&&onstart();AEL_T=setTimeout(()=>{try{AEL.pause()}catch(e){};done()},Math.round(it.d/r)+220)};
+  if(pr&&pr.then){pr.then(fin).catch(()=>{speechNote('audio');done()})}else{fin()}};
+ AEL.onerror=()=>{speechNote('audio');done()};
+ try{AEL.src=MAN.files[it.b]}catch(e){return false}
+ AEL.onloadedmetadata=go;
+ setTimeout(()=>{try{if(!goed&&AEL.readyState>=1)go()}catch(e){}},700);
+ return true}
+function say(text,rate=1,onstart,onend){if(!deVoice()&&bundlePlay(rate,onstart,onend))return;if(!canSpeak){speechNote('audio');return}
 try{speechSynthesis.cancel()}catch(e){}
 const u=new SpeechSynthesisUtterance(text.replace(/\s+/g,' '));u.lang='de-DE';const v=deVoice();if(v)u.voice=v;u.rate=rate;u.pitch=1;let started=false;
 u.onstart=()=>{started=true;onstart&&onstart()};
-u.onerror=()=>{speechNote(deVoice()?'audio':'voice');onend&&onend()};
+u.onerror=()=>{if(deVoice()||!bundleReady())speechNote(deVoice()?'audio':'voice');onend&&onend()};
 u.onend=()=>{onend&&onend()};
 try{setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){speechNote('audio');onend&&onend()}},30)}catch(e){speechNote('audio');return}
-setTimeout(()=>{if(!started&&!deVoice()){speechNote('voice');onend&&onend()}},2000)}
+setTimeout(()=>{if(!started&&!deVoice()){if(!bundleReady())speechNote('voice');onend&&onend()}},2000)}
 // ---------- text compare ----------
 const NUM={0:'null',1:'eins',2:'zwei',3:'drei',4:'vier',5:'fünf',6:'sechs',7:'sieben',8:'acht',9:'neun',10:'zehn',11:'elf',12:'zwölf',13:'dreizehn',14:'vierzehn',15:'fünfzehn',16:'sechzehn',17:'siebzehn',18:'achtzehn',19:'neunzehn',20:'zwanzig',21:'einundzwanzig',22:'zweiundzwanzig',23:'dreiundzwanzig',30:'dreißig',40:'vierzig',50:'fünfzig',100:'hundert'};
 const normW=w=>{w=w.toLowerCase().replace(/[.,!?:;"„“”'’()…]/g,'').replace(/-/g,'');if(/^\d+$/.test(w)&&NUM[+w])w=NUM[+w];return w.replace(/ß/g,'ss')};
@@ -441,9 +473,9 @@ return h}
 // ---------- LOOP ----------
 function startItem(u,i,queue){const un=unitById(u);S.cur={u,i};save();L={u,i,q:queue||null,steps:{read:false,listen:false,speak:false,write:false},spk:null,mistakes:0,done:false,slow:false};go('loop')}
 function sentenceHTML(it){return it[0].split(/\s+/).map((w,k)=>`<button data-w="${esc(w)}" style="animation-delay:${k*45}ms">${esc(w)}</button>`).join('')}
-function loopView(){if(!L)return home();const u=unitById(L.u),it=u.items[L.i],n=u.items.length;
-const dsk=!canSpeak?'audio':(VOICES.length&&!deVoice()?'voice':'');
-const note=!canSpeak?`<div class="banner">${bi(SP_NO_AUDIO[0],SP_NO_AUDIO[1])}</div>`:(VOICES.length&&!deVoice()?`<div class="banner">${bi(SP_NO_VOICE[0],SP_NO_VOICE[1])}</div>`:'');
+function loopView(){if(!L)return home();const u=unitById(L.u),it=u.items[L.i],n=u.items.length;CURSP={u:u.id,i:L.i};
+const dsk=(!canSpeak||(VOICES.length&&!deVoice()&&!bundleReady()))?(!canSpeak?'audio':(VOICES.length&&!deVoice()?'voice':'')):'';
+const note=!canSpeak?`<div class="banner">${bi(SP_NO_AUDIO[0],SP_NO_AUDIO[1])}</div>`:((VOICES.length&&!deVoice()&&!bundleReady())?`<div class="banner">${bi(SP_NO_VOICE[0],SP_NO_VOICE[1])}</div>`:'');
 const bl=S.set.dict?' style="filter:blur(9px)"':'';
 return `<div class="pwrap">
 <div class="pmeta"><span>${esc(u.t)}</span><span>${L.i+1} / ${n}</span></div>
@@ -483,7 +515,7 @@ $('#mic').onclick=()=>recordAttempt(it);
 const ta=$('#in');[['#umk','ä'],['#umk2','ö'],['#umk3','ü'],['#umk4','ß']].forEach(([s,c])=>{const el=$(s);if(el)el.onclick=()=>{const a=ta.selectionStart;ta.setRangeText(c,a,ta.selectionEnd,'end');ta.focus()}});
 $('#chk').onclick=()=>checkWrite(it);ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();checkWrite(it)}});
 $('#nxt').onclick=advance;$('#skip').onclick=()=>advance(true);
-setTimeout(()=>{if(canSpeak&&!deVoice())speechNote('voice')},1500)}
+setTimeout(()=>{if(canSpeak&&!deVoice()&&!bundleReady())speechNote('voice')},1500)}
 function micNote(kind){const m=$('#micmsg');if(!m)return;const T={
  denied:['Microphone is blocked for this site. Tap the lock icon next to the address, choose Permissions, allow the microphone, then tap Record again.','الميكروفون محظور لهذا الموقع. اضغط رمز القفل بجانب العنوان، اختر «الأذونات»، اسمح بالميكروفون، ثم اضغط سجّل مرة أخرى.'],
  nomedia:['This browser cannot record audio. Open the link in Chrome.','هذا المتصفح لا يستطيع التسجيل. افتح الرابط في كروم.'],

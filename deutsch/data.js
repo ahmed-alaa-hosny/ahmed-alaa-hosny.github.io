@@ -867,7 +867,7 @@ Wie ist Ihre Telefonnummer?|What is your phone number?|ما هو رقم هاتف
 Ich möchte einen Termin vereinbaren.|I would like to arrange an appointment.|أريد أن أحجز موعدًا.
 Haben Sie am Dienstag Zeit?|Do you have time on Tuesday?|هل لديك وقت يوم الثلاثاء؟
 Die Leitung ist besetzt.|The line is busy.|الخط مشغول.
-Ich verstehe Sie schlecht.|I cannot hear you well.|لا أسمعك جيدًا.
+Ich verstehe Sie schlecht.|I cannot understand you well.|لا أفهمك جيدًا.
 Können Sie das bitte wiederholen?|Can you repeat that, please?|هل يمكنك أن تعيد ذلك من فضلك؟`,
 {noteAr:`في الهاتف يقول الناس اسمهم أولًا: Hier ist Ahmed. وللسؤال عن المتصل: Mit wem spreche ich؟ استخدم Sie مع الغرباء.`}),
 P('a1-prepositions','A1','core','Small words: in, mit, zu, aus, bei, für',

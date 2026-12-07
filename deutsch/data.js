@@ -1308,6 +1308,74 @@ Bitte tragen Sie den Befund in die Akte ein.|Please enter the findings in the re
 {noteAr:`الكلمات التي تظهر في التقرير السريري الألماني، والجمل التي تُكتب بها التقارير. تُكتب التقارير بالمبني للمجهول وبأسلوب رسمي: Die Anamnese wird erhoben.
 وأفعال مفيدة: erheben يؤخذ (للتاريخ المرضي)، وdokumentieren يوثّق، وanpassen يعدّل، وverlegen ينقل، وeintragen يُدخل في السجل.`})
 ];
+const B1U=[
+P('b1-email','B1','core','Work emails in German',
+`German business email has fixed frames. Open with "Sehr geehrte Frau ..." or "Sehr geehrter Herr ...", close with "Mit freundlichen Grüßen". Use Sie throughout.
+Useful frames: "Ich melde mich bei Ihnen" (I will get back to you), "Für Rückfragen stehe ich Ihnen gern zur Verfügung" (I am happy to answer questions), "Bitte geben Sie mir kurz Bescheid" (please let me know).`,
+`Sehr geehrte Frau Schmidt,|Dear Ms Schmidt,|عزيزتي السيدة شميت،
+Sehr geehrter Herr Müller,|Dear Mr Müller,|عزيزي السيد مولر،
+Mit freundlichen Grüßen|Kind regards|مع أطيب التحيات
+Vielen Dank für Ihre Nachricht.|Thank you for your message.|شكرًا على رسالتك.
+Vielen Dank im Voraus.|Thank you in advance.|شكرًا مقدمًا.
+Ich melde mich nächste Woche bei Ihnen.|I will get back to you next week.|سأتواصل معك الأسبوع القادم.
+Könnten Sie mir bitte die Unterlagen zusenden?|Could you please send me the documents?|هل يمكنك إرسال المستندات إليّ من فضلك؟
+Leider kann ich am Termin nicht teilnehmen.|Unfortunately I cannot attend the appointment.|للأسف لا أستطيع حضور الموعد.
+Ich schlage einen neuen Termin vor.|I suggest a new appointment.|أقترح موعدًا جديدًا.
+Bitte bestätigen Sie den Termin kurz.|Please confirm the appointment briefly.|من فضلك أكّد الموعد باختصار.
+Ich habe Ihre E-Mail erhalten.|I have received your email.|تلقيت بريدك.
+Anbei finden Sie den Bericht.|Attached you will find the report.|تجد التقرير مرفقًا.
+Für Rückfragen stehe ich Ihnen gern zur Verfügung.|I am happy to answer any questions.|يسعدني الإجابة عن أي استفسار.
+Ich entschuldige mich für die Verspätung.|I apologise for the delay.|أعتذر عن التأخير.
+Wir freuen uns auf Ihre Antwort.|We look forward to your reply.|نتطلع إلى ردك.
+Bitte geben Sie mir kurz Bescheid.|Please let me know briefly.|أخبرني باختصار من فضلك.
+Ich bin ab Montag wieder im Büro.|I am back in the office from Monday.|سأعود إلى المكتب من الاثنين.`,
+{noteAr:`البريد الإلكتروني في العمل له صيغ ثابتة. نبدأ بـ Sehr geehrte Frau ... أو Sehr geehrter Herr ... وننهي بـ Mit freundlichen Grüßen، ونستخدم Sie دائمًا.
+وصيغ مفيدة: Ich melde mich bei Ihnen (سأتواصل معك)، وFür Rückfragen stehe ich Ihnen gern zur Verfügung (يسعدني الإجابة عن أي استفسار)، وBitte geben Sie mir kurz Bescheid (أخبرني باختصار).`}),
+P('b1-interview','B1','core','The job interview',
+`What you say about yourself in a German interview: your degree, your experience, your strengths, and the questions you ask back.
+Useful: der Abschluss (degree), die Erfahrung (experience), die Stärke (strength), die Kenntnisse (knowledge), sich bewerben (to apply), das Gespräch (the interview, the conversation).`,
+`Ich habe einen Abschluss in Informatik.|I have a degree in computer science.|لدي شهادة في علوم الحاسوب.
+Ich arbeite seit drei Jahren als Softwareentwickler.|I have been working as a software developer for three years.|أعمل مطور برمجيات منذ ثلاث سنوات.
+Meine Stärken sind Genauigkeit und Geduld.|My strengths are accuracy and patience.|من نقاط قوتي الدقة والصبر.
+Ich interessiere mich für Krankenhausinformationssysteme.|I am interested in hospital information systems.|أهتم بأنظمة معلومات المستشفيات.
+Warum möchten Sie bei uns arbeiten?|Why would you like to work with us?|لماذا تريد العمل عندنا؟
+Ich möchte meine Kenntnisse erweitern.|I would like to broaden my knowledge.|أريد توسيع معرفتي.
+Ich kann gut im Team arbeiten.|I work well in a team.|أستطيع العمل جيدًا ضمن فريق.
+Ich lerne schnell neue Systeme.|I learn new systems quickly.|أتعلم الأنظمة الجديدة بسرعة.
+Ich habe Erfahrung mit Datenbanken.|I have experience with databases.|لدي خبرة في قواعد البيانات.
+Wann können Sie anfangen?|When can you start?|متى يمكنك البدء؟
+Ich kann ab dem ersten Oktober anfangen.|I can start from the first of October.|أستطيع البدء من الأول من أكتوبر.
+Ich habe noch Fragen zum Vertrag.|I still have questions about the contract.|لدي أسئلة عن العقد.
+Wie sind die Arbeitszeiten?|What are the working hours?|ما هي ساعات العمل؟
+Besteht die Möglichkeit, im Homeoffice zu arbeiten?|Is there the possibility of working from home?|هل هناك إمكانية للعمل من المنزل؟
+Ich bin flexibel und belastbar.|I am flexible and can work under pressure.|أنا مرن وأتحمل ضغط العمل.
+Vielen Dank für das Gespräch.|Thank you for the interview.|شكرًا على المقابلة.`,
+{noteAr:`ما تقوله عن نفسك في مقابلة عمل ألمانية: شهادتك وخبرتك ونقاط قوتك، والأسئلة التي تسألها أنت.
+وكلمات مفيدة: der Abschluss الشهادة، وdie Erfahrung الخبرة، وdie Stärke نقطة القوة، وdie Kenntnisse المعرفة، وsich bewerben يتقدم بطلب، وdas Gespräch المقابلة أو الحديث.`}),
+P('b1-support','B1','health','Health IT support: Störungen and Anwender',
+`The daily language of application support in a hospital: a fault is a Störung, the user is der Anwender, access is der Zugriff, and maintenance is die Wartung.
+Reporting a fault: "Das System ist ausgefallen" (the system has failed), "Der Fehler tritt nur morgens auf" (the error only occurs in the morning).`,
+`die Anwendungsbetreuung|application support|دعم التطبيقات
+der Anwender|the user|المستخدم
+die Störung|the fault, the outage|العطل
+die Störungsmeldung|the incident report|بلاغ العطل
+Ich bearbeite die Störungsmeldungen.|I process the incident reports.|أعالج بلاغات الأعطال.
+Das System ist ausgefallen.|The system has failed.|تعطّل النظام.
+Wir müssen das Problem schnell lösen.|We have to solve the problem quickly.|علينا حل المشكلة بسرعة.
+Die Anwender brauchen eine Schulung.|The users need training.|المستخدمون يحتاجون إلى تدريب.
+Die Daten werden jede Nacht übertragen.|The data are transferred every night.|تُنقل البيانات كل ليلة.
+Der Zugriff wird protokolliert.|Access is logged.|يُسجَّل الوصول.
+Bitte prüfen Sie die Berechtigungen.|Please check the permissions.|تحقق من الصلاحيات من فضلك.
+Die Software wird nächste Woche aktualisiert.|The software is updated next week.|يُحدَّث البرنامج الأسبوع القادم.
+Ich habe den Fehler gefunden.|I have found the error.|وجدت الخطأ.
+Der Fehler tritt nur morgens auf.|The error only occurs in the morning.|الخطأ يظهر في الصباح فقط.
+Die Ärzte können den Befund nicht sehen.|The doctors cannot see the report.|الأطباء لا يستطيعون رؤية النتيجة.
+Ich leite die Meldung an die Technik weiter.|I forward the report to the technical team.|أحوّل البلاغ إلى الفريق التقني.
+Der Server läuft wieder.|The server is running again.|الخادم يعمل مرة أخرى.
+Die Wartung ist für Samstag geplant.|The maintenance is planned for Saturday.|الصيانة مخططة ليوم السبت.`,
+{noteAr:`لغة دعم التطبيقات اليومية في المستشفى: العطل هو Störung، والمستخدم der Anwender، والوصول der Zugriff، والصيانة die Wartung.
+وللإبلاغ عن عطل: Das System ist ausgefallen (تعطّل النظام)، وDer Fehler tritt nur morgens auf (الخطأ يظهر في الصباح فقط).`})
+];
 const REST=[
 {id:'a2a',lvl:'A2',trk:'core',t:'The past: Perfekt',note:'Everyday past = haben or sein (conjugated, position 2) + Partizip II at the very end. Verbs of movement or change of state use sein: ich bin gefahren. Most others use haben: ich habe gearbeitet.',items:[
 ['Gestern habe ich lange gearbeitet.','Yesterday I worked for a long time.'],['Am Wochenende bin ich nach Kairo gefahren.','At the weekend I went to Cairo.'],['Ich habe einen Termin gemacht.','I made an appointment.'],['Haben Sie schon gegessen?','Have you eaten yet?'],['Wir sind gestern ins Kino gegangen.','We went to the cinema yesterday.'],['Ich habe drei Jahre Deutsch gelernt.','I have studied German for three years.'],['Er hat mich gestern angerufen.','He called me yesterday.']]},
@@ -1340,5 +1408,5 @@ const REST=[
 {id:'b2h1',lvl:'B2',trk:'health',t:'Health IT and data in professional German',note:'Technical German is dense: long noun phrases and the passive. Break each sentence at its verb and its nouns to read it. Interoperabilität, Datenschutz and Routinedaten are core terms for hospital IT roles.',items:[
 ['Die Einführung der elektronischen Patientenakte erfordert eine sorgfältige Schulung des Personals.','Introducing the electronic patient record requires careful training of the staff.'],['Die Interoperabilität zwischen den Systemen ist eine zentrale Herausforderung.','Interoperability between the systems is a central challenge.'],['Die Auswertung der Routinedaten ermöglicht eine bessere Steuerung der Ressourcen.','Analysing routine data enables better control of resources.'],['Datenschutzrechtlich ist die Weitergabe nur mit Einwilligung zulässig.','Under data protection law, passing it on is only permitted with consent.'],['Die Qualitätssicherung stützt sich auf standardisierte Kennzahlen.','Quality assurance relies on standardised indicators.'],['Wir haben die Abläufe in der Notaufnahme analysiert und Engpässe identifiziert.','We analysed the processes in the emergency department and identified bottlenecks.']]}
 ]
-const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...A2H,...A2B,...A2C,...REST];
+const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...A2H,...A2B,...A2C,...B1U,...REST];
 const UNITS=ALL.filter(u=>u.items.every(i=>i[3]));const PENDING=ALL.filter(u=>!u.items.every(i=>i[3]));

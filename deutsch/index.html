@@ -207,6 +207,40 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:150px;backg
 .gaterow{margin-top:10px}
 .gate .btn{width:100%;justify-content:center;color:#fff;text-decoration:none}
 .gate a.btn{background:linear-gradient(135deg,#5b8cff,#3f6ef0)}
+
+/* ---------- simple practice screen ---------- */
+.pwrap{display:flex;flex-direction:column;gap:12px}
+.pmeta{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);padding:0 2px;white-space:nowrap}
+.pmeta>span:first-child{overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.pmeta>span:last-child{white-space:nowrap;font-weight:700;color:#cfd9ff}
+.pcard{background:rgba(20,30,60,.6);border:1px solid var(--line);border-radius:22px;padding:20px 16px 16px}
+.pword{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;text-align:center}
+.pword button{font:inherit;font-size:29px;line-height:1.35;font-weight:800;color:#eaf0ff;background:none;border:0;border-bottom:2px solid rgba(91,140,255,.3);padding:2px 3px;border-radius:6px}
+.pword button.say{color:#35e0c2;border-color:#35e0c2}
+.pgloss{margin-top:12px;text-align:center;display:flex;flex-direction:column;gap:5px}
+.pgloss .par{font-size:18px;line-height:1.7;color:#cfd9ff}
+.pgloss .pen{font-size:13.5px;color:var(--mut)}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.bigbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:76px;border-radius:20px;border:1px solid rgba(140,190,255,.35);font-weight:800;color:#fff;width:100%;background:rgba(91,140,255,.16)}
+.bigbtn .bl{display:flex;flex-direction:column;line-height:1.15;text-align:start}
+.bigbtn .bl b{font-size:18px}
+.bigbtn .bl i{font-size:12px;font-style:normal;opacity:.78}
+.bigbtn .ic{width:26px;height:26px}
+.bigbtn.bplay{background:linear-gradient(135deg,#3f6ef0,#5b8cff)}
+.bigbtn.brec{background:linear-gradient(135deg,#e03a5c,#ff6b7a);border-color:rgba(255,150,160,.5)}
+.bigbtn.brec.on{box-shadow:0 0 0 6px rgba(255,107,122,.22)}
+.bigbtn.bnext{background:linear-gradient(135deg,#1f8f78,#35e0c2);color:#04221c;border-color:rgba(53,224,194,.6);margin:4px 0 8px}
+.bigbtn.bnext .ic{width:22px;height:22px}
+.prow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.pwrite{background:rgba(20,30,60,.45);border:1px solid var(--line);border-radius:20px;padding:12px 14px 10px}
+.pwrite .in{min-height:62px;height:62px}
+.umrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.umrow .btn{width:100%;justify-content:center}
+.pwrite .lab{font-size:13px;font-weight:800;color:#bcd0ff;margin-bottom:8px}
+.morep{margin-top:6px}
+.morep .lesson{margin-top:10px}
+
+.bigbtn.rec{box-shadow:0 0 0 6px rgba(255,107,122,.22)}
 </style></head><body><div class="aurora"><i></i><i></i><i></i></div><div class="app" id="app"></div><nav class="dock"></nav><canvas id="fx"></canvas>
 <script src="data.js"></script>
 <script>const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',flame:'<path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-8-2 2-2 3-3 3 0-3-1-6-4-8 0 4-4 6-4 12 0 4 3 8 7 8z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',turtle:'<path d="M3 15c0-5 4-8 9-8s9 3 9 8zM3 15h18M8 18v2M16 18v2"/>',play:'<path d="M7 4l13 8-13 8z"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6"/><path d="M20 4v14h-6"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>'};
@@ -400,30 +434,60 @@ return h}
 function startItem(u,i,queue){const un=unitById(u);S.cur={u,i};save();L={u,i,q:queue||null,steps:{read:false,listen:false,speak:false,write:false},spk:null,mistakes:0,done:false,slow:false};go('loop')}
 function sentenceHTML(it){return it[0].split(/\s+/).map((w,k)=>`<button data-w="${esc(w)}" style="animation-delay:${k*45}ms">${esc(w)}</button>`).join('')}
 function loopView(){if(!L)return home();const u=unitById(L.u),it=u.items[L.i],n=u.items.length;
-const ds=!canSpeak?`<div class="banner">${bi(SP_NO_AUDIO[0],SP_NO_AUDIO[1])}</div>`:(VOICES.length&&!deVoice()?`<div class="banner">${bi(SP_NO_VOICE[0],SP_NO_VOICE[1])}</div>`:'');const dsk=!canSpeak?'audio':(VOICES.length&&!deVoice()?'voice':'');
-return`<div class="prog">${u.items.map((_,k)=>`<i class="${k<L.i||itemState(L.u,k).m>0&&k!==L.i?'d':k===L.i?'c':''}"></i>`).join('')}</div>
-<div class="row sm mut" style="margin-bottom:8px"><span>${lvName(u.lvl)} · ${esc(u.t)}</span><span class="sp"></span><span>${L.i+1}/${n}</span></div>
-<div class="card" id="loopc"><div class="steps" id="steps"><span data-s="read">${tx('read')}</span><span data-s="listen">${tx('listen')}</span><span data-s="speak">${tx('speak')}</span><span data-s="write">${tx('write')}</span></div>
-<div class="sent ${S.set.dict?'hide':''}" id="sent">${sentenceHTML(it)}</div>
-${S.set.en?`<p class="en" id="en">${esc(it[1])}</p>${arLine(it[3])}`:''}
-<div class="row sm" style="margin-top:6px"><button class="chip" id="t-en">${tx(S.set.en?'hideEn':'showEn')}</button><button class="chip" id="t-dict">${tx(S.set.dict?'dictOff':'dictOn')}</button><button class="chip" id="t-rule">${tx('rule')}</button></div>
-<div id="rule" ${L.i===0?'':'hidden'} class="lesson">${lessonHTML(u)}</div>
-${it[2]||it[4]?`<div class="hint"><span>${ico("bulb")}</span><span>${esc(it[2]||'')}${arLine(it[4])}</span></div>`:''}
-<div class="sec"><div class="lab"><em>2</em>${tx('listen')}</div><div class="row"><button class="play" id="p1"><span class="eq"><i></i><i></i><i></i><i></i></span>${tx('normal')}</button><button class="play" id="p2"><span class="eq"><i></i><i></i><i></i><i></i></span>${ico("turtle")} ${tx('slow')}</button></div><div id="speechNote" data-k="${dsk}">${ds}</div></div>
-<div class="sec"><div class="lab"><em>3</em>${tx('speak')}</div><div class="row"><button class="mic" id="mic" aria-label="Record">${ico("mic")}</button><div class="mut sm" id="micmsg">${SR?bi('Tap the microphone, say the sentence, and stop. Allow the microphone when the browser asks.','المس الميكروفون وانطق الجملة ثم توقف. اسمح للمتصفح باستخدام الميكروفون عندما يسأل.'):bi('This browser cannot transcribe speech, so the app cannot judge your pronunciation here. Use Chrome on Android or Safari on iPhone.','هذا المتصفح لا يحوّل الكلام إلى نص، لذلك لا يستطيع التطبيق الحكم على نطقك هنا. استخدم كروم على أندرويد أو سفاري على الآيفون.')}</div></div><div id="spk"></div></div>
-<div class="sec"><div class="lab"><em>4</em>${tx('write')}</div><textarea class="in" id="in" lang="de" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${S.set.dict?'Write what you heard · اكتب ما سمعته':'Type the sentence in German · اكتب الجملة بالألمانية'}"></textarea><div class="row" style="margin-top:10px"><button class="btn good" id="chk">${tx('check')}</button><button class="btn ghost sm" id="umk">ä</button><button class="btn ghost sm" id="umk2">ö</button><button class="btn ghost sm" id="umk3">ü</button><button class="btn ghost sm" id="umk4">ß</button></div><div id="wr"></div></div></div>
-<div class="next row"><button class="btn ghost" id="skip">${tx('skip')}</button><button class="btn block" id="nxt" style="flex:1">${tx(L.i+1<n?'next':'finish')} →</button></div>`}
+const dsk=!canSpeak?'audio':(VOICES.length&&!deVoice()?'voice':'');
+const note=!canSpeak?`<div class="banner">${bi(SP_NO_AUDIO[0],SP_NO_AUDIO[1])}</div>`:(VOICES.length&&!deVoice()?`<div class="banner">${bi(SP_NO_VOICE[0],SP_NO_VOICE[1])}</div>`:'');
+const bl=S.set.dict?' style="filter:blur(9px)"':'';
+return `<div class="pwrap">
+<div class="pmeta"><span>${esc(u.t)}</span><span>${L.i+1} / ${n}</span></div>
+<div class="pcard">
+ <div class="pword" id="sent"${bl}>${sentenceHTML(it)}</div>
+ <div class="pgloss"><span class="par" dir="rtl" lang="ar">${arH(it[3]||'')}</span><span class="pen" id="en">${esc(it[1]||'')}</span></div>
+ <div class="pbtns">
+  <button class="bigbtn bplay" id="p1"><span>${ico("play")}</span><span class="bl"><b>استمع</b><i>Play</i></span></button>
+  <button class="bigbtn brec" id="mic"><span>${ico("mic")}</span><span class="bl"><b>سجّل</b><i>Record</i></span></button>
+ </div>
+ <div class="prow"><button class="chip" id="p2">${ico("turtle")} بطيء · Slow</button>${S.set.dict?'<button class="chip" id="reveal">أظهر · Show</button>':''}<button class="chip" id="more">⋯ المزيد · More</button></div>
+ <div id="micmsg" class="sm mut" style="margin-top:10px"></div>
+ <div id="spk"></div>
+ <div id="speechNote" data-k="${dsk}">${note}</div>
+</div>
+<div class="pwrite"><div class="lab">اكتبها وتحقّق · Type it and check</div>
+ <textarea class="in" id="in" lang="de" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="اكتب الجملة هنا · Type here"></textarea>
+ <div class="row" style="margin-top:10px"><button class="btn good" id="chk">افحص · Check</button></div><div class="umrow"><button class="btn ghost sm" id="umk">ä</button><button class="btn ghost sm" id="umk2">ö</button><button class="btn ghost sm" id="umk3">ü</button><button class="btn ghost sm" id="umk4">ß</button></div>
+ <div id="wr"></div>
+</div>
+<button class="bigbtn bnext" id="nxt"><span class="bl"><b>${L.i+1<n?'التالي':'أنهِ الوحدة'}</b><i>${L.i+1<n?'Next':'Finish unit'}</i></span><span>→</span></button>
+<div class="morep" id="morePanel" hidden>
+ <div class="row" style="flex-wrap:wrap"><button class="chip" id="t-en">${tx(S.set.en?'hideEn':'showEn')}</button><button class="chip" id="t-dict">${tx(S.set.dict?'dictOff':'dictOn')}</button><button class="chip" id="skip">${tx('skip')}</button></div>
+ <div class="lesson" id="rule">${lessonHTML(u)}</div>
+</div>
+</div>`}
 function lessonHTML(u){const ps=String(u.note).split('\n').map((p,k)=>`<p class="en2">${esc(p)}</p>`).join('');const arPs=u.noteAr?String(u.noteAr).split('\n').map(p=>`<p class="ar" dir="rtl" lang="ar">${arH(p)}</p>`).join(''):'';const tb=u.tbl?`<div class="tbw"><table class="tb">${u.tbl.map((r,k)=>`<tr>${r.map(c=>k===0&&u.th?`<th>${esc(c)}</th>`:`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>${u.tbl[0].length>4?`<div class="tb-hint">${bi('Swipe the table sideways to see the other columns.','اسحب الجدول أفقيًا لرؤية بقية الأعمدة.')}</div>`:''}`:'';return`<div class="lt">${ico("book")} ${esc(u.t)}</div>${arPs}${ps}${tb}`}
 function stepMark(s){L.steps[s]=true;const e=$(`#steps [data-s=${s}]`);if(e)e.classList.add('d')}
 function wireLoop(){if(!L)return;const u=unitById(L.u),it=u.items[L.i];stepMark('read');
-$$('#sent button').forEach(b=>b.onclick=()=>{if($('#sent').classList.contains('hide')){$('#sent').classList.remove('hide');return}sfx.tap();b.classList.add('say');say(b.dataset.w.replace(/[.,!?:;]/g,''),.9,null,()=>b.classList.remove('say'))});
-$('#sent').onclick=e=>{if($('#sent').classList.contains('hide'))$('#sent').classList.remove('hide')};
-const play=(id,rate)=>{const b=$(id);b.onclick=()=>{$$('.play').forEach(x=>x.classList.remove('on','speaking'));b.classList.add('on','speaking');say(it[0],rate,null,()=>{b.classList.remove('speaking');stepMark('listen')})}};play('#p1',.95);play('#p2',.55);
-$('#t-en').onclick=()=>{S.set.en=!S.set.en;save();render();wireLoop2()};$('#t-dict').onclick=()=>{S.set.dict=!S.set.dict;save();render()};$('#t-rule').onclick=()=>{const r=$('#rule');r.hidden=!r.hidden};
-$('#mic').onclick=()=>toggleRec(it);
-const ta=$('#in');[['#umk','ä'],['#umk2','ö'],['#umk3','ü'],['#umk4','ß']].forEach(([s,c])=>$(s).onclick=()=>{const a=ta.selectionStart;ta.setRangeText(c,a,ta.selectionEnd,'end');ta.focus()});
+$$('#sent button').forEach(b=>b.onclick=e=>{e.stopPropagation();sfx.tap();b.classList.add('say');say(b.dataset.w.replace(/[.,!?:;]/g,''),.9,null,()=>b.classList.remove('say'))});
+const p1=$('#p1');p1.onclick=()=>{p1.classList.add('on');say(it[0],.95,null,()=>{p1.classList.remove('on');stepMark('listen')})};
+const p2=$('#p2');if(p2)p2.onclick=()=>{say(it[0],.55,null,()=>stepMark('listen'))};
+const rev=$('#reveal');if(rev)rev.onclick=()=>{$('#sent').style.filter='none';rev.remove()};
+const more=$('#more');if(more)more.onclick=()=>{const p=$('#morePanel');p.hidden=!p.hidden;if(!p.hidden){more.classList.add('on');const y=p.getBoundingClientRect().bottom;if(y>innerHeight-160)p.scrollIntoView({block:'start'})}else more.classList.remove('on')};
+$('#t-en').onclick=()=>{S.set.en=!S.set.en;save();render();wireLoop()};$('#t-dict').onclick=()=>{S.set.dict=!S.set.dict;save();render();wireLoop()};
+$('#mic').onclick=()=>recordAttempt(it);
+const ta=$('#in');[['#umk','ä'],['#umk2','ö'],['#umk3','ü'],['#umk4','ß']].forEach(([s,c])=>{const el=$(s);if(el)el.onclick=()=>{const a=ta.selectionStart;ta.setRangeText(c,a,ta.selectionEnd,'end');ta.focus()}});
 $('#chk').onclick=()=>checkWrite(it);ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();checkWrite(it)}});
-$('#nxt').onclick=advance;$('#skip').onclick=()=>{S.items[iid(L.u,L.i)]=Object.assign(itemState(L.u,L.i),{n:itemState(L.u,L.i).n});advance(true)}}
+$('#nxt').onclick=advance;$('#skip').onclick=()=>advance(true)}
+function micNote(kind){const m=$('#micmsg');if(!m)return;const T={
+ denied:['Microphone is blocked for this site. Tap the lock icon next to the address, choose Permissions, allow the microphone, then tap Record again.','الميكروفون محظور لهذا الموقع. اضغط رمز القفل بجانب العنوان، اختر «الأذونات»، اسمح بالميكروفون، ثم اضغط سجّل مرة أخرى.'],
+ nomedia:['This browser cannot record audio. Open the link in Chrome.','هذا المتصفح لا يستطيع التسجيل. افتح الرابط في كروم.'],
+ nomicro:['No microphone was found on this device.','لم يُعثر على ميكروفون في هذا الجهاز.'],
+ nosr:['Chrome on Android or Safari on iPhone can check your pronunciation. Here you rate yourself:','كروم على أندرويد أو سفاري على الآيفون يستطيع الحكم على نطقك. هنا قيّم نفسك:'],
+ error:['The microphone did not start. Check the browser permissions and try again.','لم يعمل الميكروفون. تحقّق من أذونات المتصفح وحاول مرة أخرى.']};
+ const t=T[kind]||T.error;m.innerHTML=bi(t[0],t[1])}
+async function recordAttempt(it){const mic=$('#mic');
+ if(!SR){micNote('nosr');$('#spk').innerHTML=`<div class="row" style="margin-top:8px"><button class="btn good sm" data-r="1">${bi('Sounded right','بدا صحيحًا')}</button><button class="btn ghost sm" data-r="0">${bi('Not yet','ليس بعد')}</button></div>`;$$('#spk [data-r]').forEach(b=>b.onclick=()=>{if(b.dataset.r==='1'){stepMark('speak');L.spk=.8;sfx.good()}else sfx.bad()});return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){micNote('nomedia');return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop())}
+ catch(e){const n=(e&&e.name)||'';micNote(n==='NotAllowedError'||n==='SecurityError'?'denied':n==='NotFoundError'||n==='OverconstrainedError'?'nomicro':n==='NotSupportedError'?'nomedia':'error');return}
+ toggleRec(it)}
 function wireLoop2(){wireLoop()}
 function toggleRec(it){const mic=$('#mic'),msg=$('#micmsg');
 if(!SR){$('#spk').innerHTML=`<div class="banner">${bi('No speech recognition here. Say it aloud, then rate yourself:','لا يوجد تعرّف على الكلام هنا. انطق الجملة بصوت عالٍ ثم قيّم نفسك:')}</div><div class="row" style="margin-top:8px"><button class="btn good sm" data-r="1">${bi('Sounded right','بدا صحيحًا')}</button><button class="btn ghost sm" data-r="0">${bi('Not yet','ليس بعد')}</button></div>`;$$('#spk [data-r]').forEach(b=>b.onclick=()=>{if(b.dataset.r==='1'){stepMark('speak');L.spk=.8;sfx.good()}else sfx.bad()});return}

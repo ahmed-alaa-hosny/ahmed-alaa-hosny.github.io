@@ -1688,6 +1688,52 @@ Freundliche Grüße|Kind regards|تحياتي`,
 {noteAr:`المراسلة مع صاحب عمل ألماني بعد المقابلة: التأكيد، وطلب العقد، وتوضيح تاريخ البدء، وطلب تأكيد لمكتب التسجيل، والتفاوض في تفصيل دون أن تبدو صعبًا.
 وكلمات مفيدة: der Vertragsentwurf مسودة العقد، وdie Bestätigung des Arbeitsverhältnisses تأكيد علاقة العمل، وdie Anmeldung التسجيل، وdie Rücksprache التشاور.`})
 ];
+const B1X=[
+P('b1-bureaucracy','B1','core','Moving to Germany: the practical paperwork',
+`The paperwork of actually moving: registering your address, the residence permit, the work permit, the tax ID, health insurance, the bank account and the tenancy agreement.
+Useful: sich anmelden (register your address), die Anmeldebestätigung (registration confirmation), die Ausländerbehörde (foreigners office), die Bearbeitung (processing).`,
+`die Anmeldung|the registration of your address|تسجيل العنوان
+Ich muss mich innerhalb von zwei Wochen anmelden.|I have to register within two weeks.|عليّ أن أسجّل خلال أسبوعين.
+die Anmeldebestätigung|the registration confirmation|تأكيد التسجيل
+der Aufenthaltstitel|the residence permit|تصريح الإقامة
+Ich habe einen Termin bei der Ausländerbehörde.|I have an appointment at the foreigners office.|لدي موعد في مكتب شؤون الأجانب.
+die Arbeitserlaubnis|the work permit|تصريح العمل
+Für diese Stelle brauche ich eine Arbeitserlaubnis.|For this position I need a work permit.|لهذه الوظيفة أحتاج إلى تصريح عمل.
+die Steuer-ID|the tax identification number|الرقم الضريبي
+Die Steuer-ID bekomme ich per Post.|I will receive the tax ID by post.|سيصلني الرقم الضريبي بالبريد.
+die Krankenversicherung|the health insurance|التأمين الصحي
+Ich bin gesetzlich krankenversichert.|I am in the statutory health insurance.|أنا مؤمَّن صحيًا في التأمين الحكومي.
+das Bankkonto|the bank account|الحساب البنكي
+Ich möchte ein Bankkonto eröffnen.|I would like to open a bank account.|أريد فتح حساب بنكي.
+der Mietvertrag|the tenancy agreement|عقد الإيجار
+Ich habe den Mietvertrag unterschrieben.|I have signed the tenancy agreement.|وقّعت عقد الإيجار.
+Bitte bringen Sie Ihren Pass und die Anmeldebestätigung mit.|Please bring your passport and the registration confirmation.|أحضر جواز سفرك وتأكيد التسجيل من فضلك.
+Wie lange dauert die Bearbeitung?|How long does processing take?|كم تستغرق المعالجة؟
+Ich brauche eine Bescheinigung für meinen Arbeitgeber.|I need a certificate for my employer.|أحتاج إلى شهادة لصاحب العمل.`,
+{noteAr:`أوراق الانتقال الفعلي إلى ألمانيا: تسجيل العنوان، وتصريح الإقامة، وتصريح العمل، والرقم الضريبي، والتأمين الصحي، والحساب البنكي، وعقد الإيجار.
+وأفعال مفيدة: sich anmelden يسجّل عنوانه، وdie Anmeldebestätigung تأكيد التسجيل، وdie Ausländerbehörde مكتب شؤون الأجانب، وdie Bearbeitung المعالجة.`}),
+P('b1-housing','B1','core','Flat, bank and internet contracts',
+`Renting and setting up home: the flat search, rent, deposit, utility costs, and the electricity, internet and mobile contracts you sign in the first weeks.
+Useful: die Miete (rent), die Warmmiete (rent including utilities), die Kaution (deposit), die Nebenkosten (utility costs), kündigen (to cancel), die Laufzeit (the contract term).`,
+`die Wohnungssuche|the flat search|البحث عن سكن
+die Miete|the rent|الإيجار
+die Warmmiete|the rent including utilities|الإيجار شامل المرافق
+die Kaution|the deposit|التأمين (وديعة الإيجار)
+die Nebenkosten|the utility costs|تكاليف المرافق
+Die Wohnung hat zwei Zimmer und eine Küche.|The flat has two rooms and a kitchen.|الشقة فيها غرفتان ومطبخ.
+Die Kaution beträgt drei Monatsmieten.|The deposit is three months' rent.|التأمين يعادل ثلاثة أشهر إيجار.
+Ist die Wohnung möbliert?|Is the flat furnished?|هل الشقة مفروشة؟
+Ich suche eine Wohnung in der Nähe der Klinik.|I am looking for a flat near the hospital.|أبحث عن شقة قريبة من المستشفى.
+der Stromvertrag|the electricity contract|عقد الكهرباء
+der Internetanschluss|the internet connection|خط الإنترنت
+Ich möchte einen Internetanschluss bestellen.|I would like to order an internet connection.|أريد طلب خط إنترنت.
+der Handyvertrag|the mobile phone contract|عقد الهاتف المحمول
+Mein Vertrag hat eine Laufzeit von zwei Jahren.|My contract has a term of two years.|عقدي مدته سنتان.
+Ich möchte meinen Vertrag kündigen.|I would like to cancel my contract.|أريد إلغاء عقدي.
+Kann ich die Rechnung per E-Mail bekommen?|Can I get the bill by email?|هل يمكنني الحصول على الفاتورة بالبريد الإلكتروني؟`,
+{noteAr:`الإيجار وتأسيس البيت: البحث عن شقة، والإيجار، والتأمين، وتكاليف المرافق، وعقود الكهرباء والإنترنت والهاتف التي توقّعها في الأسابيع الأولى.
+وكلمات مفيدة: die Miete الإيجار، وdie Warmmiete الإيجار شامل المرافق، وdie Kaution التأمين، وdie Nebenkosten تكاليف المرافق، وkündigen يلغي، وdie Laufzeit مدة العقد.`})
+];
 const REST=[
 {id:'a2a',lvl:'A2',trk:'core',t:'The past: Perfekt',note:'Everyday past = haben or sein (conjugated, position 2) + Partizip II at the very end. Verbs of movement or change of state use sein: ich bin gefahren. Most others use haben: ich habe gearbeitet.',items:[
 ['Gestern habe ich lange gearbeitet.','Yesterday I worked for a long time.'],['Am Wochenende bin ich nach Kairo gefahren.','At the weekend I went to Cairo.'],['Ich habe einen Termin gemacht.','I made an appointment.'],['Haben Sie schon gegessen?','Have you eaten yet?'],['Wir sind gestern ins Kino gegangen.','We went to the cinema yesterday.'],['Ich habe drei Jahre Deutsch gelernt.','I have studied German for three years.'],['Er hat mich gestern angerufen.','He called me yesterday.']]},
@@ -1720,5 +1766,5 @@ const REST=[
 {id:'b2h1',lvl:'B2',trk:'health',t:'Health IT and data in professional German',note:'Technical German is dense: long noun phrases and the passive. Break each sentence at its verb and its nouns to read it. Interoperabilität, Datenschutz and Routinedaten are core terms for hospital IT roles.',items:[
 ['Die Einführung der elektronischen Patientenakte erfordert eine sorgfältige Schulung des Personals.','Introducing the electronic patient record requires careful training of the staff.'],['Die Interoperabilität zwischen den Systemen ist eine zentrale Herausforderung.','Interoperability between the systems is a central challenge.'],['Die Auswertung der Routinedaten ermöglicht eine bessere Steuerung der Ressourcen.','Analysing routine data enables better control of resources.'],['Datenschutzrechtlich ist die Weitergabe nur mit Einwilligung zulässig.','Under data protection law, passing it on is only permitted with consent.'],['Die Qualitätssicherung stützt sich auf standardisierte Kennzahlen.','Quality assurance relies on standardised indicators.'],['Wir haben die Abläufe in der Notaufnahme analysiert und Engpässe identifiziert.','We analysed the processes in the emergency department and identified bottlenecks.']]}
 ]
-const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...A2H,...A2B,...A2C,...B1U,...B1V,...B1W,...B2U,...B2V,...REST];
+const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...A2H,...A2B,...A2C,...B1U,...B1V,...B1W,...B2U,...B2V,...B1X,...REST];
 const UNITS=ALL.filter(u=>u.items.every(i=>i[3]));const PENDING=ALL.filter(u=>!u.items.every(i=>i[3]));

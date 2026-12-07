@@ -1614,6 +1614,80 @@ Mit besten Grüßen|Best regards|مع أطيب التحيات`,
 {noteAr:`أسلوب الخطابات والإشعارات الرسمية: أسلوب اسمي وصيغ ثابتة ومبني للمجهول. Wir bitten um ... بدل Bitte ...، وDie Unterlagen liegen uns vor بدل Wir haben die Unterlagen.
 وهذه الصيغ تستحق أن تُعرف حتى لو كتبت بأسلوب أبسط، لأنها الطريقة التي تكتب بها المكاتب وشركات التأمين إليك.`})
 ];
+const B2V=[
+P('b1-interview2','B1','core','The interview in depth: your record',
+`Telling your record, answering why this employer, naming a weakness honestly, and the practical questions a German employer asks about notice period and start date.
+"Meine Kündigungsfrist beträgt einen Monat" is the standard sentence about notice. "Zum nächstmöglichen Zeitpunkt" means at the earliest possible date and appears in almost every German job advert.`,
+`Ich arbeite derzeit als Softwareentwickler in Kairo.|I currently work as a software developer in Cairo.|أعمل حاليًا مطور برمجيات في القاهرة.
+Ich habe meinen Abschluss in Ägypten gemacht.|I did my degree in Egypt.|حصلت على شهادتي في مصر.
+Ich bringe drei Jahre Berufserfahrung mit.|I bring three years of professional experience.|لدي ثلاث سنوات خبرة مهنية.
+Warum möchten Sie nach Deutschland kommen?|Why do you want to come to Germany?|لماذا تريد القدوم إلى ألمانيا؟
+Ich möchte in einem gut organisierten Gesundheitssystem arbeiten.|I would like to work in a well-organised health system.|أريد العمل في نظام صحي منظم جيدًا.
+Was sind Ihre Schwächen?|What are your weaknesses?|ما هي نقاط ضعفك؟
+Wenn viele Aufgaben gleichzeitig kommen, verliere ich manchmal den Überblick; deshalb arbeite ich mit Listen.|When many tasks come at once I sometimes lose the overview, so I work with lists.|عندما تتزاحم المهام أفقد التركيز أحيانًا، لذلك أعمل بالقوائم.
+Meine Kündigungsfrist beträgt einen Monat.|My notice period is one month.|مدة الإخطار في عقدي شهر واحد.
+Ich kann zum nächstmöglichen Zeitpunkt anfangen.|I can start at the earliest possible date.|أستطيع البدء في أقرب وقت ممكن.
+Wie läuft die Einarbeitung bei Ihnen?|How does induction work with you?|كيف يسير التدريب الأولي عندكم؟
+Gibt es eine Probezeit?|Is there a probation period?|هل هناك فترة تجريبية؟
+Welche Aufgaben hätte ich in den ersten drei Monaten?|What tasks would I have in the first three months?|ما المهام التي ستكون لي في الأشهر الثلاثة الأولى؟
+Wann kann ich mit einer Rückmeldung rechnen?|When can I expect a reply?|متى أتوقع الرد؟
+Ich habe noch Fragen zur Einarbeitung.|I still have questions about the induction.|لدي أسئلة عن التدريب الأولي.
+Vielen Dank, dass Sie sich Zeit genommen haben.|Thank you for taking the time.|شكرًا لأنك خصصت وقتًا.`,
+{noteAr:`كيف تحكي سيرتك وتجيب عن «لماذا هذه الشركة» وتذكر نقطة ضعف بصدق، وعن الأسئلة العملية التي يسألها صاحب العمل الألماني عن مدة الإخطار وموعد البدء.
+وMeine Kündigungsfrist beträgt einen Monat هي الجملة المعتادة عن مدة الإخطار. وZum nächstmöglichen Zeitpunkt تعني «في أقرب وقت ممكن» وتظهر في كل إعلان وظيفة ألماني تقريبًا.`}),
+P('b1-email2','B1','core','The work email, in depth: applying and confirming',
+`The emails of a job application: applying, attaching documents, confirming an interview, asking for the contract documents, and accepting the position with a start date.
+Useful: sich bewerben um (apply for), die Bewerbungsunterlagen (application documents), der Lebenslauf (CV), das Anschreiben (cover letter), die Zusage (acceptance).`,
+`Ich bewerbe mich um die Stelle als Softwareentwickler.|I am applying for the position as software developer.|أتقدم لوظيفة مطور برمجيات.
+Anbei finden Sie meinen Lebenslauf und meine Zeugnisse.|Attached you will find my CV and my certificates.|تجد مرفقًا سيرتي الذاتية وشهاداتي.
+Ich stehe Ihnen für ein Gespräch gern zur Verfügung.|I am available for an interview.|أنا متاح للمقابلة.
+Vielen Dank für die Einladung zum Vorstellungsgespräch.|Thank you for the invitation to the interview.|شكرًا على دعوتي إلى المقابلة.
+Ich bestätige den Termin am Dienstag um vierzehn Uhr.|I confirm the appointment on Tuesday at two in the afternoon.|أؤكد الموعد يوم الثلاثاء في الثانية بعد الظهر.
+Leider muss ich den Termin verschieben; wäre Donnerstag möglich?|Unfortunately I have to postpone the appointment; would Thursday be possible?|للأسف يجب أن أؤجل الموعد؛ هل يوم الخميس ممكن؟
+Könnten Sie mir die Unterlagen für den Vertrag zusenden?|Could you send me the documents for the contract?|هل يمكنكم إرسال مستندات العقد إليّ؟
+Ich habe die Unterlagen erhalten und geprüft.|I have received and checked the documents.|تلقيت المستندات وراجعتها.
+Ich freue mich, die Stelle anzunehmen.|I am glad to accept the position.|يسعدني قبول الوظيفة.
+Ich kann am ersten November anfangen.|I can start on the first of November.|أستطيع البدء في الأول من نوفمبر.
+Bitte teilen Sie mir mit, ob das so passt.|Please let me know whether that works for you.|أخبروني من فضلكم إن كان ذلك مناسبًا.
+Ich habe noch eine Frage zur Probezeit.|I have another question about the probation period.|لدي سؤال آخر عن الفترة التجريبية.`,
+{noteAr:`رسائل التقديم على وظيفة: التقديم وإرفاق المستندات وتأكيد المقابلة وطلب مستندات العقد وقبول الوظيفة مع تاريخ البدء.
+وكلمات مفيدة: sich bewerben um يتقدم إلى، وdie Bewerbungsunterlagen مستندات التقديم، وder Lebenslauf السيرة الذاتية، وdas Anschreiben خطاب التقديم، وdie Zusage القبول.`}),
+P('b2-interview3','B2','core','The interview at B2: salary, visa and relocation',
+`The questions a German employer really asks a candidate from abroad: salary expectation, notice period, residence status, recognition of the degree, and relocation. Answer with the number and the frame, then leave room to negotiate.
+Key terms: das Bruttogehalt (gross salary), die Aufenthaltserlaubnis (residence permit), die Blaue Karte EU (EU Blue Card), die Anerkennung (recognition of a foreign qualification), die Ausländerbehörde (foreigners office).`,
+`Meine Gehaltsvorstellung liegt bei etwa fünfundfünfzigtausend Euro brutto im Jahr.|My salary expectation is around fifty-five thousand euros gross a year.|توقعي للراتب نحو خمسة وخمسين ألف يورو إجماليًا في السنة.
+Ich bin offen für ein Gespräch über das Gesamtpaket.|I am open to a conversation about the overall package.|أنا منفتح على حديث عن الحزمة الكاملة.
+Für die Einreise benötige ich eine Aufenthaltserlaubnis.|For entry I need a residence permit.|للدخول أحتاج إلى تصريح إقامة.
+Ich habe die Anerkennung meines Abschlusses beantragt.|I have applied for recognition of my degree.|تقدمت بطلب معادلة شهادتي.
+Die Blaue Karte EU kommt für mich in Frage.|The EU Blue Card is an option for me.|البطاقة الزرقاء الأوروبية خيار مناسب لي.
+Ich kann die Zeugnisse und den Lebenslauf vorlegen.|I can present the certificates and the CV.|أستطيع تقديم الشهادات والسيرة الذاتية.
+Welche Unterlagen benötigen Sie für den Vertrag?|Which documents do you need for the contract?|ما المستندات التي تحتاجونها للعقد؟
+Ich bin bereit, für die Stelle umzuziehen.|I am willing to relocate for the position.|أنا مستعد للانتقال من أجل الوظيفة.
+Wie unterstützt das Unternehmen bei der Wohnungssuche?|How does the company support the flat search?|كيف تدعم الشركة البحث عن سكن؟
+Ich möchte den Vertrag vor der Unterschrift prüfen lassen.|I would like the contract reviewed before signing.|أريد مراجعة العقد قبل التوقيع.
+Ich habe eine Lücke von sechs Monaten, in der ich Deutsch gelernt habe.|I have a six-month gap in which I learned German.|لدي فجوة ستة أشهر تعلمت فيها الألمانية.
+In meiner letzten Rolle habe ich ein Projekt mit zwanzig Beteiligten geleitet.|In my last role I led a project with twenty participants.|في وظيفتي الأخيرة قدت مشروعًا بمشاركة عشرين شخصًا.
+Ich würde mich über eine Zusage sehr freuen.|I would be very glad about an acceptance.|سأكون سعيدًا جدًا بالقبول.`,
+{noteAr:`الأسئلة التي يسألها صاحب العمل الألماني فعلًا لمرشح من خارج ألمانيا: توقع الراتب، ومدة الإخطار، ووضع الإقامة، ومعادلة الشهادة، والانتقال. أجب بالرقم وبالإطار، واترك مجالًا للتفاوض.
+وكلمات أساسية: das Bruttogehalt الراتب الإجمالي، وdie Aufenthaltserlaubnis تصريح الإقامة، وdie Blaue Karte EU البطاقة الزرقاء الأوروبية، وdie Anerkennung معادلة الشهادة، وdie Ausländerbehörde مكتب شؤون الأجانب.`}),
+P('b2-email3','B2','core','The work email at B2: formal register',
+`Correspondence with a German employer after the interview: confirming, asking for the contract, explaining a start date, requesting a confirmation for the registration office, and negotiating a detail without sounding difficult.
+Useful: der Vertragsentwurf (draft contract), die Bestätigung des Arbeitsverhältnisses (confirmation of employment), die Anmeldung (registration), die Rücksprache (consultation).`,
+`Sehr geehrte Frau Weber, vielen Dank für Ihre Nachricht und die Einladung.|Dear Ms Weber, thank you for your message and the invitation.|عزيزتي السيدة فيبر، شكرًا على رسالتكم والدعوة.
+Bezug nehmend auf unser Gespräch bestätige ich meine Bereitschaft, die Stelle anzutreten.|With reference to our conversation I confirm my willingness to take up the position.|بالرجوع إلى حديثنا أؤكد استعدادي لتولي الوظيفة.
+Ich wäre Ihnen dankbar, wenn Sie mir den Vertragsentwurf zusenden könnten.|I would be grateful if you could send me the draft contract.|سأكون ممتنًا لو أرسلتم لي مسودة العقد.
+Für die Anmeldung benötige ich eine Bestätigung des Arbeitsverhältnisses.|For the registration I need a confirmation of employment.|للتسجيل أحتاج إلى تأكيد علاقة العمل.
+Ich habe die Wohnung gefunden und melde mich nächste Woche an.|I have found the flat and will register next week.|وجدت الشقة وسأسجل الأسبوع القادم.
+Ich möchte meine Gehaltsvorstellung noch einmal begründen.|I would like to explain my salary expectation once more.|أود أن أوضح توقع الراتب مرة أخرى.
+Nach Rücksprache mit meiner Familie kann ich am ersten Dezember beginnen.|After consulting my family I can start on the first of December.|بعد التشاور مع عائلتي أستطيع البدء في الأول من ديسمبر.
+Für die Unterstützung bei der Anerkennung bin ich Ihnen sehr dankbar.|I am very grateful for the support with the recognition.|أنا ممتن جدًا لدعمكم في المعادلة.
+Sollten noch Unterlagen fehlen, sagen Sie mir bitte Bescheid.|Should any documents be missing, please let me know.|إن كانت هناك مستندات ناقصة فأخبروني من فضلكم.
+Ich freue mich auf die Zusammenarbeit.|I look forward to working together.|أتطلع إلى العمل معكم.
+Ich melde mich, sobald ich den Vertrag unterschrieben habe.|I will get in touch as soon as I have signed the contract.|سأتواصل معكم فور توقيع العقد.
+Freundliche Grüße|Kind regards|تحياتي`,
+{noteAr:`المراسلة مع صاحب عمل ألماني بعد المقابلة: التأكيد، وطلب العقد، وتوضيح تاريخ البدء، وطلب تأكيد لمكتب التسجيل، والتفاوض في تفصيل دون أن تبدو صعبًا.
+وكلمات مفيدة: der Vertragsentwurf مسودة العقد، وdie Bestätigung des Arbeitsverhältnisses تأكيد علاقة العمل، وdie Anmeldung التسجيل، وdie Rücksprache التشاور.`})
+];
 const REST=[
 {id:'a2a',lvl:'A2',trk:'core',t:'The past: Perfekt',note:'Everyday past = haben or sein (conjugated, position 2) + Partizip II at the very end. Verbs of movement or change of state use sein: ich bin gefahren. Most others use haben: ich habe gearbeitet.',items:[
 ['Gestern habe ich lange gearbeitet.','Yesterday I worked for a long time.'],['Am Wochenende bin ich nach Kairo gefahren.','At the weekend I went to Cairo.'],['Ich habe einen Termin gemacht.','I made an appointment.'],['Haben Sie schon gegessen?','Have you eaten yet?'],['Wir sind gestern ins Kino gegangen.','We went to the cinema yesterday.'],['Ich habe drei Jahre Deutsch gelernt.','I have studied German for three years.'],['Er hat mich gestern angerufen.','He called me yesterday.']]},
@@ -1646,5 +1720,5 @@ const REST=[
 {id:'b2h1',lvl:'B2',trk:'health',t:'Health IT and data in professional German',note:'Technical German is dense: long noun phrases and the passive. Break each sentence at its verb and its nouns to read it. Interoperabilität, Datenschutz and Routinedaten are core terms for hospital IT roles.',items:[
 ['Die Einführung der elektronischen Patientenakte erfordert eine sorgfältige Schulung des Personals.','Introducing the electronic patient record requires careful training of the staff.'],['Die Interoperabilität zwischen den Systemen ist eine zentrale Herausforderung.','Interoperability between the systems is a central challenge.'],['Die Auswertung der Routinedaten ermöglicht eine bessere Steuerung der Ressourcen.','Analysing routine data enables better control of resources.'],['Datenschutzrechtlich ist die Weitergabe nur mit Einwilligung zulässig.','Under data protection law, passing it on is only permitted with consent.'],['Die Qualitätssicherung stützt sich auf standardisierte Kennzahlen.','Quality assurance relies on standardised indicators.'],['Wir haben die Abläufe in der Notaufnahme analysiert und Engpässe identifiziert.','We analysed the processes in the emergency department and identified bottlenecks.']]}
 ]
-const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...A2H,...A2B,...A2C,...B1U,...B1V,...B1W,...B2U,...REST];
+const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...A2H,...A2B,...A2C,...B1U,...B1V,...B1W,...B2U,...B2V,...REST];
 const UNITS=ALL.filter(u=>u.items.every(i=>i[3]));const PENDING=ALL.filter(u=>!u.items.every(i=>i[3]));

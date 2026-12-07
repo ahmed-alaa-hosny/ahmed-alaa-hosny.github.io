@@ -179,6 +179,7 @@ h1 .gt,h1 .nm{display:block}h1 .nm{margin-top:2px}
 .btn .bi-ar,.btn .bi-en{display:block}.btn .bi-en{color:inherit;opacity:.8}
 .note .bi-ar,.banner .bi-ar{color:#d8e6ff}
 .modal .card{max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.lesson .tb{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.lesson .tb td,.lesson .tb th{padding:6px 7px;font-size:13px;white-space:nowrap}
 </style></head><body><div class="aurora"><i></i><i></i><i></i></div><div class="app" id="app"></div><nav class="dock"></nav><canvas id="fx"></canvas><script>const LEVELS=[
 {id:'S0',name:'Stage 0',sub:'First words and everyday basics: greet, order a coffee, numbers, time'},
 {id:'F',name:'Foundations',sub:'Sounds, letters, numbers, greetings, sentence order, articles'},
@@ -264,8 +265,7 @@ Heute habe ich Zeit.|Today I have time.|اليوم لدي وقت.|The verb stays
 Morgen habe ich Zeit.|Tomorrow I have time.|غدًا لدي وقت.
 Gestern war ich zu Hause.|Yesterday I was at home.|أمس كنت في البيت.
 Am Abend esse ich Brot.|In the evening I eat bread.|في المساء آكل خبزًا.
-In der Nacht schlafe ich.|At night I sleep.|في الليل أنام.
-Heute ist der Tag gut.|Today the day is good.|اليوم يوم جيد.`,
+In der Nacht schlafe ich.|At night I sleep.|في الليل أنام.`,
 {noteAr:`لكل اسم في الألمانية أداة تعريف: der أو die أو das. احفظ الأداة مع الكلمة. هنا: der Morgen وder Vormittag وder Mittag وder Nachmittag وder Abend، لكن die Nacht.
 heute وmorgen وgestern كلمات صغيرة لا تتغير. انتبه: morgen وحدها تعني «غدًا»، أما der Morgen فتعني «الصباح».`}),
 P('s0-eat','S0','core','Eating and drinking: order a coffee',
@@ -445,13 +445,23 @@ Mein Name ist Ahmed: A, H, M, E, D.|My name is Ahmed: A, H, M, E, D.|اسمي أ
 Wie schreibt man das?|How do you spell that?|كيف تُكتب هذه الكلمة؟
 Können Sie das bitte buchstabieren?|Can you spell that, please?|هل يمكنك تهجئة ذلك من فضلك؟`,
 {noteAr:`في الألمانية يُهجّى الاسم حرفاً حرفاً عند الاتصال الهاتفي أو في الاستقبال. تدرّب على تهجئة اسمك أنت.`}),
+P('f2b','F','core','Alphabet, part 3: the last letters',
+`Seven more letters. Some look the same as in English but sound different: J sounds like English "y", V usually sounds like "f", W sounds like English "v".`,
+`C wie Café|C as in Café|حرف C كما في Café (مقهى)|C is rare in German. In Café it sounds like k.|حرف C نادر في الألمانية. في كلمة Café يُنطق مثل k.
+I wie Insel|I as in Insel (island)|حرف I كما في Insel (جزيرة)
+J wie Jacke|J as in Jacke (jacket)|حرف J كما في Jacke (جاكيت)|J sounds like the English "y" in "yes".|حرف J يُنطق مثل «ي» في الكلمة الإنجليزية yes.
+Q wie Quelle|Q as in Quelle (spring, source)|حرف Q كما في Quelle (نبع، مصدر)|Q is always followed by u. Together "qu" sounds like "kv".|بعد حرف Q يأتي دائمًا u، ومعًا تُنطقان تقريبًا «كف».
+V wie Vogel|V as in Vogel (bird)|حرف V كما في Vogel (طائر)|V usually sounds like f.|حرف V يُنطق غالبًا مثل f.
+X wie Xylophon|X as in Xylophon|حرف X كما في Xylophon (آلة الإكسيليفون)|X sounds like "ks".|حرف X يُنطق «كس».
+Y wie Yoga|Y as in Yoga|حرف Y كما في Yoga (يوغا)|Y is rare. Its German name is "Ypsilon".|حرف Y نادر. واسمه بالألمانية Ypsilon.`,
+{noteAr:`سبعة حروف أخرى. بعضها يشبه الإنجليزية في الشكل لكنه يختلف في النطق: J يُنطق مثل «ي» الإنجليزية، وV يُنطق غالبًا مثل f، وW يُنطق مثل v الإنجليزية.`}),
 P('f3','F','core','New sounds: ä ö ü ß',
 `Three vowels with two dots, and ß. Ä is close to Arabic and English "e". Ö and ü do not exist in Arabic or English: shape your lips for one vowel and say another.`,
 `Der Käse ist lecker.|The cheese is tasty.|الجبن لذيذ.|ä: like the e in "bed", mouth a little open.|ä: مثل e في bed، مع فتح الفم قليلاً.
 Das ist schön.|That is beautiful.|هذا جميل.|ö: say "eh" but round your lips as for "oh".|ö: قل «إ» (e) مع تدوير الشفتين كما عند «o».
 Die Tür ist grün.|The door is green.|الباب أخضر.|ü: say "ee" but round your lips as for "oo".|ü: قل «ي» مع تدوير الشفتين كما عند «و».
 Die Straße ist groß.|The street is big.|الشارع كبير.|ß: a sharp "ss". The vowel before it is long.|ß: صوت «سس» حاد، وحرف العلة قبله طويل.
-Ich möchte ein Brötchen.|I would like a bread roll.|أريد رغيف خبز صغيراً.|ö twice here: o with rounded lips.|حرف ö في الكلمتين: انطق e مع تدوير الشفتين.
+Ich möchte ein Brötchen.|I would like a bread roll.|أريد خبزًا صغيرًا (بروتشن).|ö twice here: o with rounded lips.|حرف ö في الكلمتين: انطق e مع تدوير الشفتين.
 Das Büro ist über der Apotheke.|The office is above the pharmacy.|المكتب فوق الصيدلية.|ü in Büro and über.|حرف ü في Büro وفي über.
 Die Mädchen sind müde.|The girls are tired.|البنات متعبات.|ä in Mädchen, ü in müde.|ä في Mädchen وü في müde.`,
 {noteAr:`ثلاثة أحرف علة بنقطتين، وحرف ß. حرف ä قريب من الإمالة في العربية. أما ö وü فلا وجود لهما في العربية ولا في الإنجليزية: شكّل شفتيك لحرف علة وانطق حرفاً آخر.`}),
@@ -656,6 +666,257 @@ der Patient, die Patienten|the patient, the patients|المريض، المرضى
 die Hand, die Hände|the hand, the hands|اليد، الأيدي`,
 {noteAr:`أداة الجمع هي دائماً die. أما الاسم نفسه فيتغيّر بإحدى خمس طرق: إضافة -e (Tag, Tage) أو -er (Kind, Kinder) أو -n/-en (Frau, Frauen) أو -s (Auto, Autos) أو بلا نهاية. وكثير منها يضيف نقطتي umlaut: Apfel, Äpfel. لا توجد قاعدة موثوقة، لذلك تعلّم الجمع مع الاسم كما يظهر في القاموس.`})
 ];
+const A1V=[
+P('a1-questions','A1','core','Questions and the W-words',
+`Yes/no question: the verb comes first. "Sprichst du Deutsch?" W-question: W-word first, then the verb in second place. "Wo wohnst du?"
+The W-words (die W-Fragen): wer (who), was (what), wo (where), woher (where from), wohin (where to), wann (when), wie (how), warum (why), wie viel (how much), wie viele (how many).`,
+`Wer ist das?|Who is that?|من هذا؟
+Was ist das?|What is that?|ما هذا؟
+Wo wohnst du?|Where do you live?|أين تسكن؟
+Woher kommst du?|Where do you come from?|من أين أنت؟|woher asks about origin.|woher تسأل عن الأصل أو البلد.
+Ich komme aus Ägypten.|I come from Egypt.|أنا من مصر.
+Wohin gehst du?|Where are you going?|إلى أين تذهب؟|wohin asks about direction.|wohin تسأل عن الاتجاه.
+Ich gehe nach Hause.|I am going home.|أنا ذاهب إلى البيت.
+Wann kommst du?|When are you coming?|متى تأتي؟
+Wie viel kostet das Brot?|How much does the bread cost?|كم يكلّف الخبز؟
+Wie viele Kinder haben Sie?|How many children do you have?|كم طفلًا لديك؟
+Warum lernst du Deutsch?|Why are you learning German?|لماذا تتعلم الألمانية؟
+Wie alt ist er?|How old is he?|كم عمره؟
+Wie heißt das auf Deutsch?|What is that called in German?|ماذا يُسمّى هذا بالألمانية؟
+Was machst du heute?|What are you doing today?|ماذا تفعل اليوم؟
+Wo ist der Bahnhof?|Where is the station?|أين محطة القطار؟
+Wo ist die Apotheke?|Where is the pharmacy?|أين الصيدلية؟
+Wo arbeitest du?|Where do you work?|أين تعمل؟
+Kommst du aus Ägypten?|Do you come from Egypt?|هل أنت من مصر؟|A yes/no question: the verb is first.|سؤال بنعم أو لا: يأتي الفعل أولًا.
+Sprichst du Deutsch?|Do you speak German?|هل تتكلم الألمانية؟
+Ja, ein bisschen.|Yes, a little.|نعم، قليلًا.
+Hast du Zeit?|Do you have time?|هل لديك وقت؟
+Ist das dein Buch?|Is that your book?|هل هذا كتابك؟
+Was möchten Sie?|What would you like?|ماذا تريد؟
+Wie komme ich zum Bahnhof?|How do I get to the station?|كيف أصل إلى محطة القطار؟`,
+{noteAr:`سؤال نعم/لا: يأتي الفعل أولًا. Sprichst du Deutsch؟ وسؤال بأداة استفهام: تأتي أداة الاستفهام أولًا ثم الفعل في المكان الثاني. Wo wohnst du؟
+أدوات الاستفهام (die W-Fragen): wer من، was ماذا، wo أين، woher من أين، wohin إلى أين، wann متى، wie كيف، warum لماذا، wie viel كم (للكمية)، wie viele كم (للعدد).`}),
+P('a1-negation','A1','core','Saying no: nicht and kein',
+`Two words for "not". kein negates a noun that has "ein" or no article: ein Auto becomes kein Auto. nicht negates everything else: verbs, adjectives, names, and nouns with der/die/das or mein/dein.
+kein has the same endings as ein: keinen (masculine accusative), keine (feminine and plural), kein (neuter).`,
+`Ich habe keine Zeit.|I have no time.|ليس لدي وقت.
+Ich habe kein Auto.|I do not have a car.|ليس لدي سيارة.|Auto is neuter, so kein.|Auto محايد، لذلك kein.
+Er hat keinen Bruder.|He has no brother.|ليس له أخ.|Bruder is masculine, accusative: keinen.|Bruder مذكر ومفعول به: keinen.
+Sie hat keine Katze.|She has no cat.|ليس لديها قطة.
+Das ist kein Problem.|That is not a problem.|هذه ليست مشكلة.
+Das ist keine Apotheke.|That is not a pharmacy.|هذه ليست صيدلية.
+Ich trinke keinen Kaffee.|I do not drink coffee.|أنا لا أشرب القهوة.
+Ich esse kein Brot.|I do not eat bread.|أنا لا آكل الخبز.
+Ich mag keinen Fisch.|I do not like fish.|لا أحب السمك.
+Ich spreche kein Deutsch.|I do not speak German.|لا أتكلم الألمانية.
+Das ist kein Kaffee, das ist Tee.|That is not coffee, that is tea.|هذا ليس قهوة، هذا شاي.
+Ich bin nicht krank.|I am not ill.|أنا لست مريضًا.|nicht comes after sein and before an adjective.|nicht تأتي بعد sein وقبل الصفة.
+Er ist nicht hier.|He is not here.|هو ليس هنا.
+Das ist nicht gut.|That is not good.|هذا ليس جيدًا.
+Wir arbeiten heute nicht.|We do not work today.|لا نعمل اليوم.|With a verb, nicht usually goes to the end.|مع الفعل تأتي nicht غالبًا في آخر الجملة.
+Ich komme nicht.|I am not coming.|لن آتي.
+Ich verstehe das nicht.|I do not understand that.|لا أفهم هذا.
+Das ist nicht mein Buch.|That is not my book.|هذا ليس كتابي.|With mein, use nicht, not kein.|مع mein نستخدم nicht وليس kein.
+Ich kenne den Arzt nicht.|I do not know the doctor.|لا أعرف الطبيب.
+Das Essen ist nicht teuer.|The food is not expensive.|الطعام ليس غاليًا.
+Nein, ich habe keinen Hunger.|No, I am not hungry.|لا، لست جائعًا.
+Nicht heute.|Not today.|ليس اليوم.
+Noch nicht.|Not yet.|ليس بعد.`,
+{noteAr:`كلمتان للنفي. kein تنفي الاسم الذي معه ein أو بلا أداة: ein Auto تصبح kein Auto. أما nicht فتنفي كل شيء آخر: الأفعال والصفات والأسماء ومعها der/die/das أو mein/dein.
+kein تأخذ نهايات ein نفسها: keinen للمذكر المفعول به، وkeine للمؤنث والجمع، وkein للمحايد.`}),
+P('a1-modals','A1','core','Modal verbs: können, müssen, wollen, dürfen, sollen',
+`A modal verb takes the second place and the main verb goes to the end as an infinitive: "Ich muss heute arbeiten."
+The modals change in the singular: ich kann, du kannst, er kann. In the plural they look like the infinitive: wir können, sie können.
+können = can, müssen = must, wollen = want, dürfen = may, sollen = should, möchten = would like.`,
+`Ich kann schwimmen.|I can swim.|أستطيع السباحة.
+Kannst du mir helfen?|Can you help me?|هل تستطيع مساعدتي؟|The main verb "helfen" goes to the end.|الفعل الأساسي helfen يذهب إلى آخر الجملة.
+Ich kann nicht kommen.|I cannot come.|لا أستطيع أن آتي.
+Er kann gut kochen.|He can cook well.|يستطيع أن يطبخ جيدًا.
+Wir können morgen kommen.|We can come tomorrow.|نستطيع أن نأتي غدًا.
+Ich muss arbeiten.|I have to work.|يجب أن أعمل.
+Du musst viel lernen.|You have to study a lot.|عليك أن تتعلم كثيرًا.
+Sie muss zum Arzt gehen.|She has to go to the doctor.|عليها أن تذهب إلى الطبيب.
+Wir müssen jetzt gehen.|We have to go now.|علينا أن نذهب الآن.
+Ich muss heute nicht arbeiten.|I do not have to work today.|لا يجب أن أعمل اليوم.|müssen + nicht means "do not need to".|müssen مع nicht تعني «ليس مضطرًا».
+Ich will Deutsch lernen.|I want to learn German.|أريد أن أتعلم الألمانية.
+Er will nach Deutschland ziehen.|He wants to move to Germany.|يريد أن ينتقل إلى ألمانيا.
+Ich möchte einen Termin machen.|I would like to make an appointment.|أريد أن أحجز موعدًا.
+Möchten Sie einen Termin machen?|Would you like to make an appointment?|هل تريد أن تحجز موعدًا؟
+Darf ich hier sitzen?|May I sit here?|هل يُسمح لي بالجلوس هنا؟
+Darf ich Sie etwas fragen?|May I ask you something?|هل يمكنني أن أسألك شيئًا؟
+Hier darf man nicht rauchen.|You may not smoke here.|يُمنع التدخين هنا.
+Du darfst jetzt gehen.|You may go now.|يمكنك أن تذهب الآن.
+Du sollst mehr Wasser trinken.|You should drink more water.|عليك أن تشرب ماءً أكثر.
+Der Patient soll viel schlafen.|The patient should sleep a lot.|على المريض أن ينام كثيرًا.
+Ihr müsst pünktlich sein.|You (plural) must be on time.|عليكم أن تكونوا في الموعد.
+Sie können hier warten.|You can wait here.|يمكنك الانتظار هنا.
+Kannst du langsamer sprechen?|Can you speak more slowly?|هل تستطيع أن تتكلم ببطء أكثر؟
+Ich kann das nicht lesen.|I cannot read that.|لا أستطيع قراءة هذا.`,
+{th:1,tbl:[['','können','müssen','wollen','dürfen','sollen'],['ich','kann','muss','will','darf','soll'],['du','kannst','musst','willst','darfst','sollst'],['er/sie/es','kann','muss','will','darf','soll'],['wir','können','müssen','wollen','dürfen','sollen'],['ihr','könnt','müsst','wollt','dürft','sollt'],['sie/Sie','können','müssen','wollen','dürfen','sollen']],noteAr:`الفعل المساعد (das Modalverb) يأخذ المكان الثاني، والفعل الأساسي يذهب إلى آخر الجملة بصيغة المصدر: Ich muss heute arbeiten.
+تتغير هذه الأفعال في المفرد: ich kann، du kannst، er kann. وفي الجمع تشبه المصدر: wir können، sie können.
+können تعني يستطيع، müssen يجب، wollen يريد، dürfen يُسمح له، sollen عليه أن، möchten يودّ.`}),
+P('a1-separable','A1','core','Separable verbs: aufstehen, anrufen, einkaufen',
+`Many German verbs have a prefix that splits off: aufstehen (to get up). In a normal sentence the verb stays in second place and the prefix goes to the very end: "Ich stehe um sieben Uhr auf."
+With a modal verb the verb stays whole at the end: "Ich muss früh aufstehen."`,
+`aufstehen|to get up|يستيقظ / ينهض
+Ich stehe um sieben Uhr auf.|I get up at seven o'clock.|أستيقظ في السابعة.|The prefix "auf" goes to the end.|البادئة auf تذهب إلى آخر الجملة.
+Ich muss früh aufstehen.|I have to get up early.|يجب أن أستيقظ باكرًا.|After a modal, the verb stays whole.|بعد الفعل المساعد يبقى الفعل كاملًا.
+anrufen|to call (by phone)|يتصل هاتفيًا
+Ich rufe dich an.|I will call you.|سأتصل بك.
+Rufst du mich an?|Will you call me?|هل ستتصل بي؟
+einkaufen|to shop|يتسوّق
+Wir kaufen im Supermarkt ein.|We shop at the supermarket.|نتسوّق من السوبرماركت.
+Ich will heute einkaufen.|I want to go shopping today.|أريد أن أتسوّق اليوم.
+ankommen|to arrive|يصل
+Der Zug kommt um acht Uhr an.|The train arrives at eight o'clock.|القطار يصل في الثامنة.
+abfahren|to depart|يغادر (مركبة)
+Der Bus fährt um zehn Uhr ab.|The bus leaves at ten o'clock.|الحافلة تغادر في العاشرة.
+anfangen|to begin|يبدأ
+Der Kurs fängt um neun Uhr an.|The course begins at nine o'clock.|الدورة تبدأ في التاسعة.
+aufhören|to stop, to finish|يتوقف / ينتهي
+Der Unterricht hört um zwölf Uhr auf.|The class ends at twelve o'clock.|الدرس ينتهي في الثانية عشرة.
+mitkommen|to come along|يأتي معه
+Kommst du mit?|Are you coming along?|هل ستأتي معنا؟
+Er kann heute nicht mitkommen.|He cannot come along today.|لا يستطيع أن يأتي معنا اليوم.
+fernsehen|to watch TV|يشاهد التلفاز
+Er sieht abends fern.|He watches TV in the evening.|هو يشاهد التلفاز في المساء.
+zurückkommen|to come back|يعود
+Ich komme um fünf Uhr zurück.|I come back at five o'clock.|أعود في الخامسة.
+aufmachen|to open|يفتح
+Machst du das Fenster auf?|Are you opening the window?|هل ستفتح النافذة؟
+zumachen|to close|يغلق
+Ich mache die Tür zu.|I close the door.|أغلق الباب.
+aussteigen|to get off|ينزل (من مركبة)
+Wir steigen am Bahnhof aus.|We get off at the station.|ننزل في المحطة.`,
+{noteAr:`كثير من الأفعال الألمانية لها بادئة تنفصل: aufstehen تعني ينهض. في الجملة العادية يبقى الفعل في المكان الثاني وتذهب البادئة إلى آخر الجملة تمامًا: Ich stehe um sieben Uhr auf.
+مع الفعل المساعد يبقى الفعل كاملًا في الآخر: Ich muss früh aufstehen.`}),
+P('a1-imperative','A1','core','Giving instructions: the imperative',
+`Three forms. du: the verb stem, no ending: "Komm!" Sie: the verb, then Sie: "Kommen Sie!" ihr: the ihr form: "Kommt!"
+Irregular verbs with e to i change for du: sprechen, "Sprich!"; lesen, "Lies!"; nehmen, "Nimm!". Separable verbs send the prefix to the end: "Hör zu!"
+sein is special: "Sei pünktlich!", "Seien Sie pünktlich!"`,
+`Komm!|Come! (to one friend)|تعال!
+Kommen Sie!|Come! (formal)|تفضّل بالقدوم! (رسمي)
+Warte bitte.|Wait, please. (to one friend)|انتظر من فضلك.
+Warten Sie bitte.|Wait, please. (formal)|انتظر من فضلك. (رسمي)
+Sprich langsam!|Speak slowly! (to one friend)|تكلّم ببطء!|sprechen changes e to i: sprich.|الفعل sprechen يغيّر e إلى i: sprich.
+Lies den Text!|Read the text! (to one friend)|اقرأ النص!|lesen becomes lies.|الفعل lesen يصبح lies.
+Nimm das Buch!|Take the book! (to one friend)|خذ الكتاب!
+Hör zu!|Listen! (to one friend)|اسمع!|zuhören is separable: the prefix goes to the end.|الفعل zuhören منفصل: تذهب البادئة إلى الآخر.
+Seid leise!|Be quiet! (to several friends)|اهدؤوا! (لعدة أصدقاء)
+Sei pünktlich!|Be on time! (to one friend)|كن في الموعد!
+Seien Sie bitte pünktlich.|Please be on time. (formal)|من فضلك كن في الموعد. (رسمي)
+Machen Sie bitte den Mund auf.|Please open your mouth.|افتح فمك من فضلك.
+Atmen Sie tief ein.|Breathe in deeply.|خذ نفسًا عميقًا.
+Bleiben Sie im Bett.|Stay in bed.|ابقَ في السرير.
+Trink viel Wasser!|Drink a lot of water!|اشرب ماءً كثيرًا!
+Rufen Sie mich an.|Call me.|اتصل بي.
+Schreiben Sie Ihren Namen.|Write your name.|اكتب اسمك.
+Gehen Sie geradeaus.|Go straight ahead.|امشِ إلى الأمام مباشرة.
+Biegen Sie links ab.|Turn left.|انعطف يسارًا.
+Biegen Sie rechts ab.|Turn right.|انعطف يمينًا.
+Fahr vorsichtig!|Drive carefully! (to one friend)|قُد بحذر!
+Nehmen Sie Platz, bitte.|Please take a seat.|تفضّل بالجلوس.`,
+{noteAr:`للأمر ثلاث صيغ. للمفرد المخاطب du: جذر الفعل بلا نهاية، Komm! وللرسمي Sie: الفعل ثم Sie، Kommen Sie! ولجمع المخاطبين ihr: صيغة ihr، Kommt!
+الأفعال التي تغيّر e إلى i تفعل ذلك مع du: sprechen → Sprich! وlesen → Lies! وnehmen → Nimm! والأفعال المنفصلة تُرسل البادئة إلى الآخر: Hör zu!
+sein فعل خاص: Sei pünktlich! وSeien Sie pünktlich!`}),
+P('a1-calendar','A1','core','Days, months and dates',
+`The days: Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag. All are masculine: der Montag. "On Monday" is "am Montag".
+The months are masculine too: der Januar. "In May" is "im Mai".
+Ordinal numbers ("the first"): 1 to 19 add -te (der vierte), 20 and up add -ste (der zwanzigste). Irregular: erste, dritte, siebte, achte. "On the fifth of May" is "am fünften Mai".`,
+`Heute ist Montag.|Today is Monday.|اليوم هو الاثنين.
+Heute ist Dienstag.|Today is Tuesday.|اليوم هو الثلاثاء.
+Heute ist Mittwoch.|Today is Wednesday.|اليوم هو الأربعاء.
+Heute ist Donnerstag.|Today is Thursday.|اليوم هو الخميس.
+Heute ist Freitag.|Today is Friday.|اليوم هو الجمعة.
+Heute ist Samstag.|Today is Saturday.|اليوم هو السبت.
+Heute ist Sonntag.|Today is Sunday.|اليوم هو الأحد.
+Am Montag habe ich einen Termin.|On Monday I have an appointment.|يوم الاثنين لدي موعد.|"am" with a day of the week.|am مع أيام الأسبوع.
+Am Wochenende habe ich frei.|At the weekend I am off.|في عطلة نهاية الأسبوع أكون في إجازة.
+Welcher Tag ist heute?|What day is it today?|أي يوم هو اليوم؟
+der Januar|January|يناير
+der Februar|February|فبراير
+der März|March|مارس
+der April|April|أبريل
+der Mai|May|مايو
+der Juni|June|يونيو
+der Juli|July|يوليو
+der August|August|أغسطس
+der September|September|سبتمبر
+der Oktober|October|أكتوبر
+der November|November|نوفمبر
+der Dezember|December|ديسمبر
+Mein Geburtstag ist im September.|My birthday is in September.|عيد ميلادي في سبتمبر.|"im" with months.|im مع الشهور.
+Heute ist der erste Mai.|Today is the first of May.|اليوم هو الأول من مايو.|Irregular: erste.|شاذة: erste.
+Heute ist der dritte Mai.|Today is the third of May.|اليوم هو الثالث من مايو.|Irregular: dritte.|شاذة: dritte.
+Heute ist der siebte Juni.|Today is the seventh of June.|اليوم هو السابع من يونيو.
+Morgen ist der zwanzigste Dezember.|Tomorrow is the twentieth of December.|غدًا هو العشرون من ديسمبر.|From 20 on: -ste.|من العشرين فما فوق: -ste.
+Der Termin ist am fünften Mai.|The appointment is on the fifth of May.|الموعد في الخامس من مايو.|"am" + ordinal + -n.|am + العدد الترتيبي + n.
+Wann hast du Geburtstag?|When is your birthday?|متى عيد ميلادك؟
+Welches Datum ist heute?|What is the date today?|ما هو تاريخ اليوم؟`,
+{noteAr:`أيام الأسبوع: Montag الاثنين، Dienstag الثلاثاء، Mittwoch الأربعاء، Donnerstag الخميس، Freitag الجمعة، Samstag السبت، Sonntag الأحد. كلها مذكرة: der Montag. و«يوم الاثنين» تُقال am Montag.
+الشهور مذكرة أيضًا: der Januar. و«في مايو» تُقال im Mai.
+الأعداد الترتيبية («الأول، الثاني»): من 1 إلى 19 نضيف -te (der vierte)، ومن 20 فما فوق نضيف -ste (der zwanzigste). والشاذة: erste وdritte وsiebte وachte. و«في الخامس من مايو» تُقال am fünften Mai.`}),
+P('a1-shop','A1','core','Shopping',
+`Useful phrases for the market and the supermarket. "Ich nehme das" means "I will take that". For prices say the number, then Euro: "zwölf Euro fünfzig".`,
+`Ich möchte ein Kilo Äpfel.|I would like a kilo of apples.|أريد كيلو من التفاح.
+Haben Sie Brot?|Do you have bread?|هل لديكم خبز؟
+Wo finde ich die Milch?|Where do I find the milk?|أين أجد الحليب؟
+Das ist zu teuer.|That is too expensive.|هذا غالٍ جدًا.
+Das ist billig.|That is cheap.|هذا رخيص.
+Ich nehme das.|I will take that.|سآخذ هذا.
+Kann ich mit Karte zahlen?|Can I pay by card?|هل يمكنني الدفع بالبطاقة؟
+Zahlen Sie bar oder mit Karte?|Do you pay in cash or by card?|هل تدفع نقدًا أم بالبطاقة؟
+Bar, bitte.|Cash, please.|نقدًا من فضلك.
+Das macht fünf Euro.|That comes to five euros.|المجموع خمسة يورو.
+Das macht zusammen zwölf Euro fünfzig.|That comes to twelve euros fifty altogether.|المجموع اثنا عشر يورو وخمسون سنتًا.
+Möchten Sie noch etwas?|Would you like anything else?|هل تريد شيئًا آخر؟
+Nein, danke, das ist alles.|No, thank you, that is all.|لا، شكرًا، هذا كل شيء.
+Wo ist die Kasse?|Where is the checkout?|أين الصندوق؟
+Wann schließt der Supermarkt?|When does the supermarket close?|متى يغلق السوبرماركت؟
+Ich suche eine Jacke.|I am looking for a jacket.|أبحث عن جاكيت.`,
+{noteAr:`عبارات مفيدة للسوق والسوبرماركت. Ich nehme das تعني «سآخذ هذا». للأسعار قل الرقم ثم Euro: zwölf Euro fünfzig.`}),
+P('a1-doctor','A1','health','At the doctor: symptoms and pain',
+`To say where it hurts: "Mein Hals tut weh" (my throat hurts) or "Ich habe Kopfschmerzen" (I have a headache). The doctor asks "Wo tut es weh?" and "Seit wann?"
+Mir ist schlecht means "I feel sick (nauseous)".`,
+`Ich bin krank.|I am ill.|أنا مريض.
+Ich habe Kopfschmerzen.|I have a headache.|عندي صداع.
+Ich habe Bauchschmerzen.|I have a stomachache.|عندي ألم في البطن.
+Mein Hals tut weh.|My throat hurts.|حلقي يؤلمني.|"weh tun" means to hurt.|weh tun تعني يؤلم.
+Mir tut der Rücken weh.|My back hurts.|ظهري يؤلمني.
+Ich habe Husten.|I have a cough.|عندي سعال.
+Ich habe Schnupfen.|I have a cold (runny nose).|عندي زكام.
+Ich habe Fieber.|I have a fever.|عندي حرارة.
+Mir ist schlecht.|I feel sick.|أشعر بالغثيان.
+Ich habe Schmerzen.|I am in pain.|أشعر بألم.
+Wo tut es weh?|Where does it hurt?|أين الألم؟
+Hier tut es weh.|It hurts here.|الألم هنا.
+Seit wann haben Sie die Schmerzen?|Since when have you had the pain?|منذ متى لديك هذا الألم؟
+Seit zwei Tagen.|For two days.|منذ يومين.
+Ich brauche ein Rezept.|I need a prescription.|أحتاج إلى وصفة طبية.
+Nehmen Sie die Tabletten zweimal am Tag.|Take the tablets twice a day.|خذ الأقراص مرتين في اليوم.
+Ich bin allergisch gegen Penicillin.|I am allergic to penicillin.|عندي حساسية من البنسلين.
+Die Apotheke ist neben der Praxis.|The pharmacy is next to the practice.|الصيدلية بجانب العيادة.
+Der Arzt untersucht den Patienten.|The doctor examines the patient.|الطبيب يفحص المريض.
+Die Krankenschwester misst den Blutdruck.|The nurse measures the blood pressure.|الممرضة تقيس ضغط الدم.`,
+{noteAr:`لتقول أين الألم: Mein Hals tut weh (حلقي يؤلمني) أو Ich habe Kopfschmerzen (عندي صداع). ويسأل الطبيب: Wo tut es weh؟ وSeit wann؟
+Mir ist schlecht تعني «أشعر بالغثيان».`}),
+P('a1-directions','A1','core','Directions and public transport',
+`To ask the way: "Wo ist ...?" or "Wie komme ich zum ...?" To answer: links (left), rechts (right), geradeaus (straight ahead).
+"zum" is zu + dem: zum Bahnhof, zum Krankenhaus.`,
+`Entschuldigung, wo ist die Haltestelle?|Excuse me, where is the bus stop?|عفوًا، أين موقف الحافلة؟
+Wie komme ich zum Krankenhaus?|How do I get to the hospital?|كيف أصل إلى المستشفى؟
+Die Apotheke ist rechts.|The pharmacy is on the right.|الصيدلية على اليمين.
+Das Krankenhaus ist links.|The hospital is on the left.|المستشفى على اليسار.
+Es ist nicht weit.|It is not far.|ليس بعيدًا.
+Es ist ganz in der Nähe.|It is very close by.|إنه قريب جدًا من هنا.
+Ich fahre mit dem Bus.|I go by bus.|أذهب بالحافلة.
+Ich fahre mit der U-Bahn.|I go by underground.|أذهب بالمترو.
+Der Zug fährt von Gleis drei ab.|The train leaves from platform three.|القطار يغادر من الرصيف الثالث.
+Eine Fahrkarte nach Berlin, bitte.|A ticket to Berlin, please.|تذكرة إلى برلين من فضلك.
+Der nächste Bus kommt in zehn Minuten.|The next bus comes in ten minutes.|الحافلة التالية تأتي بعد عشر دقائق.`,
+{noteAr:`للسؤال عن الطريق: Wo ist ...؟ أو Wie komme ich zum ...؟ وللجواب: links يسار، rechts يمين، geradeaus إلى الأمام.
+zum هي zu + dem: zum Bahnhof، zum Krankenhaus.`})
+];
 const REST=[
 {id:'a2a',lvl:'A2',trk:'core',t:'The past: Perfekt',note:'Everyday past = haben or sein (conjugated, position 2) + Partizip II at the very end. Verbs of movement or change of state use sein: ich bin gefahren. Most others use haben: ich habe gearbeitet.',items:[
 ['Gestern habe ich lange gearbeitet.','Yesterday I worked for a long time.'],['Am Wochenende bin ich nach Kairo gefahren.','At the weekend I went to Cairo.'],['Ich habe einen Termin gemacht.','I made an appointment.'],['Haben Sie schon gegessen?','Have you eaten yet?'],['Wir sind gestern ins Kino gegangen.','We went to the cinema yesterday.'],['Ich habe drei Jahre Deutsch gelernt.','I have studied German for three years.'],['Er hat mich gestern angerufen.','He called me yesterday.']]},
@@ -688,7 +949,7 @@ const REST=[
 {id:'b2h1',lvl:'B2',trk:'health',t:'Health IT and data in professional German',note:'Technical German is dense: long noun phrases and the passive. Break each sentence at its verb and its nouns to read it. Interoperabilität, Datenschutz and Routinedaten are core terms for hospital IT roles.',items:[
 ['Die Einführung der elektronischen Patientenakte erfordert eine sorgfältige Schulung des Personals.','Introducing the electronic patient record requires careful training of the staff.'],['Die Interoperabilität zwischen den Systemen ist eine zentrale Herausforderung.','Interoperability between the systems is a central challenge.'],['Die Auswertung der Routinedaten ermöglicht eine bessere Steuerung der Ressourcen.','Analysing routine data enables better control of resources.'],['Datenschutzrechtlich ist die Weitergabe nur mit Einwilligung zulässig.','Under data protection law, passing it on is only permitted with consent.'],['Die Qualitätssicherung stützt sich auf standardisierte Kennzahlen.','Quality assurance relies on standardised indicators.'],['Wir haben die Abläufe in der Notaufnahme analysiert und Engpässe identifiziert.','We analysed the processes in the emergency department and identified bottlenecks.']]}
 ]
-const ALL=[...S0U,...FU,...A1U,...REST];
+const ALL=[...S0U,...FU,...A1U,...A1V,...REST];
 const UNITS=ALL.filter(u=>u.items.every(i=>i[3]));const PENDING=ALL.filter(u=>!u.items.every(i=>i[3]));
 
 const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',flame:'<path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-8-2 2-2 3-3 3 0-3-1-6-4-8 0 4-4 6-4 12 0 4 3 8 7 8z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',turtle:'<path d="M3 15c0-5 4-8 9-8s9 3 9 8zM3 15h18M8 18v2M16 18v2"/>',play:'<path d="M7 4l13 8-13 8z"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6"/><path d="M20 4v14h-6"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>'};

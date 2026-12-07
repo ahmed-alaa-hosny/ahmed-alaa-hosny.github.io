@@ -1437,6 +1437,87 @@ Vielen Dank für Ihre Hilfe.|Thank you for your help.|شكرًا على مساع
 {noteAr:`عبارات لمكالمة عمل بخصوص مشكلة: الإبلاغ عنها، وطلب التحويل، وطلب تأكيد كتابي، والبقاء مؤدبًا مع الحزم.
 وBleiben Sie bitte in der Leitung تعني «ابقَ على الخط». وIch gebe das weiter تعني «سأحوّل الأمر».`})
 ];
+const B1W=[
+P('b1-letters','B1','health','Clinical correspondence: the Arztbrief',
+`The phrases a German discharge letter and doctor-to-doctor letter actually use. Reports are impersonal and in the passive, and they often start with the reason for admission.
+"Der Patient stellte sich vor" means the patient presented. "Die Behandlung wurde gut vertragen" means the treatment was well tolerated. "Mit kollegialen Grüßen" closes a letter from one doctor to another.`,
+`der Aufnahmegrund|the reason for admission|سبب القبول
+die Nebendiagnosen|the secondary diagnoses|التشخيصات الثانوية
+die Medikation|the medication|الأدوية
+Der Patient stellte sich am dritten Mai in unserer Notaufnahme vor.|The patient presented at our emergency department on the third of May.|حضر المريض إلى قسم الطوارئ عندنا في الثالث من مايو.
+Die Aufnahme erfolgte bei Verdacht auf eine Lungenentzündung.|Admission was due to suspected pneumonia.|تم القبول بسبب الاشتباه في التهاب رئوي.
+Die Behandlung wurde gut vertragen.|The treatment was well tolerated.|تحمّل المريض العلاج جيدًا.
+Der Patient ist beschwerdefrei.|The patient is free of symptoms.|المريض خالٍ من الأعراض.
+Die Medikation wurde angepasst.|The medication was adjusted.|عُدّلت الأدوية.
+Wir empfehlen eine Kontrolle in vier Wochen.|We recommend a follow-up in four weeks.|نوصي بمراجعة بعد أربعة أسابيع.
+Der Patient wurde in die häusliche Umgebung entlassen.|The patient was discharged home.|خُرّج المريض إلى منزله.
+Bei Beschwerden soll der Patient die Praxis kontaktieren.|If symptoms occur the patient should contact the practice.|إذا ظهرت أعراض فعلى المريض التواصل مع العيادة.
+Der Befund wird nachgereicht.|The findings will follow.|ستُرسل النتيجة لاحقًا.
+die Wiedervorstellung|the follow-up visit|المراجعة
+Die Wiedervorstellung ist in zwei Wochen geplant.|The follow-up visit is planned in two weeks.|المراجعة مخططة بعد أسبوعين.
+Mit kollegialen Grüßen|with collegial greetings (doctor to doctor)|مع تحياتي الزميلة`,
+{noteAr:`العبارات التي يستخدمها تقرير الخروج الألماني والخطاب بين الأطباء فعليًا. التقارير غير شخصية وتُكتب بالمبني للمجهول، وتبدأ غالبًا بسبب القبول.
+وDer Patient stellte sich vor تعني «حضر المريض». وDie Behandlung wurde gut vertragen تعني «تحمّل المريض العلاج جيدًا». وMit kollegialen Grüßen تُنهي الخطاب من طبيب إلى طبيب.`}),
+P('b1-meetings','B1','core','Meetings and project language',
+`Running and joining a meeting in German: the agenda, the minutes, a decision, feedback, coordination, and saying the project is late without drama.
+Useful: die Tagesordnung (agenda), das Protokoll (minutes), der Beschluss (decision), die Rückmeldung (feedback), abstimmen (to coordinate), im Verzug sein (to be behind schedule).`,
+`die Tagesordnung|the agenda|جدول الأعمال
+das Protokoll|the minutes|محضر الاجتماع
+der Beschluss|the decision|القرار
+die Rückmeldung|the feedback|الرد أو الملاحظات
+Ich schicke Ihnen vorab die Tagesordnung.|I will send you the agenda in advance.|سأرسل لكم جدول الأعمال مسبقًا.
+Wer schreibt das Protokoll?|Who is writing the minutes?|من يكتب المحضر؟
+Wir müssen das im Team abstimmen.|We have to coordinate that in the team.|علينا التنسيق في الفريق.
+Ich brauche Ihre Rückmeldung bis Donnerstag.|I need your feedback by Thursday.|أحتاج ردكم بحلول الخميس.
+Das Projekt liegt im Zeitplan.|The project is on schedule.|المشروع في الموعد المحدد.
+Wir sind im Verzug.|We are behind schedule.|نحن متأخرون عن الجدول.
+Die Ressourcen sind knapp.|Resources are tight.|الموارد محدودة.
+Können wir das Thema auf die nächste Besprechung verschieben?|Can we move that topic to the next meeting?|هل يمكننا تأجيل الموضوع إلى الاجتماع القادم؟
+Ich fasse die Ergebnisse zusammen.|I will summarise the results.|سألخّص النتائج.
+Das Protokoll schicke ich heute Abend herum.|I will send the minutes round this evening.|سأرسل المحضر مساء اليوم.
+Der nächste Schritt ist die Schulung der Anwender.|The next step is training the users.|الخطوة القادمة تدريب المستخدمين.`,
+{noteAr:`إدارة الاجتماع والمشاركة فيه بالألمانية: جدول الأعمال والمحضر والقرار والملاحظات والتنسيق، وقول إن المشروع متأخر دون مبالغة.
+وكلمات مفيدة: die Tagesordnung جدول الأعمال، وdas Protokoll المحضر، وder Beschluss القرار، وdie Rückmeldung الرد، وabstimmen ينسّق، وim Verzug sein متأخر عن الجدول.`}),
+P('b1-followup','B1','core','Email follow-ups and handovers',
+`Following up politely, giving the current status, and handing over while you are away. German follow-ups stay formal and soften with "leider" and "freundlich".
+"Wie besprochen" means as discussed. "Meine Vertretung ist ..." names your stand-in.`,
+`Ich komme auf Ihre E-Mail vom Montag zurück.|I am coming back to your email from Monday.|أعود إلى بريدكم من يوم الاثنين.
+Leider habe ich noch keine Antwort erhalten.|Unfortunately I have not received an answer yet.|للأسف لم أتلقَّ ردًا بعد.
+Ich möchte freundlich an den Termin erinnern.|I would like to remind you of the appointment politely.|أود التذكير بالموعد بلطف.
+Könnten Sie mir den aktuellen Stand mitteilen?|Could you let me know the current status?|هل يمكنكم إبلاغي بالوضع الحالي؟
+Ich habe die Unterlagen noch einmal geprüft.|I have checked the documents once more.|راجعت المستندات مرة أخرى.
+Wie besprochen schicke ich Ihnen die Zusammenfassung.|As discussed I am sending you the summary.|كما اتفقنا أرسل لكم الملخص.
+Ich bin nächste Woche nicht erreichbar.|I am not reachable next week.|لن أكون متاحًا الأسبوع القادم.
+Meine Vertretung ist Frau Weber.|My stand-in is Ms Weber.|من ينوب عني هي السيدة فيبر.
+Bitte leiten Sie die Anfrage an die zuständige Abteilung weiter.|Please forward the request to the responsible department.|حوّلوا الطلب إلى القسم المختص من فضلكم.
+Vielen Dank für die schnelle Rückmeldung.|Thank you for the quick reply.|شكرًا على الرد السريع.
+Ich melde mich, sobald ich mehr weiß.|I will get back to you as soon as I know more.|سأتواصل معكم حين أعرف أكثر.
+Falls Sie Fragen haben, rufen Sie mich gern an.|If you have questions, feel free to call me.|إن كانت لديكم أسئلة فاتصلوا بي.
+Anbei die aktualisierte Version.|Attached is the updated version.|مرفق النسخة المحدّثة.`,
+{noteAr:`المتابعة بأدب، وإبلاغ الوضع الحالي، وتسليم العمل أثناء غيابك. تبقى المتابعة الألمانية رسمية وتُلطَّف بكلمات مثل leider (للأسف) وfreundlich (بلطف).
+وWie besprochen تعني «كما اتفقنا». وMeine Vertretung ist ... تحدّد من ينوب عنك.`}),
+P('b1-healthit2','B1','health','Health IT at work: requirements, tests, go-live',
+`The words of a hospital IT project: the system landscape, the interface to another system, the test environment, approval, production, downtime and backup.
+"The Anbindung" is the connection or integration. "Der Produktivbetrieb" is live operation. "Die Freigabe" is the approval that lets a change go live.`,
+`die Systemlandschaft|the system landscape|منظومة الأنظمة
+die Anbindung|the connection, the integration|الربط أو التكامل
+die Testumgebung|the test environment|بيئة الاختبار
+die Freigabe|the approval, the release|الاعتماد
+der Produktivbetrieb|live operation|التشغيل الفعلي
+die Ausfallzeit|the downtime|مدة التوقف
+die Datensicherung|the data backup|النسخ الاحتياطي
+die Anforderung|the requirement|المتطلب
+Das neue Modul wird in der Testumgebung geprüft.|The new module is tested in the test environment.|يُفحص الوحدة الجديدة في بيئة الاختبار.
+Nach der Freigabe geht es in den Produktivbetrieb.|After approval it goes into live operation.|بعد الاعتماد ينتقل إلى التشغيل الفعلي.
+Die Anbindung an das Labor muss geprüft werden.|The connection to the laboratory must be checked.|يجب فحص الربط بالمختبر.
+Die Ausfallzeit betrug zwei Stunden.|The downtime was two hours.|بلغت مدة التوقف ساعتين.
+Die Datensicherung läuft jede Nacht.|The backup runs every night.|يعمل النسخ الاحتياطي كل ليلة.
+Die Anforderungen sind noch nicht vollständig.|The requirements are not yet complete.|المتطلبات ليست مكتملة بعد.
+Wir müssen die Änderung dokumentieren.|We have to document the change.|علينا توثيق التغيير.
+Das Ticket ist noch offen.|The ticket is still open.|التذكرة ما زالت مفتوحة.`,
+{noteAr:`كلمات مشروع تقنية المعلومات في المستشفى: منظومة الأنظمة، والربط بنظام آخر، وبيئة الاختبار، والاعتماد، والتشغيل الفعلي، ومدة التوقف، والنسخ الاحتياطي.
+وDie Anbindung هي الربط أو التكامل. وDer Produktivbetrieb هو التشغيل الفعلي. وDie Freigabe هي الاعتماد الذي يسمح للتغيير بالانتقال إلى التشغيل.`})
+];
 const REST=[
 {id:'a2a',lvl:'A2',trk:'core',t:'The past: Perfekt',note:'Everyday past = haben or sein (conjugated, position 2) + Partizip II at the very end. Verbs of movement or change of state use sein: ich bin gefahren. Most others use haben: ich habe gearbeitet.',items:[
 ['Gestern habe ich lange gearbeitet.','Yesterday I worked for a long time.'],['Am Wochenende bin ich nach Kairo gefahren.','At the weekend I went to Cairo.'],['Ich habe einen Termin gemacht.','I made an appointment.'],['Haben Sie schon gegessen?','Have you eaten yet?'],['Wir sind gestern ins Kino gegangen.','We went to the cinema yesterday.'],['Ich habe drei Jahre Deutsch gelernt.','I have studied German for three years.'],['Er hat mich gestern angerufen.','He called me yesterday.']]},
@@ -1469,5 +1550,5 @@ const REST=[
 {id:'b2h1',lvl:'B2',trk:'health',t:'Health IT and data in professional German',note:'Technical German is dense: long noun phrases and the passive. Break each sentence at its verb and its nouns to read it. Interoperabilität, Datenschutz and Routinedaten are core terms for hospital IT roles.',items:[
 ['Die Einführung der elektronischen Patientenakte erfordert eine sorgfältige Schulung des Personals.','Introducing the electronic patient record requires careful training of the staff.'],['Die Interoperabilität zwischen den Systemen ist eine zentrale Herausforderung.','Interoperability between the systems is a central challenge.'],['Die Auswertung der Routinedaten ermöglicht eine bessere Steuerung der Ressourcen.','Analysing routine data enables better control of resources.'],['Datenschutzrechtlich ist die Weitergabe nur mit Einwilligung zulässig.','Under data protection law, passing it on is only permitted with consent.'],['Die Qualitätssicherung stützt sich auf standardisierte Kennzahlen.','Quality assurance relies on standardised indicators.'],['Wir haben die Abläufe in der Notaufnahme analysiert und Engpässe identifiziert.','We analysed the processes in the emergency department and identified bottlenecks.']]}
 ]
-const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...A2H,...A2B,...A2C,...B1U,...B1V,...REST];
+const ALL=[...S0U,...FU,...A1U,...A1V,...A1W,...A2U,...A2H,...A2B,...A2C,...B1U,...B1V,...B1W,...REST];
 const UNITS=ALL.filter(u=>u.items.every(i=>i[3]));const PENDING=ALL.filter(u=>!u.items.every(i=>i[3]));

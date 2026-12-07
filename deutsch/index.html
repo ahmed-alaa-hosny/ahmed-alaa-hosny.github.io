@@ -155,46 +155,281 @@ nav.dock button span .ic{width:22px;height:22px}
 header.top{gap:8px}.chip{padding:6px 10px}.icon-b{flex:none;width:36px;height:36px}
 @media(max-width:420px){.logo{font-size:17px}.flag{width:26px;height:19px}}
 .skipb{white-space:nowrap;flex:none}.node>div:nth-child(2){min-width:0}
+
+.lesson{margin-top:12px;padding:14px 16px;border-radius:16px;background:rgba(91,140,255,.1);border:1px solid rgba(91,140,255,.3);font-size:15px;animation:vin .4s both}
+.lesson p{margin:6px 0}.lesson .lt{font-weight:800;color:#bcd0ff;display:flex;gap:8px;align-items:center}
+table.tb{border-collapse:collapse;margin:8px 0;font-size:15px;width:100%}table.tb td,table.tb th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}table.tb th{color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+.ar{direction:rtl;text-align:right;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.9;color:#cfe0ff;unicode-bidi:plaintext}
+.en+.ar,.ar+.ar{margin-top:2px}.en+.ar{font-size:18px;margin-bottom:6px}
+.tip .ar,.ex .ar,.hint .ar,.lesson .ar{font-size:15px;margin-top:4px;color:#d8e6ff}
+.lesson p.ar{padding-top:2px;border-top:1px dashed var(--line);margin-top:8px}
 </style></head><body><div class="aurora"><i></i><i></i><i></i></div><div class="app" id="app"></div><nav class="dock"></nav><canvas id="fx"></canvas><script>const LEVELS=[
 {id:'F',name:'Foundations',sub:'Sounds, letters, numbers, greetings, sentence order, articles'},
 {id:'A1',name:'A1',sub:'Beginner: first conversations'},
 {id:'A2',name:'A2',sub:'Elementary: everyday life, past tense, work'},
 {id:'B1',name:'B1',sub:'Intermediate: opinions, interviews, subordinate clauses'},
 {id:'B2',name:'B2',sub:'Upper intermediate: formal, abstract, professional'}];
-const UNITS=[
-// ---------- FOUNDATIONS ----------
-{id:'f1',lvl:'F',trk:'core',t:'Alphabet, part 1',note:'German uses the 26 letters you know, plus ä, ö, ü and ß. Spelling is regular: once you know the sounds, you can read any word aloud. Say every letter, there are almost no silent ones.',items:[
-['A wie Apfel','A as in Apfel (apple)'],['B wie Buch','B as in Buch (book)'],['D wie Dach','D as in Dach (roof)'],['E wie Essen','E as in Essen (food, eating)','E is short and clear, like the e in "bed". Never say it like "ee".'],['F wie Fisch','F as in Fisch (fish)'],['G wie Garten','G as in Garten (garden)','G is always hard, as in "go".'],['H wie Haus','H as in Haus (house)'],['K wie Katze','K as in Katze (cat)'],['L wie Lampe','L as in Lampe (lamp)'],['M wie Milch','M as in Milch (milk)'],['N wie Nase','N as in Nase (nose)'],['O wie Ofen','O as in Ofen (oven)']]},
-{id:'f2',lvl:'F',trk:'core',t:'Alphabet, part 2 and spelling your name',note:'In German, letters are spelled out when you give your name on the phone or at a reception. Practise spelling your own name.',items:[
-['P wie Pause','P as in Pause (break)','Arabic has no "p". Put your lips together and release a small puff of air.'],['R wie Rose','R as in Rose (rose)','The German r is made at the back of the throat, softer than the Arabic ر.'],['S wie Sonne','S as in Sonne (sun)','S before a vowel sounds like English "z".'],['T wie Tisch','T as in Tisch (table)'],['U wie Uhr','U as in Uhr (clock)'],['W wie Wasser','W as in Wasser (water)','W sounds like English "v".'],['Z wie Zug','Z as in Zug (train)','Z sounds like "ts".'],['Mein Name ist Ahmed: A, H, M, E, D.','My name is Ahmed: A, H, M, E, D.'],['Wie schreibt man das?','How do you spell that?'],['Können Sie das bitte buchstabieren?','Can you spell that, please?']]},
-{id:'f3',lvl:'F',trk:'core',t:'New sounds: ä ö ü ß',note:'Three vowels with two dots, and ß. Ä is close to Arabic and English "e". Ö and ü do not exist in Arabic or English: shape your lips for one vowel and say another.',items:[
-['Der Käse ist lecker.','The cheese is tasty.','ä: like the e in "bed", mouth a little open.'],['Das ist schön.','That is beautiful.','ö: say "eh" but round your lips as for "oh".'],['Die Tür ist grün.','The door is green.','ü: say "ee" but round your lips as for "oo".'],['Die Straße ist groß.','The street is big.','ß: a sharp "ss". The vowel before it is long.'],['Ich möchte ein Brötchen.','I would like a bread roll.','ö twice: o with rounded lips, then "ch" soft.'],['Das Büro ist über der Apotheke.','The office is above the pharmacy.','ü in Büro and über.'],['Die Mädchen sind müde.','The girls are tired.','ä in Mädchen, ü in müde.']]},
-{id:'f4',lvl:'F',trk:'core',t:'Letter combinations',note:'Some letters change sound in combination. These are the ones that cause most trouble for Arabic and English speakers.',items:[
-['Ich suche das Buch.','I am looking for the book.','ch: after i, e, ä, ö, ü it is soft (ich). After a, o, u, au it is hard from the throat (Buch), close to Arabic خ.'],['Die Schule ist schön.','The school is nice.','sch: like English "sh".'],['Ich spreche Deutsch und stehe auf.','I speak German and get up.','sp and st at the start of a word: "shp" and "sht". tsch in Deutsch: like "ch" in "chip".'],['Die Zeitung liegt hier.','The newspaper is here.','ei sounds like English "eye". ie sounds like "ee".'],['Meine neuen Freunde kommen heute.','My new friends are coming today.','eu sounds like "oy". ei like "eye".'],['Zwei Wochen sind viel Zeit.','Two weeks are a lot of time.','z = ts, w = v, v in "viel" = f.'],['Das ist richtig und ehrlich.','That is correct and honest.','-ig at the end is said "ich". The r after a vowel is soft.'],['Der Apfel ist frisch.','The apple is fresh.','pf: p and f together in one breath. Arabic has no p, so practise it slowly.'],['Die Qualität ist gut.','The quality is good.','qu sounds like "kv".'],['Jeden Tag lerne ich ein bisschen.','Every day I learn a little.','j sounds like English "y".']]},
-{id:'f5',lvl:'F',trk:'core',t:'Numbers 0 to 100',note:'Numbers above 20 are said backwards: 21 is einundzwanzig, "one-and-twenty". You will need numbers for times, prices, dates and phone numbers.',items:[
-['null, eins, zwei, drei','0, 1, 2, 3'],['vier, fünf, sechs, sieben','4, 5, 6, 7','sechs: the chs is said like English "x", so it sounds like "zeks".'],['acht, neun, zehn, elf, zwölf','8, 9, 10, 11, 12'],['dreizehn, vierzehn, fünfzehn, sechzehn','13, 14, 15, 16'],['siebzehn, achtzehn, neunzehn, zwanzig','17, 18, 19, 20'],['einundzwanzig, zweiundzwanzig, dreiundzwanzig','21, 22, 23'],['dreißig, vierzig, fünfzig, hundert','30, 40, 50, 100']]},
-{id:'f6',lvl:'F',trk:'core',t:'Greetings and politeness',note:'Use "Sie" (formal you) with strangers, at work and with officials. Use "du" with friends and family. When unsure, use "Sie".',items:[
-['Hallo!','Hello!'],['Guten Morgen!','Good morning!'],['Guten Tag!','Good day! (hello, daytime)'],['Guten Abend!','Good evening!'],['Auf Wiedersehen!','Goodbye!'],['Tschüss!','Bye! (informal)'],['Wie geht es Ihnen?','How are you? (formal)'],['Mir geht es gut, danke.','I am fine, thank you.'],['Bitte schön.','Please. / You are welcome.'],['Danke schön!','Thank you very much!'],['Entschuldigung!','Excuse me! / Sorry!']]},
-{id:'f7',lvl:'F',trk:'core',t:'Basic sentence order',note:'The conjugated verb is always in second position in a statement. A yes/no question starts with the verb. With a modal verb (können, möchten, müssen) the second verb goes to the end as an infinitive.',items:[
-['Ich lerne Deutsch.','I am learning German.','Subject, verb, rest. Verb in position 2.'],['Heute lerne ich Deutsch.','Today I am learning German.','Something else first? The verb still stays in position 2, so the subject moves behind it.'],['Lernst du Deutsch?','Are you learning German?','Yes/no question: verb first.'],['Was lernst du?','What are you learning?','Question word first, then the verb.'],['Ich kann Deutsch lernen.','I can learn German.','Modal verb in position 2, infinitive at the end.'],['Ich möchte jeden Tag Deutsch sprechen.','I would like to speak German every day.','Same pattern, longer sentence: the infinitive waits at the end.']]},
-{id:'f8',lvl:'F',trk:'core',t:'Articles and cases, simply',note:'Every noun has a gender: der (masculine), die (feminine), das (neuter), and die for all plurals. Learn each noun with its article. Case is the job of the noun in the sentence. Nominativ: who does it. Akkusativ: what is acted on, and only masculine changes (der becomes den). Dativ: to whom (der becomes dem, die becomes der, das becomes dem).',items:[
-['Das ist der Arzt.','That is the doctor (male).','Nominativ, masculine: der.'],['Das ist die Ärztin.','That is the doctor (female).','Feminine: die.'],['Das ist das Krankenhaus.','That is the hospital.','Neuter: das.'],['Das sind die Patienten.','Those are the patients.','Plural: always die.'],['Ich sehe den Arzt.','I see the doctor.','Akkusativ: masculine der becomes den.'],['Ich sehe die Ärztin.','I see the doctor (female).','Akkusativ: feminine does not change.'],['Ich gebe dem Arzt das Rezept.','I give the doctor the prescription.','Dativ: the person receiving, der becomes dem.'],['Ich helfe der Patientin.','I help the patient (female).','Dativ feminine: die becomes der. "helfen" always takes Dativ.']]},
-// ---------- A1 ----------
-{id:'a1a',lvl:'A1',trk:'core',t:'Introducing yourself',note:'Ich heiße... and Ich komme aus... are the two sentences you will say most. Countries after "aus" take no article: aus Ägypten, aus Deutschland.',items:[
-['Ich heiße Ahmed.','My name is Ahmed.'],['Wie heißen Sie?','What is your name? (formal)'],['Ich komme aus Ägypten.','I come from Egypt.'],['Woher kommen Sie?','Where do you come from? (formal)'],['Ich wohne in Ismailia.','I live in Ismailia.'],['Ich bin dreißig Jahre alt.','I am thirty years old.'],['Ich spreche Arabisch und Englisch.','I speak Arabic and English.'],['Ich lerne Deutsch.','I am learning German.'],['Ich verstehe das nicht.','I do not understand that.'],['Können Sie das bitte wiederholen?','Can you repeat that, please?'],['Sprechen Sie bitte langsamer.','Please speak more slowly.']]},
-{id:'a1b',lvl:'A1',trk:'core',t:'Time and days',note:'"halb vier" means half past three, not half past four: German counts toward the next hour. Days of the week are masculine: der Montag, and you say "am Montag" for "on Monday".',items:[
-['Wie spät ist es?','What time is it?'],['Es ist drei Uhr.','It is three o\'clock.'],['Es ist halb vier.','It is half past three.'],['Es ist Viertel nach zwei.','It is quarter past two.'],['Heute ist Montag.','Today is Monday.'],['Montag, Dienstag, Mittwoch, Donnerstag, Freitag','Monday, Tuesday, Wednesday, Thursday, Friday'],['Samstag und Sonntag','Saturday and Sunday'],['Mein Termin ist am Dienstag um zehn Uhr.','My appointment is on Tuesday at ten o\'clock.']]},
-{id:'a1c',lvl:'A1',trk:'core',t:'Food, drink and paying',note:'"Ich möchte" is the polite way to ask for something. The thing you ask for is in the Akkusativ, so a masculine noun gets einen: ein Kaffee becomes "einen Kaffee".',items:[
-['Ich möchte einen Kaffee, bitte.','I would like a coffee, please.'],['Ein Glas Wasser, bitte.','A glass of water, please.'],['Ich trinke gern Tee.','I like drinking tea.'],['Das Brot ist frisch.','The bread is fresh.'],['Haben Sie einen Tisch für zwei Personen?','Do you have a table for two people?'],['Ich esse kein Fleisch.','I do not eat meat.'],['Es schmeckt sehr gut.','It tastes very good.'],['Was kostet das?','How much does that cost?'],['Das macht zwölf Euro.','That comes to twelve euros.'],['Die Rechnung, bitte.','The bill, please.']]},
-{id:'a1d',lvl:'A1',trk:'core',t:'Getting around',note:'"Wo ist...?" asks for a place. For directions use the imperative with Sie: Gehen Sie geradeaus. Note "zum Bahnhof" and "zur Apotheke": zu + dem becomes zum, zu + der becomes zur.',items:[
-['Wo ist der Bahnhof?','Where is the train station?'],['Wo ist die Toilette?','Where is the toilet?'],['links, rechts, geradeaus','left, right, straight ahead'],['Gehen Sie geradeaus und dann links.','Go straight ahead and then left.'],['Ich suche das Krankenhaus.','I am looking for the hospital.'],['Wie komme ich zum Bahnhof?','How do I get to the station?'],['Eine Fahrkarte nach Berlin, bitte.','A ticket to Berlin, please.'],['Der Zug fährt um acht Uhr ab.','The train leaves at eight o\'clock.'],['Ist das weit von hier?','Is that far from here?'],['Ich brauche ein Taxi.','I need a taxi.']]},
-{id:'a1e',lvl:'A1',trk:'core',t:'Home and daily life',note:'Negation: "kein" negates a noun (Ich habe keine Zeit), "nicht" negates a verb or adjective (Ich arbeite nicht). Separable verbs split: aufstehen becomes "Ich stehe um sechs Uhr auf."',items:[
-['Ich suche eine Wohnung.','I am looking for a flat.'],['Die Wohnung hat zwei Zimmer.','The flat has two rooms.'],['Wie hoch ist die Miete?','How high is the rent?'],['Ich arbeite von Montag bis Freitag.','I work from Monday to Friday.'],['Ich stehe um sechs Uhr auf.','I get up at six o\'clock.'],['Ich habe eine Frage.','I have a question.'],['Ich habe keine Zeit.','I have no time.'],['Haben Sie eine Telefonnummer?','Do you have a telephone number?']]},
-{id:'a1h1',lvl:'A1',trk:'health',t:'Hospital: people and places',note:'Learn each noun with its article. Many job titles have a masculine and a feminine form: der Arzt and die Ärztin. Plurals often change the vowel: der Arzt, die Ärzte.',items:[
-['der Arzt, die Ärztin','the doctor (male, female)'],['der Pfleger, die Pflegerin','the nurse (male, female)'],['die Krankenschwester','the nurse (female, older term)'],['der Patient, die Patientin','the patient (male, female)'],['das Krankenhaus','the hospital'],['die Notaufnahme','the emergency department'],['die Station','the ward'],['die Praxis','the doctor\'s practice'],['die Apotheke','the pharmacy'],['das Medikament','the medicine'],['das Rezept','the prescription'],['der Termin','the appointment']]},
-{id:'a1h2',lvl:'A1',trk:'health',t:'Body and symptoms',note:'Say "Ich habe" + symptom: Ich habe Fieber. For pain, "Mir tut der Kopf weh" and "Ich habe Kopfschmerzen" mean the same.',items:[
-['der Kopf, der Hals, der Rücken','head, throat, back'],['der Bauch, das Herz','stomach, heart'],['der Arm, das Bein, die Hand','arm, leg, hand'],['Ich habe Kopfschmerzen.','I have a headache.'],['Ich habe Fieber.','I have a fever.'],['Ich habe Husten.','I have a cough.'],['Mir ist schlecht.','I feel sick.'],['Wo tut es weh?','Where does it hurt?'],['Hier tut es weh.','It hurts here.']]},
-// ---------- A2 ----------
+const P=(id,lvl,trk,t,note,text,o={})=>Object.assign({id,lvl,trk,t,note,items:text.trim().split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const x=l.split('|').map(s=>s.trim());return[x[0],x[1],x[3]||'',x[2]||'',x[4]||'']})},o);
+const FU=[
+P('f1','F','core','Alphabet, part 1',
+`German uses the same 26 Latin letters you know, plus ä, ö, ü and ß. Spelling is regular: once you know the sounds, you can read any word aloud. Almost every letter is pronounced.
+German is written left to right, like English.`,
+`A wie Apfel|A as in Apfel (apple)|حرف A كما في Apfel (تفاحة)
+B wie Buch|B as in Buch (book)|حرف B كما في Buch (كتاب)
+D wie Dach|D as in Dach (roof)|حرف D كما في Dach (سقف)
+E wie Essen|E as in Essen (food)|حرف E كما في Essen (طعام)|E is short and clear, like the e in "bed". Never say it like "ee".|حرف E قصير وواضح مثل e في كلمة bed، ولا يُنطق «ي» ممدودة.
+F wie Fisch|F as in Fisch (fish)|حرف F كما في Fisch (سمكة)
+G wie Garten|G as in Garten (garden)|حرف G كما في Garten (حديقة)|G is always hard, as in "go".|حرف G صلب دائماً مثل «ج» المصرية في «جاتو».
+H wie Haus|H as in Haus (house)|حرف H كما في Haus (بيت)|H at the start of a word is breathed out, like Arabic هـ.|حرف H في أول الكلمة يُنطق بنفَس خفيف مثل «هـ» العربية.
+K wie Katze|K as in Katze (cat)|حرف K كما في Katze (قطة)
+L wie Lampe|L as in Lampe (lamp)|حرف L كما في Lampe (مصباح)
+M wie Milch|M as in Milch (milk)|حرف M كما في Milch (حليب)
+N wie Nase|N as in Nase (nose)|حرف N كما في Nase (أنف)
+O wie Ofen|O as in Ofen (oven)|حرف O كما في Ofen (فرن)`,
+{noteAr:`تستخدم الألمانية الحروف اللاتينية الـ26 نفسها، إضافة إلى ä وö وü وß. الإملاء منتظم: إذا عرفت الأصوات تستطيع قراءة أي كلمة بصوت عالٍ. كل حرف تقريباً يُنطق.
+تُكتب الألمانية من اليسار إلى اليمين.`}),
+P('f2','F','core','Alphabet, part 2 and spelling your name',
+`In German, letters are spelled out when you give your name on the phone or at a reception. Practise spelling your own name.`,
+`P wie Pause|P as in Pause (break)|حرف P كما في Pause (استراحة)|Arabic has no "p". Put your lips together and release a small puff of air.|لا يوجد حرف p في العربية. ضمّ شفتيك ثم أطلق نفَساً صغيراً.
+R wie Rose|R as in Rose (rose)|حرف R كما في Rose (وردة)|The German r is made at the back of the throat, softer than Arabic ر.|الراء الألمانية تُنطق من الحلق، وهي أخف من «ر» العربية.
+S wie Sonne|S as in Sonne (sun)|حرف S كما في Sonne (شمس)|S before a vowel sounds like English "z".|حرف S قبل حرف العلة يُنطق مثل «ز».
+T wie Tisch|T as in Tisch (table)|حرف T كما في Tisch (طاولة)
+U wie Uhr|U as in Uhr (clock)|حرف U كما في Uhr (ساعة)
+W wie Wasser|W as in Wasser (water)|حرف W كما في Wasser (ماء)|W sounds like English "v".|حرف W يُنطق مثل «v» الإنجليزية، أي «ڤ».
+Z wie Zug|Z as in Zug (train)|حرف Z كما في Zug (قطار)|Z sounds like "ts".|حرف Z يُنطق «تس».
+Mein Name ist Ahmed: A, H, M, E, D.|My name is Ahmed: A, H, M, E, D.|اسمي أحمد: A, H, M, E, D.
+Wie schreibt man das?|How do you spell that?|كيف تُكتب هذه الكلمة؟
+Können Sie das bitte buchstabieren?|Can you spell that, please?|هل يمكنك تهجئة ذلك من فضلك؟`,
+{noteAr:`في الألمانية يُهجّى الاسم حرفاً حرفاً عند الاتصال الهاتفي أو في الاستقبال. تدرّب على تهجئة اسمك أنت.`}),
+P('f3','F','core','New sounds: ä ö ü ß',
+`Three vowels with two dots, and ß. Ä is close to Arabic and English "e". Ö and ü do not exist in Arabic or English: shape your lips for one vowel and say another.`,
+`Der Käse ist lecker.|The cheese is tasty.|الجبن لذيذ.|ä: like the e in "bed", mouth a little open.|ä: مثل e في bed، مع فتح الفم قليلاً.
+Das ist schön.|That is beautiful.|هذا جميل.|ö: say "eh" but round your lips as for "oh".|ö: قل «إ» (e) مع تدوير الشفتين كما عند «o».
+Die Tür ist grün.|The door is green.|الباب أخضر.|ü: say "ee" but round your lips as for "oo".|ü: قل «ي» مع تدوير الشفتين كما عند «و».
+Die Straße ist groß.|The street is big.|الشارع كبير.|ß: a sharp "ss". The vowel before it is long.|ß: صوت «سس» حاد، وحرف العلة قبله طويل.
+Ich möchte ein Brötchen.|I would like a bread roll.|أريد رغيف خبز صغيراً.|ö twice here: o with rounded lips.|حرف ö في الكلمتين: انطق e مع تدوير الشفتين.
+Das Büro ist über der Apotheke.|The office is above the pharmacy.|المكتب فوق الصيدلية.|ü in Büro and über.|حرف ü في Büro وفي über.
+Die Mädchen sind müde.|The girls are tired.|البنات متعبات.|ä in Mädchen, ü in müde.|ä في Mädchen وü في müde.`,
+{noteAr:`ثلاثة أحرف علة بنقطتين، وحرف ß. حرف ä قريب من الإمالة في العربية. أما ö وü فلا وجود لهما في العربية ولا في الإنجليزية: شكّل شفتيك لحرف علة وانطق حرفاً آخر.`}),
+P('f4','F','core','Letter combinations',
+`Some letters change sound in combination. These are the ones that cause most trouble for Arabic and English speakers.`,
+`Ich suche das Buch.|I am looking for the book.|أبحث عن الكتاب.|ch: after i, e, ä, ö, ü it is soft (ich). After a, o, u, au it is hard from the throat (Buch), close to Arabic خ.|ch: بعد i وe وä وö وü يكون خفيفاً (ich). وبعد a وo وu يكون خشناً من الحلق (Buch) قريباً من «خ».
+Die Schule ist schön.|The school is nice.|المدرسة جميلة.|sch: like English "sh".|sch: تُنطق مثل «ش».
+Ich spreche Deutsch und stehe auf.|I speak German and get up.|أتكلم الألمانية وأنهض.|sp and st at the start of a word: "shp" and "sht". tsch in Deutsch: like "ch" in "chip".|sp وst في أول الكلمة: «شب» و«شت». وtsch في Deutsch: «تش».
+Die Zeitung liegt hier.|The newspaper is here.|الجريدة هنا.|ei sounds like English "eye". ie sounds like "ee".|ei تُنطق «آي»، وie تُنطق ياء ممدودة.
+Meine neuen Freunde kommen heute.|My new friends are coming today.|أصدقائي الجدد سيأتون اليوم.|eu sounds like "oy". ei like "eye".|eu تُنطق «أوي». وei تُنطق «آي».
+Zwei Wochen sind viel Zeit.|Two weeks are a lot of time.|أسبوعان وقت كثير.|z = ts, w = v, v in "viel" = f.|z = «تس»، وw = «ڤ»، وv في viel = «ف».
+Das ist richtig und ehrlich.|That is correct and honest.|هذا صحيح وصادق.|-ig at the end is said "ich". The r after a vowel is soft.|النهاية -ig تُنطق «ich». والراء بعد حرف العلة خفيفة.
+Der Apfel ist frisch.|The apple is fresh.|التفاحة طازجة.|pf: p and f together in one breath. Arabic has no p, so practise it slowly.|pf: «p» و«f» معاً بنفَس واحد. لا يوجد p في العربية، فتدرّب ببطء.
+Die Qualität ist gut.|The quality is good.|الجودة جيدة.|qu sounds like "kv".|qu تُنطق «كڤ».
+Jeden Tag lerne ich ein bisschen.|Every day I learn a little.|كل يوم أتعلم قليلاً.|j sounds like English "y".|j تُنطق «ي».`,
+{noteAr:`بعض الحروف يتغيّر صوتها عند اجتماعها. هذه أكثر التراكيب إرباكاً لمتحدثي العربية والإنجليزية: ch وsch وsp وst وei وie وeu وz وw وv وj وpf وqu.`}),
+P('f4b','F','core','Final devoicing and the German r',
+`At the end of a syllable, b, d and g are pronounced like p, t and k. This is called die Auslautverhärtung (final devoicing). You write Tag with g, but you say "tak". The r at the end of a word is soft, almost like a short "a".`,
+`Der Tag ist lang.|The day is long.|اليوم طويل.|Tag sounds like "tahk": the final g is said like k.|Tag تُنطق «تاك»: حرف g في آخر الكلمة يُنطق مثل k.
+Der Hund ist klein.|The dog is small.|الكلب صغير.|Hund sounds like "hunt".|Hund تُنطق «هونت»: حرف d في الآخر يُنطق t.
+Das Land ist schön.|The country is beautiful.|البلد جميل.|Land sounds like "lant".|Land تُنطق «لانت».
+Die Wand ist gelb.|The wall is yellow.|الجدار أصفر.|gelb ends like "gelp".|gelb تنتهي بصوت p.
+Das Kind ist krank.|The child is ill.|الطفل مريض.|Kind sounds like "kint".|Kind تُنطق «كينت».
+Der Berg ist hoch.|The mountain is high.|الجبل عالٍ.|Berg ends like "berk". hoch has the hard ch.|Berg تنتهي بصوت k. وhoch فيها ch الخشنة.
+Der Bus ist da.|The bus is here.|الحافلة هنا.|r in "der" is soft and short, like "dea".|r في der خفيفة وقصيرة جداً.
+Wir sind hier, und er ist dort.|We are here, and he is there.|نحن هنا وهو هناك.|Practise the soft r in wir, hier, er.|تدرّب على الراء الخفيفة في wir وhier وer.`,
+{noteAr:`في آخر المقطع تُنطق b وd وg مثل p وt وk. تُسمى هذه الظاهرة die Auslautverhärtung (القسوة النهائية). تكتب Tag بحرف g لكنك تقول «تاك». والراء في آخر الكلمة خفيفة جداً، تكاد تكون فتحة قصيرة.`}),
+P('f5','F','core','Numbers 0 to 100',
+`Numbers above 20 are said backwards: 21 is einundzwanzig, "one-and-twenty". You will need numbers for times, prices, dates and phone numbers.`,
+`null, eins, zwei, drei|0, 1, 2, 3|صفر، واحد، اثنان، ثلاثة
+vier, fünf, sechs, sieben|4, 5, 6, 7|أربعة، خمسة، ستة، سبعة|sechs is said "zeks": chs sounds like x.|sechs تُنطق «زكس»: chs تُنطق مثل x.
+acht, neun, zehn, elf, zwölf|8, 9, 10, 11, 12|ثمانية، تسعة، عشرة، أحد عشر، اثنا عشر
+dreizehn, vierzehn, fünfzehn, sechzehn|13, 14, 15, 16|ثلاثة عشر، أربعة عشر، خمسة عشر، ستة عشر|sechzehn drops the s of sechs.|في sechzehn يسقط حرف s من sechs.
+siebzehn, achtzehn, neunzehn, zwanzig|17, 18, 19, 20|سبعة عشر، ثمانية عشر، تسعة عشر، عشرون
+einundzwanzig, zweiundzwanzig, dreiundzwanzig|21, 22, 23|واحد وعشرون، اثنان وعشرون، ثلاثة وعشرون|Same order as Arabic: units first, then tens.|الترتيب نفسه كالعربية: الآحاد أولاً ثم العشرات.
+dreißig, vierzig, fünfzig, hundert|30, 40, 50, 100|ثلاثون، أربعون، خمسون، مئة`,
+{noteAr:`الأعداد فوق العشرين تُقال بترتيب الآحاد ثم العشرات، تماماً كما في العربية: واحد وعشرون = einundzwanzig. ستحتاج الأعداد للوقت والأسعار والتواريخ وأرقام الهاتف.`}),
+P('f6','F','core','Greetings and politeness',
+`Use "Sie" (formal you) with strangers, at work and with officials. Use "du" with friends and family. When unsure, use "Sie".`,
+`Hallo!|Hello!|مرحباً!
+Guten Morgen!|Good morning!|صباح الخير!
+Guten Tag!|Good day! (hello, daytime)|مرحباً! (تحية النهار)
+Guten Abend!|Good evening!|مساء الخير!
+Auf Wiedersehen!|Goodbye!|إلى اللقاء!
+Tschüss!|Bye! (informal)|مع السلامة! (غير رسمي)
+Wie geht es Ihnen?|How are you? (formal)|كيف حالك؟ (رسمي)
+Mir geht es gut, danke.|I am fine, thank you.|أنا بخير، شكراً.
+Bitte schön.|Please. / You are welcome.|تفضّل. / عفواً.
+Danke schön!|Thank you very much!|شكراً جزيلاً!
+Entschuldigung!|Excuse me! / Sorry!|عفواً! / آسف!`,
+{noteAr:`استخدم Sie (صيغة المخاطب الرسمية) مع الغرباء وفي العمل ومع الموظفين الرسميين. واستخدم du مع الأصدقاء والعائلة. وإذا شككت فاستخدم Sie.`}),
+P('f7','F','core','Basic sentence order',
+`The conjugated verb is always in second position in a statement. A yes/no question starts with the verb. With a modal verb (können, müssen, möchten) the second verb goes to the end as an infinitive.`,
+`Ich lerne Deutsch.|I am learning German.|أتعلم الألمانية.|Subject, verb, rest. Verb in position 2.|الفاعل ثم الفعل ثم الباقي. الفعل في الموضع الثاني.
+Heute lerne ich Deutsch.|Today I am learning German.|اليوم أتعلم الألمانية.|Something else first? The verb still stays in position 2, so the subject moves behind it.|إذا بدأت بشيء آخر يبقى الفعل في الموضع الثاني، ويأتي الفاعل بعده.
+Lernst du Deutsch?|Are you learning German?|هل تتعلم الألمانية؟|Yes/no question: verb first.|سؤال بنعم/لا: الفعل أولاً.
+Was lernst du?|What are you learning?|ماذا تتعلم؟|Question word first, then the verb.|أداة الاستفهام أولاً ثم الفعل.
+Ich kann Deutsch lernen.|I can learn German.|أستطيع تعلم الألمانية.|Modal verb in position 2, infinitive at the end.|الفعل الناقص في الموضع الثاني، والمصدر في آخر الجملة.
+Ich möchte jeden Tag Deutsch sprechen.|I would like to speak German every day.|أريد أن أتكلم الألمانية كل يوم.|Same pattern, longer sentence: the infinitive waits at the end.|النمط نفسه في جملة أطول: المصدر ينتظر في النهاية.`,
+{noteAr:`الفعل المصرَّف دائماً في الموضع الثاني في الجملة الخبرية. السؤال بنعم/لا يبدأ بالفعل. ومع الأفعال الناقصة (können وmüssen وmöchten) يذهب الفعل الثاني إلى آخر الجملة بصيغة المصدر (der Infinitiv).`}),
+P('f8','F','core','Articles and cases, simply',
+`Every noun has a gender: der (masculine), die (feminine), das (neuter), and die for all plurals. Learn each noun with its article, der Artikel. Case, der Kasus, is the job of the noun in the sentence. Nominativ: who does it. Akkusativ: what is acted on, and only masculine changes (der becomes den). Dativ: to whom (der becomes dem, die becomes der, das becomes dem).`,
+`Das ist der Arzt.|That is the doctor (male).|هذا هو الطبيب.|Nominativ, masculine: der.|حالة الفاعل (Nominativ)، مذكر: der.
+Das ist die Ärztin.|That is the doctor (female).|هذه هي الطبيبة.|Feminine: die.|مؤنث: die.
+Das ist das Krankenhaus.|That is the hospital.|هذا هو المستشفى.|Neuter: das.|محايد: das.
+Das sind die Patienten.|Those are the patients.|هؤلاء هم المرضى.|Plural: always die.|الجمع: دائماً die.
+Ich sehe den Arzt.|I see the doctor.|أرى الطبيب.|Akkusativ: masculine der becomes den.|حالة المفعول به (Akkusativ): المذكر der يصبح den.
+Ich sehe die Ärztin.|I see the doctor (female).|أرى الطبيبة.|Akkusativ: feminine does not change.|في Akkusativ لا يتغير المؤنث.
+Ich gebe dem Arzt das Rezept.|I give the doctor the prescription.|أعطي الطبيب الوصفة الطبية.|Dativ: the person receiving, der becomes dem.|حالة Dativ (المتلقّي): der يصبح dem.
+Ich helfe der Patientin.|I help the patient (female).|أساعد المريضة.|Dativ feminine: die becomes der. "helfen" always takes Dativ.|المؤنث في Dativ: die تصبح der. والفعل helfen يأتي دائماً مع Dativ.`,
+{noteAr:`لكل اسم جنس: der (مذكر) وdie (مؤنث) وdas (محايد)، وdie لكل الجمع. تعلّم كل اسم مع أداته (der Artikel، أداة التعريف). الحالة الإعرابية (der Kasus) هي وظيفة الاسم في الجملة. Nominativ: الفاعل. Akkusativ: المفعول به، ويتغير فيه المذكر فقط (der إلى den). Dativ: المتلقّي (der إلى dem، وdie إلى der، وdas إلى dem).`})
+];
+const A1U=[
+P('a1-sein','A1','core','sein: to be, and the pronouns',
+`"sein" (to be) is the most important verb and it is irregular. German always needs the verb, even where Arabic leaves it out: Arabic says "أنا طبيب", German says "Ich bin Arzt".
+The personal pronouns, die Personalpronomen: ich (I), du (you, informal), er (he), sie (she), es (it), wir (we), ihr (you, plural informal), sie (they), Sie (you, formal, always capital S).`,
+`Ich bin Ahmed.|I am Ahmed.|أنا أحمد.
+Du bist müde.|You are tired.|أنت متعب.
+Er ist Arzt.|He is a doctor.|هو طبيب.|No article before a job: Er ist Arzt, not "ein Arzt".|لا تُستخدم أداة قبل المهنة: Er ist Arzt.
+Sie ist Ärztin.|She is a doctor.|هي طبيبة.
+Es ist kalt.|It is cold.|الجو بارد.
+Wir sind Kollegen.|We are colleagues.|نحن زملاء.
+Ihr seid pünktlich.|You (plural) are on time.|أنتم في الموعد.
+Sie sind Studenten.|They are students.|هم طلاب.
+Sind Sie Herr Müller?|Are you Mr Müller?|هل أنت السيد مولر؟
+Bin ich hier richtig?|Am I in the right place?|هل أنا في المكان الصحيح؟
+Wie alt bist du?|How old are you?|كم عمرك؟
+Ich bin nicht müde.|I am not tired.|أنا لست متعباً.
+Das Wetter ist heute schön.|The weather is nice today.|الطقس جميل اليوم.`,
+{th:1,tbl:[['Pronoun','sein','Arabic'],['ich','bin','أنا'],['du','bist','أنتَ / أنتِ (غير رسمي)'],['er / sie / es','ist','هو / هي / هو أو هي لغير العاقل'],['wir','sind','نحن'],['ihr','seid','أنتم (غير رسمي)'],['sie / Sie','sind','هم / حضرتك (رسمي)']],
+noteAr:`الفعل sein (يكون) أهم فعل في الألمانية وهو شاذ. الألمانية تحتاج الفعل دائماً حتى حين تحذفه العربية: نقول في العربية «أنا طبيب» وفي الألمانية Ich bin Arzt.
+الضمائر الشخصية تسمى die Personalpronomen، وهي مبيّنة في الجدول أدناه. انتبه: Sie بحرف S كبير تعني «حضرتك» (رسمي)، أما sie بحرف صغير فتعني «هي» أو «هم».`}),
+P('a1-haben','A1','core','haben: to have',
+`"haben" (to have) is also irregular. Many German expressions use "haben" where English uses "to be": Ich habe Hunger means "I am hungry" (literally "I have hunger"). Arabic does the same with "عندي".`,
+`Ich habe Hunger.|I am hungry.|أنا جائع. (حرفياً: عندي جوع)
+Du hast Durst.|You are thirsty.|أنت عطشان.
+Er hat einen Bruder.|He has a brother.|عنده أخ.|einen: masculine after haben is Akkusativ (more on this soon).|einen: المذكر بعد haben يكون في حالة Akkusativ (سنشرحها قريباً).
+Sie hat eine Schwester.|She has a sister.|عندها أخت.
+Wir haben ein Auto.|We have a car.|عندنا سيارة.
+Habt ihr Zeit?|Do you (plural) have time?|هل عندكم وقت؟
+Sie haben Glück.|They are lucky.|هم محظوظون.
+Haben Sie Kinder?|Do you have children?|هل عندك أطفال؟ (رسمي)
+Ich habe keine Kinder.|I have no children.|ليس عندي أطفال.|kein / keine says "no, not any" before a noun.|kein وkeine تعنيان «لا يوجد» قبل الاسم.
+Hast du Fieber?|Do you have a fever?|هل عندك حمّى؟
+Ich habe heute Unterricht.|I have class today.|عندي درس اليوم.
+Ich habe Hunger, aber ich habe kein Geld.|I am hungry, but I have no money.|أنا جائع لكن ليس عندي مال.`,
+{th:1,tbl:[['Pronoun','haben','Arabic'],['ich','habe','عندي'],['du','hast','عندك'],['er / sie / es','hat','عنده / عندها'],['wir','haben','عندنا'],['ihr','habt','عندكم'],['sie / Sie','haben','عندهم / عندك (رسمي)']],
+noteAr:`الفعل haben (يملك / عنده) شاذ أيضاً. كثير من التعابير الألمانية تستخدم haben حيث نستخدم «يكون» في العربية: Ich habe Hunger تعني «أنا جائع» (حرفياً: عندي جوع). والعربية تفعل الشيء نفسه بكلمة «عندي».`}),
+P('a1-regular','A1','core','Regular verbs in the present',
+`Take the infinitive (der Infinitiv), for example lernen. Remove -en to get the stem (der Stamm): lern-. Add the ending for each person.
+If the stem ends in -t or -d, add an extra e before -st and -t: du arbeitest, er arbeitet.
+"gern" after a verb means you like doing it: Sie kocht gern.`,
+`Ich wohne in Ismailia.|I live in Ismailia.|أسكن في الإسماعيلية.
+Du lernst Deutsch.|You are learning German.|أنت تتعلم الألمانية.
+Er arbeitet im Krankenhaus.|He works in the hospital.|هو يعمل في المستشفى.|The stem arbeit- ends in t, so: er arbeitet, with an extra e.|جذر arbeit- ينتهي بـ t، لذلك نضيف e: er arbeitet.
+Sie kocht gern.|She likes cooking.|هي تحب الطبخ.
+Wir spielen Fußball.|We are playing football.|نحن نلعب كرة القدم.
+Ihr macht eine Pause.|You (plural) are taking a break.|أنتم تأخذون استراحة.
+Sie wohnen in Berlin.|They live in Berlin.|هم يسكنون في برلين.
+Du arbeitest viel.|You work a lot.|أنت تعمل كثيراً.
+Ich lerne jeden Tag.|I study every day.|أتعلم كل يوم.
+Was machst du?|What are you doing?|ماذا تفعل؟
+Wo wohnen Sie?|Where do you live?|أين تسكن؟ (رسمي)
+Ich höre Musik.|I am listening to music.|أستمع إلى الموسيقى.
+Er kauft Brot.|He buys bread.|هو يشتري خبزاً.
+Sie trinkt Tee.|She drinks tea.|هي تشرب الشاي.
+Wir lernen zusammen.|We study together.|نتعلم معاً.`,
+{th:1,tbl:[['Pronoun','Ending','lernen'],['ich','-e','ich lerne'],['du','-st','du lernst'],['er / sie / es','-t','er lernt'],['wir','-en','wir lernen'],['ihr','-t','ihr lernt'],['sie / Sie','-en','sie lernen']],
+noteAr:`خذ المصدر (der Infinitiv) مثل lernen. احذف -en لتحصل على الجذر (der Stamm): lern-. ثم أضف النهاية المناسبة لكل ضمير.
+إذا انتهى الجذر بحرف t أو d فأضف e قبل -st و-t: du arbeitest، er arbeitet.
+كلمة gern بعد الفعل تعني أنك تحب هذا الفعل: Sie kocht gern.`}),
+P('a1-irregular','A1','core','Verbs that change their vowel',
+`Some very common verbs change their stem vowel, but only for du and er/sie/es. The other persons are regular. Learn the changed form with the verb.
+e becomes i or ie: sprechen, du sprichst, er spricht. essen, du isst, er isst. lesen, du liest. sehen, du siehst. nehmen, du nimmst. geben, du gibst.
+a becomes ä: fahren, du fährst, er fährt. schlafen, du schläfst.
+"wissen" (to know a fact) is its own irregular verb: ich weiß, du weißt, er weiß.`,
+`Er spricht gut Englisch.|He speaks English well.|هو يتكلم الإنجليزية جيداً.
+Du sprichst schnell.|You speak fast.|أنت تتكلم بسرعة.
+Ich esse einen Apfel.|I am eating an apple.|آكل تفاحة.
+Sie isst kein Fleisch.|She does not eat meat.|هي لا تأكل اللحم.
+Er fährt nach Berlin.|He is travelling to Berlin.|هو يسافر إلى برلين.|fahren: to go by vehicle. The a becomes ä for er.|fahren: الذهاب بوسيلة نقل. والحرف a يصبح ä مع er.
+Du fährst mit dem Bus.|You go by bus.|أنت تذهب بالحافلة.
+Sie liest ein Buch.|She is reading a book.|هي تقرأ كتاباً.
+Ich sehe den Arzt.|I see the doctor.|أرى الطبيب.
+Du siehst müde aus.|You look tired.|تبدو متعباً.|aussehen: to look (like). It is a separable verb: du siehst ... aus.|aussehen: يبدو. وهو فعل منفصل: du siehst ... aus.
+Er schläft lange.|He sleeps for a long time.|هو ينام طويلاً.
+Nimmst du den Bus?|Are you taking the bus?|هل تركب الحافلة؟
+Sie gibt mir das Rezept.|She gives me the prescription.|هي تعطيني الوصفة الطبية.
+Ich weiß es nicht.|I do not know.|لا أعرف.
+Weißt du, wo die Apotheke ist?|Do you know where the pharmacy is?|هل تعرف أين الصيدلية؟`,
+{th:1,tbl:[['','sprechen','fahren','essen'],['ich','spreche','fahre','esse'],['du','sprichst','fährst','isst'],['er / sie / es','spricht','fährt','isst'],['wir','sprechen','fahren','essen'],['ihr','sprecht','fahrt','esst'],['sie / Sie','sprechen','fahren','essen']],
+noteAr:`بعض الأفعال الشائعة جداً تغيّر حرف العلة في الجذر، لكن فقط مع du ومع er/sie/es. أما بقية الضمائر فتبقى منتظمة. تعلّم الصيغة المتغيرة مع الفعل.
+حرف e يصبح i أو ie: sprechen (du sprichst)، lesen (du liest)، sehen (du siehst)، nehmen (du nimmst)، geben (du gibst).
+حرف a يصبح ä: fahren (du fährst)، schlafen (du schläfst).
+الفعل wissen (يعرف معلومة) شاذ: ich weiß، du weißt، er weiß.`}),
+P('a1-gender1','A1','core','Nouns at home: learn them with der, die, das',
+`Always learn a noun together with its article. There is no safe way to guess the gender from the meaning, so learn "der Tisch", not "Tisch". All nouns are written with a capital letter. These are the first things in a home.`,
+`der Tisch|the table|الطاولة
+der Stuhl|the chair|الكرسي
+das Bett|the bed|السرير
+das Fenster|the window|النافذة
+die Tür|the door|الباب
+die Lampe|the lamp|المصباح
+das Zimmer|the room|الغرفة
+die Küche|the kitchen|المطبخ
+das Bad|the bathroom|الحمّام
+der Schlüssel|the key|المفتاح
+die Wohnung|the flat|الشقة
+das Haus|the house|البيت
+der Computer|the computer|الحاسوب
+das Handy|the mobile phone|الهاتف المحمول
+die Tasche|the bag|الحقيبة`,
+{noteAr:`تعلّم الاسم دائماً مع أداته. لا توجد طريقة مضمونة لتخمين الجنس من المعنى، لذلك احفظ «der Tisch» وليس «Tisch» فقط. وكل الأسماء تُكتب بحرف كبير. هذه أول الأشياء في البيت.`}),
+P('a1-gender2','A1','core','Gender from word endings',
+`Some endings give away the gender.
+-ung, -heit, -keit, -schaft, -ion: always die. (die Wohnung, die Gesundheit, die Freundschaft, die Information)
+-er for people: usually der (der Lehrer).
+-chen and -lein: always das (das Mädchen).
+-ment: das (das Medikament).
+Days, months and seasons: always der (der Montag, der Sommer).`,
+`die Wohnung|the flat|الشقة|-ung is always die.|النهاية -ung دائماً die.
+die Gesundheit|health|الصحة|-heit is always die.|النهاية -heit دائماً die.
+die Möglichkeit|the possibility|الإمكانية|-keit is always die.|النهاية -keit دائماً die.
+die Information|the information|المعلومة|-ion is always die.|النهاية -ion دائماً die.
+die Freundschaft|friendship|الصداقة|-schaft is always die.|النهاية -schaft دائماً die.
+der Lehrer|the teacher (male)|المعلم|-er for a male person: der.|النهاية -er لشخص مذكر: der.
+das Mädchen|the girl|الفتاة|-chen is always das, even for a girl.|النهاية -chen دائماً das حتى للفتاة.
+der Montag|Monday|يوم الاثنين|Days are always der.|أيام الأسبوع دائماً der.
+der Sommer|summer|الصيف|Seasons are always der.|الفصول دائماً der.
+das Medikament|the medicine|الدواء|-ment is das.|النهاية -ment هي das.`,
+{noteAr:`بعض النهايات تكشف الجنس.
+-ung و-heit و-keit و-schaft و-ion: دائماً die.
+-er لشخص مذكر: غالباً der.
+-chen و-lein: دائماً das.
+-ment: das.
+أيام الأسبوع والأشهر والفصول: دائماً der.`}),
+P('a1-plural','A1','core','The plural: die Mehrzahl',
+`The plural article is always die. The noun itself changes in one of five ways: add -e (Tag, Tage), add -er (Kind, Kinder), add -n or -en (Frau, Frauen), add -s (Auto, Autos), or no ending. Many also add an umlaut: Apfel, Äpfel. There is no reliable rule, so learn the plural together with the noun, as dictionaries show it.`,
+`der Tag, die Tage|the day, the days|اليوم، الأيام
+das Buch, die Bücher|the book, the books|الكتاب، الكتب|Umlaut and -er: u becomes ü.|حرف u يصبح ü مع النهاية -er.
+die Frau, die Frauen|the woman, the women|المرأة، النساء
+das Auto, die Autos|the car, the cars|السيارة، السيارات|Foreign words often take -s.|الكلمات الأجنبية تأخذ غالباً النهاية -s.
+der Lehrer, die Lehrer|the teacher, the teachers|المعلم، المعلمون|Words ending in -er often stay the same.|الكلمات المنتهية بـ -er لا تتغير غالباً.
+der Apfel, die Äpfel|the apple, the apples|التفاحة، التفاح
+die Stadt, die Städte|the city, the cities|المدينة، المدن
+der Mann, die Männer|the man, the men|الرجل، الرجال
+das Zimmer, die Zimmer|the room, the rooms|الغرفة، الغرف
+die Tasche, die Taschen|the bag, the bags|الحقيبة، الحقائب
+das Hotel, die Hotels|the hotel, the hotels|الفندق، الفنادق
+der Arzt, die Ärzte|the doctor, the doctors|الطبيب، الأطباء
+das Medikament, die Medikamente|the medicine, the medicines|الدواء، الأدوية
+die Wohnung, die Wohnungen|the flat, the flats|الشقة، الشقق|-ung always makes -ungen.|النهاية -ung تصبح دائماً -ungen.
+der Freund, die Freunde|the friend, the friends|الصديق، الأصدقاء
+die Mutter, die Mütter|the mother, the mothers|الأم، الأمهات
+der Bruder, die Brüder|the brother, the brothers|الأخ، الإخوة
+das Foto, die Fotos|the photo, the photos|الصورة، الصور
+der Patient, die Patienten|the patient, the patients|المريض، المرضى
+die Hand, die Hände|the hand, the hands|اليد، الأيدي`,
+{noteAr:`أداة الجمع هي دائماً die. أما الاسم نفسه فيتغيّر بإحدى خمس طرق: إضافة -e (Tag, Tage) أو -er (Kind, Kinder) أو -n/-en (Frau, Frauen) أو -s (Auto, Autos) أو بلا نهاية. وكثير منها يضيف نقطتي umlaut: Apfel, Äpfel. لا توجد قاعدة موثوقة، لذلك تعلّم الجمع مع الاسم كما يظهر في القاموس.`})
+];
+const REST=[
 {id:'a2a',lvl:'A2',trk:'core',t:'The past: Perfekt',note:'Everyday past = haben or sein (conjugated, position 2) + Partizip II at the very end. Verbs of movement or change of state use sein: ich bin gefahren. Most others use haben: ich habe gearbeitet.',items:[
 ['Gestern habe ich lange gearbeitet.','Yesterday I worked for a long time.'],['Am Wochenende bin ich nach Kairo gefahren.','At the weekend I went to Cairo.'],['Ich habe einen Termin gemacht.','I made an appointment.'],['Haben Sie schon gegessen?','Have you eaten yet?'],['Wir sind gestern ins Kino gegangen.','We went to the cinema yesterday.'],['Ich habe drei Jahre Deutsch gelernt.','I have studied German for three years.'],['Er hat mich gestern angerufen.','He called me yesterday.']]},
 {id:'a2b',lvl:'A2',trk:'core',t:'Modal verbs',note:'können (can), müssen (must), dürfen (may), sollen (should), wollen (want), möchten (would like). The modal is in position 2, the main verb is an infinitive at the end.',items:[
@@ -225,7 +460,9 @@ const UNITS=[
 ['Sehr geehrte Damen und Herren,','Dear Sir or Madam,'],['hiermit bewerbe ich mich auf die ausgeschriebene Stelle als Data Analyst.','I hereby apply for the advertised position as Data Analyst.'],['Anbei sende ich Ihnen meine Bewerbungsunterlagen.','Please find my application documents attached.'],['Über eine Einladung zu einem persönlichen Gespräch würde ich mich sehr freuen.','I would be very pleased about an invitation to a personal interview.'],['Für Rückfragen stehe ich Ihnen jederzeit gern zur Verfügung.','I am happy to answer any questions at any time.'],['Ich bitte um eine kurze Rückmeldung.','I ask for a brief reply.'],['Mit freundlichen Grüßen','Kind regards']]},
 {id:'b2h1',lvl:'B2',trk:'health',t:'Health IT and data in professional German',note:'Technical German is dense: long noun phrases and the passive. Break each sentence at its verb and its nouns to read it. Interoperabilität, Datenschutz and Routinedaten are core terms for hospital IT roles.',items:[
 ['Die Einführung der elektronischen Patientenakte erfordert eine sorgfältige Schulung des Personals.','Introducing the electronic patient record requires careful training of the staff.'],['Die Interoperabilität zwischen den Systemen ist eine zentrale Herausforderung.','Interoperability between the systems is a central challenge.'],['Die Auswertung der Routinedaten ermöglicht eine bessere Steuerung der Ressourcen.','Analysing routine data enables better control of resources.'],['Datenschutzrechtlich ist die Weitergabe nur mit Einwilligung zulässig.','Under data protection law, passing it on is only permitted with consent.'],['Die Qualitätssicherung stützt sich auf standardisierte Kennzahlen.','Quality assurance relies on standardised indicators.'],['Wir haben die Abläufe in der Notaufnahme analysiert und Engpässe identifiziert.','We analysed the processes in the emergency department and identified bottlenecks.']]}
-];
+]
+const ALL=[...FU,...A1U,...REST];
+const UNITS=ALL.filter(u=>u.items.every(i=>i[3]));const PENDING=ALL.filter(u=>!u.items.every(i=>i[3]));
 
 const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',flame:'<path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-8-2 2-2 3-3 3 0-3-1-6-4-8 0 4-4 6-4 12 0 4 3 8 7 8z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',turtle:'<path d="M3 15c0-5 4-8 9-8s9 3 9 8zM3 15h18M8 18v2M16 18v2"/>',play:'<path d="M7 4l13 8-13 8z"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6"/><path d="M20 4v14h-6"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>'};
 const ico=n=>`<svg class="ic" viewBox="0 0 24 24">${IC[n]}</svg>`;
@@ -276,7 +513,7 @@ return{words:out,score:T.length?(ok+close*.5)/T.length:0}}
 // pronunciation tips for German letter patterns
 function tipsFor(word){const w=word.toLowerCase().replace(/[.,!?:;"„“”]/g,'');const t=[];const add=(k,m)=>{if(t.length<2&&!t.some(x=>x[0]===k))t.push([k,m])};
 if(/sch/.test(w))add('sch','"sch" is like English "sh".');
-else if(/ch/.test(w)){const i=w.indexOf('ch');const p=w[i-1]||'';/[aou]/.test(p)?add('ch','After a, o, u: hard "ch" from the throat, like Arabic خ.'):add('ch','After i, e, ä, ö, ü, l, n, r: soft "ch", like the "h" in "huge".')}
+else if(/ch/.test(w)){const i=w.indexOf('ch');const p=w[i-1]||'';/[aou]/.test(p)?add('ch-hard','After a, o, u: hard "ch" from the throat, like Arabic خ.'):add('ch-soft','After i, e, ä, ö, ü, l, n, r: soft "ch", like the "h" in "huge".')}
 if(/chs/.test(w))add('x','"chs" sounds like "x".');
 if(/[äö]/.test(w)&&/ö/.test(w))add('ö','ö: say "eh" with lips rounded as for "oh".');
 if(/ü/.test(w))add('ü','ü: say "ee" with lips rounded as for "oo".');
@@ -323,6 +560,12 @@ else if(o.t){diff.push({s:'m',w:isW(o.t)?'___':o.t});if(!isW(o.t)){ex.push(o.t==
 else{diff.push({s:'e',w:o.h});ex.push(isW(o.h)?['Extra word','"'+o.h+'" is not in the sentence.']:['Extra punctuation','"'+o.h+'" is not needed here.'])}});
 return{ok:false,diff,ex}}
 
+const AR_TIP={'sch':'تُنطق «sch» مثل «ش».','ch-hard':'بعد a وo وu: صوت «ch» خشن من الحلق، قريب من «خ» العربية.','ch-soft':'بعد i وe وä وö وü وl وn وr: صوت «ch» خفيف، قريب من «ه» المهموسة مع رفع اللسان نحو سقف الفم.','x':'تُنطق «chs» مثل «كس».','ö':'انطق حرف الإمالة «e» مع تدوير الشفتين كما عند نطق «o».','ü':'انطق «ي» مع تدوير الشفتين كما عند نطق «و».','ä':'تُنطق مثل «e» في كلمة bed، أي فتحة مائلة إلى الكسرة.','ß':'صوت «سس» حاد، وحرف العلة قبله طويل.','sp':'في أول الكلمة تُنطق sp «شب» وst «شت».','ei':'تُنطق «ei» «آي» مثل eye.','ie':'تُنطق «ie» ياء ممدودة.','eu':'تُنطق «eu» و«äu» «أوي».','z':'تُنطق «z» «تس».','w':'تُنطق «w» مثل «v» الإنجليزية، أي «ڤ».','v':'غالباً تُنطق «v» «ف» في الكلمات الألمانية (Vater, viel).','j':'تُنطق «j» «ي».','pf':'«p» و«f» معاً بنفَس واحد. لا يوجد حرف p في العربية، فتدرّب ببطء.','qu':'تُنطق «qu» «كڤ».','ig':'النهاية -ig تُنطق «ich».','tsch':'تُنطق «tsch» «تش».','r':'يُنطق الراء الألماني من الحلق، وبعد حرف العلة يصبح خفيفاً جداً.','s':'تُنطق «s» قبل حرف العلة مثل «ز».','dbl':'الحرف المضاعف يعني أن حرف العلة قبله قصير.'};
+const AR_EX={'Capital letter':'كل الأسماء في الألمانية تبدأ بحرف كبير.','No capital':'هذه الكلمة ليست اسماً، فتُكتب بحرف صغير (إلا في بداية الجملة).','Capital letters':'تحقق من الحروف الكبيرة.','Umlaut or ß':'الحروف ä وö وü وß حروف حقيقية، وغياب النقطتين قد يغيّر المعنى. على الهاتف اضغط مطولاً على الحرف.','ae/oe/ue/ss':'هذه طريقة بديلة عند الضرورة. الكتابة العادية تستخدم ä وö وü وß.','ei or ie':'تُنطق ei «آي» وie «ي». هذا من أكثر أخطاء الإملاء شيوعاً.','Double letter':'بعد حرف العلة القصير يُضاعَف الحرف الساكن غالباً (kommen, Sonne).','Spelling':'راجع حروف الكلمة حرفاً حرفاً.','Different word':'كلمة مختلفة عن المطلوبة.','Word order':'الكلمات صحيحة لكن ترتيبها خاطئ. في الجملة الخبرية يأتي الفعل المصرَّف في الموضع الثاني.','Comma':'تُوضع الفاصلة قبل الجملة الفرعية (weil, dass, ob, obwohl, damit).','End of sentence':'أنهِ الجملة بعلامة الترقيم المناسبة.','Missing word':'كلمة ناقصة.','Extra word':'كلمة زائدة.','Punctuation':'علامة ترقيم.','Extra punctuation':'علامة ترقيم زائدة.'};
+const AR_GLOSS={TYPOS:'إملاء: الكلمة غير موجودة في القاموس.',CASING:'الحروف الكبيرة: الأسماء وبداية الجملة تُكتب بحرف كبير.',GRAMMAR:'قواعد: تحقق من النهايات والأداة وصيغة الفعل.',PUNCTUATION:'علامات الترقيم.',TYPOGRAPHY:'تنسيق: مسافات أو علامات اقتباس.',CONFUSED_WORDS:'كلمتان يسهل الخلط بينهما.',COMPOUNDING:'الكلمات المركبة تُكتب متصلة في الألمانية.',STYLE:'اقتراح أسلوبي وليس خطأ.',REDUNDANCY:'حشو في الصياغة.',SEMANTICS:'المعنى: الكلمات لا تتناسب مع بعضها.',MISC:'اقتراح آخر.'};
+const arH=t=>esc(t).replace(/([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9\s,.\-\/'+:]*[A-Za-zÄÖÜäöüß0-9])/g,'<bdi dir="ltr">$1</bdi>');
+const arLine=t=>t?`<div class="ar" dir="rtl" lang="ar">${arH(t)}</div>`:'';
+
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const NOUNS=new Set();UNITS.forEach(u=>u.items.forEach(it=>it[0].split(/,\s*/).forEach(p=>{const m=p.match(/^(der|die|das)\s+(\p{Lu}[\p{L}-]+)/u);if(m)NOUNS.add(m[2])})));
 let L=null,rec=null,route='home',trk='core';
@@ -352,8 +595,7 @@ if(trk==='core'&&levelProg('F').d<levelProg('F').t)h+=`<div class="card" style="
 if(trk==='health')h+=`<div class="card" style="margin-bottom:6px"><b>Health track.</b> Vocabulary and sentences you will meet in a German hospital or at a health-IT employer. It starts at A1 and runs alongside the core path. Foundations is not part of this track, do it in Core first.</div>`;
 const cur=nextTarget().u.id;
 LEVELS.forEach(l=>{const us=UNITS.filter(u=>u.lvl===l.id&&u.trk===trk);if(!us.length)return;const p=levelProg(l.id,trk);h+=`<div class="lvhead"><b>${l.id==='F'?'Foundations':l.id}</b><span class="mut sm">${esc(l.sub)}</span></div><div class="bar"><i style="width:${p.t?p.d/p.t*100:0}%"></i></div><div class="sm mut">${p.d} of ${p.t} sentences</div><div class="path">${us.map((u,k)=>{const d=unitDone(u.id),n=u.items.length;return`<button class="node ${d===n?'done':''} ${u.id===cur?'cur':''}" data-u="${u.id}" style="animation-delay:${k*60}ms">${ringSVG(d/n,52,6,'url(#g)',d===n?'✓':d,'')}<div><div class="t">${esc(u.t)}</div><div class="s">${n} sentences${u.trk==='health'?' · health':''}</div></div>${d<n?`<span class="skipb" data-k="${u.id}">I know this</span>`:''}</button>`}).join('')}</div>`});
-if(trk==='core')h+=`<div class="card" style="margin-top:22px"><b>Still being built.</b> <span class="mut">Every level above has real units, but A2, B1 and B2 are focused first sets, not a complete course. More units are added over time. Nothing is padded.</span></div>`;
-else h+=`<div class="card" style="margin-top:22px"><b>Still being built.</b> <span class="mut">A1 to B2 each have two or one health sets. Clinical sets will grow with real hospital and health-IT vocabulary.</span></div>`;
+const pend=PENDING.filter(u=>u.trk===trk).length;h+=`<div class="card" style="margin-top:22px"><b>Still being built.</b> <span class="mut">Only units that are checked and have Arabic explanations are shown. ${trk==='core'?'A1 is being built first, grammar point by grammar point, then A2, B1 and B2.':'The health track starts at A1 and grows with the core path.'} ${pend} more units are in preparation and are not shown yet.</span></div><div class="card ar" style="margin-top:10px">لا تظهر هنا إلا الوحدات التي روجعت وفيها شرح بالعربية. يجري بناء A1 أولاً، ثم A2 وB1 وB2.</div>`;
 return h}
 // ---------- LOOP ----------
 function startItem(u,i,queue){const un=unitById(u);S.cur={u,i};save();L={u,i,q:queue||null,steps:{read:false,listen:false,speak:false,write:false},spk:null,mistakes:0,done:false,slow:false};go('loop')}
@@ -364,14 +606,15 @@ return`<div class="prog">${u.items.map((_,k)=>`<i class="${k<L.i||itemState(L.u,
 <div class="row sm mut" style="margin-bottom:8px"><span>${esc(u.lvl==='F'?'Foundations':u.lvl)} · ${esc(u.t)}</span><span class="sp"></span><span>${L.i+1}/${n}</span></div>
 <div class="card" id="loopc"><div class="steps" id="steps"><span data-s="read">Read</span><span data-s="listen">Listen</span><span data-s="speak">Speak</span><span data-s="write">Write</span></div>
 <div class="sent ${S.set.dict?'hide':''}" id="sent">${sentenceHTML(it)}</div>
-${S.set.en?`<p class="en" id="en">${esc(it[1])}</p>`:''}
+${S.set.en?`<p class="en" id="en">${esc(it[1])}</p>${arLine(it[3])}`:''}
 <div class="row sm" style="margin-top:6px"><button class="chip" id="t-en">${S.set.en?'Hide':'Show'} English</button><button class="chip" id="t-dict">${S.set.dict?'Show sentence':'Dictation: hide sentence'}</button><button class="chip" id="t-rule">Rule</button></div>
-<div id="rule" hidden class="hint"><span>${ico("book")}</span><span>${esc(u.note)}</span></div>
-${it[2]?`<div class="hint"><span>${ico("bulb")}</span><span>${esc(it[2])}</span></div>`:''}
+<div id="rule" ${L.i===0?'':'hidden'} class="lesson">${lessonHTML(u)}</div>
+${it[2]||it[4]?`<div class="hint"><span>${ico("bulb")}</span><span>${esc(it[2]||'')}${arLine(it[4])}</span></div>`:''}
 <div class="sec"><div class="lab"><em>2</em>Listen</div><div class="row"><button class="play" id="p1"><span class="eq"><i></i><i></i><i></i><i></i></span>Normal</button><button class="play" id="p2"><span class="eq"><i></i><i></i><i></i><i></i></span>${ico("turtle")} Slow</button></div>${ds}</div>
 <div class="sec"><div class="lab"><em>3</em>Speak</div><div class="row"><button class="mic" id="mic" aria-label="Record">${ico("mic")}</button><div class="mut sm" id="micmsg">${SR?'Tap the microphone, say the sentence, and stop. Allow the microphone when the browser asks.':'This browser cannot transcribe speech, so the app cannot judge your pronunciation here. Use Chrome on Android or Safari on iPhone.'}</div></div><div id="spk"></div></div>
 <div class="sec"><div class="lab"><em>4</em>Write</div><textarea class="in" id="in" lang="de" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${S.set.dict?'Write what you heard':'Type the sentence in German'}"></textarea><div class="row" style="margin-top:10px"><button class="btn good" id="chk">Check my writing</button><button class="btn ghost sm" id="umk">ä</button><button class="btn ghost sm" id="umk2">ö</button><button class="btn ghost sm" id="umk3">ü</button><button class="btn ghost sm" id="umk4">ß</button></div><div id="wr"></div></div></div>
 <div class="next row"><button class="btn ghost" id="skip">Skip</button><button class="btn block" id="nxt" style="flex:1">${L.i+1<n?'Next sentence':'Finish unit'} →</button></div>`}
+function lessonHTML(u){const ps=String(u.note).split('\n').map(p=>`<p>${esc(p)}</p>`).join('')+(u.noteAr?String(u.noteAr).split('\n').map(p=>`<p class="ar" dir="rtl" lang="ar">${arH(p)}</p>`).join(''):'');const tb=u.tbl?`<table class="tb">${u.tbl.map((r,k)=>`<tr>${r.map(c=>k===0&&u.th?`<th>${esc(c)}</th>`:`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:'';return`<div class="lt">${ico("book")} Lesson: ${esc(u.t)}</div>${ps}${tb}`}
 function stepMark(s){L.steps[s]=true;const e=$(`#steps [data-s=${s}]`);if(e)e.classList.add('d')}
 function wireLoop(){if(!L)return;const u=unitById(L.u),it=u.items[L.i];stepMark('read');
 $$('#sent button').forEach(b=>b.onclick=()=>{if($('#sent').classList.contains('hide')){$('#sent').classList.remove('hide');return}sfx.tap();b.classList.add('say');say(b.dataset.w.replace(/[.,!?:;]/g,''),.9,null,()=>b.classList.remove('say'))});
@@ -397,14 +640,14 @@ function showSpeech(it,c,heard){const pct=Math.round(c.score*100);const col=pct>
 const bad=c.words.filter(w=>w.s==='bad'||w.s==='close'||w.s==='miss');const tips=[];bad.forEach(w=>{tipsFor(w.w).slice(0,1).forEach(t=>{if(!tips.some(x=>x.k===t[0]))tips.push({k:t[0],w:w.w,m:t[1]})})});
 $('#spk').innerHTML=`<div class="score">${ringSVG(c.score,86,9,col,pct+'%','match')}<div><b>${pct>=90?'Very clear.':pct>=70?'Good, a few words to fix.':pct>=40?'Getting there. Listen again and repeat.':'Not recognised well. Listen, then try again.'}</b><div class="mut sm">I heard: "${esc(heard)}"</div></div></div>
 <div class="words">${c.words.map((w,k)=>`<div class="w ${w.s==='ok'?'ok':w.s==='close'?'close':w.s==='bad'?'bad':w.s==='miss'?'miss':'ext'}" style="animation-delay:${k*60}ms">${esc(w.w)}${w.h&&w.s!=='ok'?`<small>heard: ${esc(w.h)}</small>`:w.s==='miss'?'<small>not heard</small>':''}</div>`).join('')}</div>
-${tips.length?`<div class="tips">${tips.slice(0,3).map(t=>`<div class="tip"><b>${esc(t.w)}</b>: ${esc(t.m)}</div>`).join('')}</div>`:''}
+${tips.length?`<div class="tips">${tips.slice(0,3).map(t=>`<div class="tip"><b>${esc(t.w)}</b>: ${esc(t.m)}${arLine(AR_TIP[t.k])}</div>`).join('')}</div>`:''}
 <div class="note">Green: matched. Amber: close. Red: different word heard. Dashed: not heard. The browser's recogniser tends to guess the most likely German word, so it can be generous and it cannot judge fine accent. Treat the score as a guide, and use the slow playback to compare.</div>`;
 L.spk=Math.max(L.spk||0,c.score);animRings($('#spk'));$$('#spk .w').forEach(w=>w.onclick=()=>{if(w.classList.contains('ext'))return;say(w.firstChild.textContent,.7)});
 if(c.score>=.7){stepMark('speak');sfx.good();buzz([20,40,20])}else{sfx.bad();buzz(40)}$('#micmsg').textContent='Tap the microphone to try again.'}
 async function checkWrite(it){const ta=$('#in'),v=ta.value.trim();if(!v)return;const r=compareWrite(it[0],v),box=$('#wr'),card=$('#loopc');
 if(r.ok){stepMark('write');box.innerHTML=`<div class="diff">${r.diff.map(d=>`<span class="ok">${esc(d.w)}</span>`).join(' ')}</div><div class="ex" style="background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.4)"><b style="color:#8bf0c1">Perfect.</b> Every word, capital letter and mark is right.</div>`;card.classList.add('glow');setTimeout(()=>card.classList.remove('glow'),1000);complete();return}
 L.mistakes++;sfx.bad();buzz([30,30,30]);ta.classList.remove('shake');void ta.offsetWidth;ta.classList.add('shake');
-box.innerHTML=`<div class="diff">${r.diff.map(d=>`<span class="${d.s}">${esc(d.w)}</span>`).join(' ')}</div><div class="exp">${r.ex.slice(0,6).map(e=>`<div class="ex"><b>${esc(e[0])}.</b> ${esc(e[1])}</div>`).join('')}</div><div class="note">Correct sentence: <b>${esc(it[0])}</b>. Fix it and check again.</div>`}
+box.innerHTML=`<div class="diff">${r.diff.map(d=>`<span class="${d.s}">${esc(d.w)}</span>`).join(' ')}</div><div class="exp">${r.ex.slice(0,6).map(e=>`<div class="ex"><b>${esc(e[0])}.</b> ${esc(e[1])}${arLine(AR_EX[e[0]])}</div>`).join('')}</div><div class="note">Correct sentence: <b>${esc(it[0])}</b>. Fix it and check again.</div>`}
 function complete(){if(L.done)return;L.done=true;const k=iid(L.u,L.i),st=itemState(L.u,L.i);st.m=Math.min(3,st.m+1);st.n++;st.spk=Math.max(st.spk||0,L.spk||0);st.wr=1;st.t=Date.now();S.items[k]=st;let xp=10+(L.spk>=.8?5:0)+(L.mistakes===0?5:0);S.xp+=xp;bump();save();sfx.good();buzz([30,50,30,50,60]);confetti(L.mistakes?50:100);toast('+'+xp+' XP'+(L.mistakes===0?' · first try':''));const x=$('.chip span:last-child');$$('header .chip')[1].lastElementChild.textContent=S.xp;$$('header .chip')[0].lastElementChild.textContent=curStreak()}
 function advance(skipped){stopAll();const u=unitById(L.u);if(!L.done&&skipped!==true&&false){}
 if(!L.done){const k=iid(L.u,L.i);const st=itemState(L.u,L.i);st.n++;S.items[k]=st;save()}
@@ -424,7 +667,7 @@ async function ltCheck(text){const ac=new AbortController();const to=setTimeout(
 function renderMatches(text,ms,src){const mk=ms.map(m=>({s:m.offset??m.s,l:m.length??m.l,msg:m.message||m.m,cat:m.rule?.category?.id||'MISC',rep:(m.replacements||[]).slice(0,3).map(x=>x.value).concat(m.fix?[m.fix]:[]).slice(0,3),short:m.shortMessage})).sort((a,b)=>a.s-b.s);
 let h='',p=0;mk.forEach((m,k)=>{if(m.s<p)return;h+=esc(text.slice(p,m.s))+`<span class="e" data-k="${k}">${esc(text.slice(m.s,m.s+m.l)||'\u00a0\u2423')}</span>`;p=m.s+m.l});h+=esc(text.slice(p));
 if(!mk.length)return`<div class="ex" style="margin-top:14px;background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.4)"><b style="color:#8bf0c1">No mistakes found.</b> ${src==='lt'?'The grammar checker found nothing to correct. It can miss errors, so read it once more.':''}</div>`;
-return`<div class="diff" style="margin-top:14px;white-space:pre-wrap;font-weight:500">${h}</div><div class="exp">${mk.map((m,k)=>`<div class="ex lt"><b>${esc(text.slice(m.s,m.s+m.l)||'(end of text)')}</b>: ${esc(m.msg)}<div class="mut sm">${esc(GLOSS[m.cat]||GLOSS.MISC)}</div>${m.rep.map(r=>`<button class="fix" data-s="${m.s}" data-l="${m.l}" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div>`).join('')}</div>`}
+return`<div class="diff" style="margin-top:14px;white-space:pre-wrap;font-weight:500">${h}</div><div class="exp">${mk.map((m,k)=>`<div class="ex lt"><b>${esc(text.slice(m.s,m.s+m.l)||'(end of text)')}</b>: ${esc(m.msg)}<div class="mut sm">${esc(GLOSS[m.cat]||GLOSS.MISC)}${arLine(AR_GLOSS[m.cat]||AR_GLOSS.MISC)}</div>${m.rep.map(r=>`<button class="fix" data-s="${m.s}" data-l="${m.l}" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div>`).join('')}</div>`}
 async function runFree(ta,out,after){const text=ta.value;if(!text.trim())return;out.innerHTML='<div class="note">Checking...</div>';let html;try{const ms=await ltCheck(text);const loc=localCheck(text).filter(x=>!ms.some(m=>m.offset<=x.s&&m.offset+m.length>=x.s));html=renderMatches(text,ms.concat(loc),'lt')}catch(e){html=`<div class="banner">The online grammar checker is not reachable right now (${esc(e.message||'offline')}). Showing only the basic offline checks: capital letters, final punctuation, and nouns this app knows. Grammar is not checked.</div>`+renderMatches(text,localCheck(text),'local')}
 out.innerHTML=html;$$('.fix',out).forEach(b=>b.onclick=()=>{ta.value=text.slice(0,+b.dataset.s)+b.dataset.r+text.slice(+b.dataset.s+ +b.dataset.l);sfx.tap();runFree(ta,out,after)});after&&after(html)}
 function wire(){if(route==='loop')wireLoop();if(route==='home'){$('#cont').onclick=()=>{const t=nextTarget();startItem(t.u.id,t.i)};const rv=$('#rev');if(rv)rv.onclick=()=>{const q=Object.entries(S.items).filter(([k,v])=>v.n>0&&v.m===0).map(([k])=>k.split(':')).map(a=>[a[0],+a[1]]);const f=q.shift();startItem(f[0],f[1],q)}}
@@ -432,7 +675,7 @@ if(route==='path'){$$('.seg button').forEach(b=>b.onclick=()=>{trk=b.dataset.t;r
 if(route==='free'){const ta=$('#fin'),out=$('#fout');$('#fchk').onclick=()=>runFree(ta,out);[['#fu1','ä'],['#fu2','ö'],['#fu3','ü'],['#fu4','ß']].forEach(([s,c])=>$(s).onclick=()=>{ta.setRangeText(c,ta.selectionStart,ta.selectionEnd,'end');ta.focus()})}}
 function infoModal(){const tot=UNITS.reduce((a,u)=>a+u.items.length,0);const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card"><h1>About Deutsch-Weg</h1><p class="mut">A personal German trainer, built for one learner, from zero to B2. One loop for every sentence: read, listen, speak, write.</p>
 <h2>What it can and cannot judge</h2><ul class="pl sm"><li><b>Speaking:</b> uses your browser's speech recognition. It shows which words it understood. It cannot judge accent precisely and may be generous, because it guesses likely German words.</li><li><b>Playback:</b> uses your phone's German voice. Quality depends on the voice installed.</li><li><b>Writing:</b> your sentence is compared with the target here, on your device. Free writing is checked by LanguageTool online. If it is unreachable you get only basic offline checks.</li><li><b>Progress</b> is stored in this browser only. Clearing site data erases it.</li></ul>
-<h2>Content</h2><p class="sm mut">${tot} sentences in ${UNITS.length} units, written for this app. A1 to B2 are first sets and still growing. If you spot an error, tell me and it gets fixed.</p>
+<h2>Content</h2><p class="sm mut">${tot} sentences in ${UNITS.length} units are ready, written for this app. Only units with checked German and Arabic are shown. More units (A1 first, then A2, B1, B2) are being added. If you spot an error, tell me and it gets fixed.</p>
 <h2>Settings</h2><div class="row"><button class="chip" id="s-snd">Sound: ${S.set.snd?'on':'off'}</button><button class="chip" id="s-goal">Daily goal: ${S.set.goal} rounds</button></div>
 <div class="row" style="margin-top:16px"><button class="btn" id="m-c">Close</button><button class="btn ghost sm" id="m-r">Reset progress</button></div></div>`;document.body.appendChild(m);
 $('#m-c',m).onclick=()=>{m.remove();render()};$('#s-snd',m).onclick=e=>{S.set.snd=!S.set.snd;save();e.target.textContent='Sound: '+(S.set.snd?'on':'off');sfx.tap()};$('#s-goal',m).onclick=e=>{S.set.goal=S.set.goal>=20?3:S.set.goal===3?5:S.set.goal===5?10:20;save();e.target.textContent='Daily goal: '+S.set.goal+' rounds'};

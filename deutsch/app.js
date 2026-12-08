@@ -229,7 +229,7 @@ return `<div class="pwrap">
  <div class="pgloss"><span class="par" dir="rtl" lang="ar">${arH(it[3]||'')}</span><span class="pen" id="en">${esc(it[1]||'')}</span></div>
  <div class="phint">اضغط أي كلمة لتسمعها · Tap a word to hear it</div>
 </div>
-<div class="prow"><button class="linkbtn" id="p2">${ico("turtle")} بطيء · Slow</button><button class="linkbtn" id="more">⋯ المزيد · More</button></div>
+<div class="prow"><button class="linkbtn" id="more">${ico("book")} القاعدة · The rule</button><button class="linkbtn" id="p2">${ico("turtle")} بطيء · Slow</button></div>
 </div>
 <div id="micmsg" class="sm mut"></div>
 <div id="spk"></div>
@@ -264,7 +264,7 @@ const p2=$('#p2');if(p2)p2.onclick=()=>{say(it[0],.55,null,()=>stepMark('listen'
 const rev=$('#reveal');if(rev)rev.onclick=()=>{const sn=$('#sent');if(!sn)return;if(sn.classList.contains('blurred')){sn.classList.remove('blurred');rev.textContent='أخفِ · Hide';L.revealed=true}else{sn.classList.add('blurred');rev.textContent='أظهر · Show'}};
 const wcl=$('#wclose');if(wcl)wcl.onclick=()=>{const w=$('#writeWrap');if(!w)return;w.hidden=true;const sn=$('#sent');if(sn)sn.classList.remove('blurred')};
 $('#wshow').onclick=()=>{const w=$('#writeWrap');if(w){const mp=$('#morePanel');if(mp)mp.hidden=true;if(more)more.classList.remove('on');w.hidden=false;const sn=$('#sent');if(sn)sn.classList.add('blurred');const rv2=$('#reveal');if(rv2)rv2.textContent='أظهر · Show';w.scrollIntoView({block:'start'});const i=$('#in');if(i)setTimeout(()=>i.focus(),150)}};
-const more=$('#more');if(more)more.onclick=()=>{const p=$('#morePanel');p.hidden=!p.hidden;if(!p.hidden){more.classList.add('on');const y=p.getBoundingClientRect().bottom;if(y>innerHeight-160)p.scrollIntoView({block:'start'})}else more.classList.remove('on')};
+const more=$('#more');if(more)more.onclick=()=>{const p=$('#morePanel');p.hidden=!p.hidden;if(!p.hidden){more.classList.add('on');p.scrollIntoView({block:'start'});fitRuleSoon()}else{more.classList.remove('on');p.style.maxHeight='';p.style.overflowY=''}};
 $('#t-en').onclick=()=>{S.set.en=!S.set.en;save();render();wireLoop()};
 $('#mic').onclick=()=>recordAttempt(it);
 const ta=$('#in');[['#umk','ä'],['#umk2','ö'],['#umk3','ü'],['#umk4','ß']].forEach(([s,c])=>{const el=$(s);if(el)el.onclick=()=>{const a=ta.selectionStart;ta.setRangeText(c,a,ta.selectionEnd,'end');ta.focus()}});
@@ -289,12 +289,24 @@ function fitSpk(){const s=$('#spk');if(!s)return;const pb=document.querySelector
   if(window.ResizeObserver){try{new ResizeObserver(()=>{clearTimeout(window.__fitS);window.__fitS=setTimeout(fitSpk,120)}).observe(document.body)}catch(e){}}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitSpk()).catch(()=>{})}}
 function fitSpkSoon(){fitSpk();setTimeout(fitSpk,350);setTimeout(fitSpk,900)}
+function fitRule(){const p=$('#morePanel');if(!p||p.hidden)return;const pb=document.querySelector('.pbottom');
+ p.style.maxHeight='';p.style.overflowY='visible';
+ const lim=(pb?pb.getBoundingClientRect().top:innerHeight-200)-10;
+ const nat=p.scrollHeight;
+ let h=Math.max(120,lim-p.getBoundingClientRect().top);
+ for(let i=0;i<3;i++){p.style.maxHeight=h+'px';const t=p.getBoundingClientRect().top;const nh=Math.max(120,lim-t);if(Math.abs(nh-h)<1){h=nh;break}h=nh}
+ h=Math.min(nat,h);
+ p.style.maxHeight=h+'px';p.style.overflowY=nat>h?'auto':'visible';p.style.overscrollBehavior='contain';p.style.scrollbarWidth='thin';p.style.scrollTop=0;
+ const r=p.getBoundingClientRect();
+ if(r.bottom>lim){const pageMax=Math.max(0,document.documentElement.scrollHeight-innerHeight);const need=Math.min(r.bottom-lim,pageMax);if(need>1)window.scrollBy(0,need)}
+}
+function fitRuleSoon(){fitRule();setTimeout(fitRule,350);setTimeout(fitRule,900)}
 const legendSeen={};
 function legendNote(){const seen=legendSeen[L.u];legendSeen[L.u]=1;
  if(seen)return bi('Green matched, amber close, red different, dashed not heard.','أخضر مطابق، أصفر قريب، أحمر مختلف، متقطع لم يُسمع.');
  return bi('Green: matched. Amber: close. Red: different word heard. Dashed: not heard. The browser\'s recogniser tends to guess the most likely German word, so it can be generous and it cannot judge fine accent. Treat the score as a guide, and use the slow playback to compare.','أخضر: مطابق. أصفر: قريب. أحمر: سُمعت كلمة مختلفة. متقطع: لم تُسمع. يميل المتصفح إلى تخمين أقرب كلمة ألمانية، لذلك قد يكون متساهلًا ولا يستطيع الحكم على اللكنة الدقيقة. اعتبر النتيجة دليلًا فقط، واستخدم التشغيل البطيء للمقارنة.')}
 let silentKey=null,silentN=0;
-addEventListener('resize',()=>{clearTimeout(window.__fitT);window.__fitT=setTimeout(fitSpk,120)});
+addEventListener('resize',()=>{clearTimeout(window.__fitT);window.__fitT=setTimeout(()=>{fitSpk();fitRule()},120)});
 function micNote(kind){const m=$('#micmsg');if(!m)return;const T={
  denied:['Microphone is blocked for this site. Tap the lock icon next to the address, choose Permissions, allow the microphone, then tap Record again.','الميكروفون محظور لهذا الموقع. اضغط رمز القفل بجانب العنوان، اختر «الأذونات»، اسمح بالميكروفون، ثم اضغط سجّل مرة أخرى.'],
  nomedia:['This browser cannot record audio. Open the link in Chrome.','هذا المتصفح لا يستطيع التسجيل. افتح الرابط في كروم.'],

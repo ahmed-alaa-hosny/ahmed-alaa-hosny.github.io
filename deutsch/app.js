@@ -391,6 +391,18 @@ function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='play';L.qa={};L.qright=0;
    return `<div class="dq"><div class="dqt">${qi+1}. ${esc(q.q)}<span class="dqe">${esc(q.en)}</span></div><div class="dopts">${opts}</div></div>`}).join('');
   return `<div class="pwrap">${head}<div class="pcenter"><div class="pcard dcard"><div class="lhead">${bi(d.qs.length===3?'3 questions':'Two questions',d.qs.length===3?'٣ أسئلة':'سؤالان')}<span class="dhh">${bi('Answer before you read the text','أجب قبل أن تقرأ النص')}</span></div><div class="dqwrap">${qs}</div></div></div>
 <div class="pbottom"><button class="bigbtn bnext" id="dtx" ${done?'':'style="opacity:.45"'}><span class="bl"><b>أظهر النص</b><i>Show the transcript</i></span><span>→</span></button></div></div>`}
+ if(L.dp==='prod'){const pk=L.pk||0,tn=d.turns[pk];
+  const h2=`<div class="pmeta"><div class="pmrow"><span class="punit">${esc(u.t)}</span><span class="rvt">${bi('Say it','قولها')}</span><span class="pnum">${pk+1} / ${d.turns.length}</span></div><div class="pbar"><i style="width:${Math.round(pk/d.turns.length*100)}%"></i></div></div>`;
+  return `<div class="pwrap">${h2}<div class="pcenter"><div class="pcard dcard">
+   <div class="lhead">${ico('hp')} ${bi('Listen, then say it','استمع وبعدين قولها')}<span class="dhh">${bi('No text until you try','من غير نص لحد ما تحاول')}</span></div>
+   <button class="bigbtn bplay" id="pplay" style="margin-top:14px"><span>${ico('play')}</span><span class="bl"><b>استمع</b><i>Play</i></span></button>
+   <textarea id="ptxt" dir="ltr" style="margin-top:14px;width:100%;min-height:76px;border-radius:14px;padding:12px;background:rgba(255,255,255,.06);color:inherit;border:1px solid rgba(255,255,255,.16);font-size:16px;font-family:inherit" placeholder="${bi('Type it here if you want','اكتبها هنا لو عايز')}">${esc(L.ptxt||'')}</textarea>
+   ${L.pshow?`<div class="dwrap dar" style="margin-top:14px"><div class="dtx" style="font-size:17px;line-height:1.65">${esc(tn[1])}<span class="dtar" dir="rtl" lang="ar">${arH(tn[3])}</span></div></div>`:`<div style="margin-top:14px;text-align:center"><button class="glchip" id="pshow">${ico('bulb')} ${bi('Show the line','أظهر السطر')}</button></div>`}
+  </div></div>
+  <div class="pbottom" style="display:grid;gap:9px">
+   <button class="btn good block" id="pok" style="display:block">${bi('Got it','عرفتها')}</button>
+   <button class="btn ghost block" id="pagain" style="display:block;padding:12px 14px">${bi('Again','تاني')}</button>
+  </div></div>`}
  const lines=d.turns.map((t,k)=>`<button class="dline" data-k="${k}"><span class="dspk ${t[0]==='B'?'b':''}">${t[0]}</span><span class="dtx">${esc(t[1])}<span class="dtar" dir="rtl" lang="ar">${arH(t[3])}</span></span></button>`).join('');
  return `<div class="pwrap dtxwrap">${head}
 <div class="pcenter"><div class="pcard dcard">
@@ -405,6 +417,7 @@ function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='play';L.qa={};L.qright=0;
   ${d.street.map(s=>`<div class="dstreet"><div class="dst">${esc(s[0])}</div><div class="dss">${esc(s[1])}</div><div class="dga" dir="rtl" lang="ar">${arH(s[2])}</div></div>`).join('')}
  </div>
 </div></div>
+<div style="margin:0 0 10px"><button class="btn ghost block" id="dprod" style="display:block;padding:13px 14px">${bi('Say it without the text','قولها من غير النص')}<small style="display:block;font-weight:500;opacity:.85">${bi('Hear a line, say or write it, then check','استمع لسطر، قولها أو اكتبها، وبعدين شوف')}</small></button></div>
 <div class="dacts"><button class="bigbtn bplay" id="p1"><span>${ico('play')}</span><span class="bl"><b>استمع للكل</b><i>Play all</i></span></button>
 <button class="bigbtn bnext" id="dfin"><span class="bl"><b>أنهِ الحوار</b><i>Finish</i></span><span>→</span></button></div>
 </div></div>`}
@@ -416,6 +429,12 @@ function wireDlg(){if(!L)return;const u=unitById(L.u),d=u.dlg;
  const dtx=$('#dtx');if(dtx)dtx.onclick=()=>{if(Object.keys(L.qa).length<d.qs.length)return;L.dp='txt';sfx.tap();render()};
  $$('.dline').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;$$('.dline').forEach(x=>x.classList.remove('on'));b.classList.add('on');L.rep=(L.rep||0)+1;sfx.tap();dlgPlay(d,k,1)});
  const g=$('#dgl');if(g)g.onclick=()=>{L.dgl=!L.dgl;const w=$('#dwrap');if(w)w.classList.toggle('dar',L.dgl);g.classList.toggle('on',L.dgl);sfx.tap()};
+ const dp=$('#dprod');if(dp)dp.onclick=()=>{dlgStop();L.dp='prod';L.pk=0;L.ptxt='';L.pshow=false;sfx.tap();render()};
+ const pp=$('#pplay');if(pp)pp.onclick=()=>{sfx.tap();dlgPlay(d,L.pk||0,1)};
+ const ptx=$('#ptxt');if(ptx)ptx.oninput=()=>{L.ptxt=ptx.value};
+ const psh=$('#pshow');if(psh)psh.onclick=()=>{L.pshow=true;sfx.tap();render()};
+ const pok=$('#pok');if(pok)pok.onclick=()=>{const pk=L.pk||0;sfx.good();if(pk+1>=d.turns.length){L.dp='txt';L.pk=0;L.pshow=false;L.ptxt='';toast('خلصت · Done');render()}else{L.pk=pk+1;L.pshow=false;L.ptxt='';render()}};
+ const pag=$('#pagain');if(pag)pag.onclick=()=>{sfx.tap();dlgPlay(d,L.pk||0,1)};
  const fin=$('#dfin');if(fin)fin.onclick=dlgFinish}
 function dlgFinish(){const u=unitById(L.u),d=u.dlg,k=iid(L.u,L.i),st=itemState(L.u,L.i);
  st.m=Math.min(3,(st.m||0)+1);st.n=(st.n||0)+1;st.lis=1;st.wr=(L.qright>=d.qs.length)?1:0;st.t=Date.now();S.items[k]=st;

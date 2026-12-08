@@ -273,7 +273,7 @@ $('#nxt').onclick=advance;$('#skip').onclick=()=>advance(true);
 setTimeout(()=>{if(canSpeak&&!deVoice()&&!bundleReady())speechNote('voice')},1500)}
 function rateSelf(en,ar){const s=$('#spk');if(!s)return;
  s.innerHTML=(en?`<div class="banner">${bi(en,ar)}</div>`:'')+`<div class="row" style="margin-top:8px"><button class="btn good sm" data-r="1">${bi('Sounded right','بدا صحيحًا')}</button><button class="btn ghost sm" data-r="0">${bi('Not yet','ليس بعد')}</button></div>`;
- $$('#spk [data-r]').forEach(b=>b.onclick=()=>{if(b.dataset.r==='1'){stepMark('speak');L.spk=.8;sfx.good()}else sfx.bad()});fitSpk()}
+ $$('#spk [data-r]').forEach(b=>b.onclick=()=>{if(b.dataset.r==='1'){stepMark('speak');L.spk=.8;sfx.good()}else sfx.bad()});fitSpkSoon()}
 function fitSpk(){const s=$('#spk');if(!s)return;const pb=document.querySelector('.pbottom');
  if(!s.innerHTML.trim()){s.style.maxHeight='';s.style.overflowY='';return}
  s.style.maxHeight='';s.style.overflowY='visible';
@@ -282,7 +282,11 @@ function fitSpk(){const s=$('#spk');if(!s)return;const pb=document.querySelector
  if(avail<140){const pageMax=Math.max(0,document.documentElement.scrollHeight-innerHeight);
   const need=Math.min(140-avail,pageMax);if(need>1){window.scrollBy(0,need);avail=lim-s.getBoundingClientRect().top}}
  const h=Math.max(96,avail);
- s.style.maxHeight=Math.min(nat,h)+'px';s.style.overflowY=nat>h?'auto':'visible';s.style.overscrollBehavior='contain';s.style.scrollbarWidth='thin';s.scrollTop=0}
+ s.style.maxHeight=Math.min(nat,h)+'px';s.style.overflowY=nat>h?'auto':'visible';s.style.overscrollBehavior='contain';s.style.scrollbarWidth='thin';s.scrollTop=0;
+ if(!window.__fitObs){window.__fitObs=1;
+  if(window.ResizeObserver){try{new ResizeObserver(()=>{clearTimeout(window.__fitS);window.__fitS=setTimeout(fitSpk,120)}).observe(document.body)}catch(e){}}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitSpk()).catch(()=>{})}}
+function fitSpkSoon(){fitSpk();setTimeout(fitSpk,350);setTimeout(fitSpk,900)}
 const legendSeen={};
 function legendNote(){const seen=legendSeen[L.u];legendSeen[L.u]=1;
  if(seen)return bi('Green matched, amber close, red different, dashed not heard.','أخضر مطابق، أصفر قريب، أحمر مختلف، متقطع لم يُسمع.');
@@ -323,7 +327,7 @@ $('#spk').innerHTML=`<div class="score">${ringSVG(c.score,86,9,col,pct+'%','matc
 ${tips.length?`<div class="tips">${tips.slice(0,3).map(t=>`<div class="tip"><b>${esc(t.w)}</b>: ${esc(t.m)}${arLine(AR_TIP[t.k])}</div>`).join('')}</div>`:''}
 <div class="note">${legendNote()}</div>`;
 L.spk=Math.max(L.spk||0,c.score);animRings($('#spk'));$$('#spk .w').forEach(w=>w.onclick=()=>{if(w.classList.contains('ext'))return;say(w.firstChild.textContent,.7)});
-if(c.score>=.7){stepMark('speak');sfx.good();buzz([20,40,20])}else{sfx.bad();buzz(40)}$('#micmsg').innerHTML=bi('Tap the microphone to try again.','المس الميكروفون للمحاولة مرة أخرى.');fitSpk()}
+if(c.score>=.7){stepMark('speak');sfx.good();buzz([20,40,20])}else{sfx.bad();buzz(40)}$('#micmsg').innerHTML=bi('Tap the microphone to try again.','المس الميكروفون للمحاولة مرة أخرى.');fitSpkSoon()}
 async function checkWrite(it){const ta=$('#in'),v=ta.value.trim();if(!v)return;const r=compareWrite(it[0],v),box=$('#wr'),card=$('#loopc');
 if(r.ok){const dif=`<div class="diff">${r.diff.map(d=>`<span class="ok">${esc(d.w)}</span>`).join(' ')}</div>`;
  if(L.revealed){box.innerHTML=dif+`<div class="note">${bi('That matches, but you revealed the sentence, so it does not count as a written answer. Close the drill, open it again and type it from memory to earn it.','الجملة مطابقة، لكنك أظهرت الجملة، لذلك لا تُحتسب كتابةً. أغلق التمرين وافتحه مرة أخرى واكتبها من ذاكرتك لتُحتسب.')}</div>`;complete(true);return}

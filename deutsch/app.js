@@ -129,8 +129,8 @@ return{words:out,score:T.length?(ok+close*.5)/T.length:0}}
 // pronunciation tips for German letter patterns
 function tipsFor(word){const w=word.toLowerCase().replace(/[.,!?:;"„“”]/g,'');const t=[];const add=(k,m)=>{if(t.length<2&&!t.some(x=>x[0]===k))t.push([k,m])};
 if(/sch/.test(w))add('sch','"sch" is like English "sh".');
+else if(/chs/.test(w))add('x','"chs" sounds like "ks".');
 else if(/ch/.test(w)){const i=w.indexOf('ch');const p=w[i-1]||'';/[aou]/.test(p)?add('ch-hard','After a, o, u: hard "ch" from the throat, like Arabic خ.'):add('ch-soft','After i, e, ä, ö, ü, l, n, r: soft "ch", like the "h" in "huge".')}
-if(/chs/.test(w))add('x','"chs" sounds like "x".');
 if(/[äö]/.test(w)&&/ö/.test(w))add('ö','ö: say "eh" with lips rounded as for "oh".');
 if(/ü/.test(w))add('ü','ü: say "ee" with lips rounded as for "oo".');
 if(/ä/.test(w))add('ä','ä: like the "e" in "bed".');
@@ -149,7 +149,8 @@ if(/ig$/.test(w))add('ig','-ig at the end is said "ich".');
 if(/tsch/.test(w))add('tsch','"tsch" is like "ch" in "chip".');
 if(/r/.test(w))add('r','German r: made in the back of the throat. After a vowel it is almost a soft "uh".');
 if(/^s[aeiouäöü]/.test(w))add('s','"s" before a vowel is voiced, like English "z".');
-if(/(.)\1/.test(w))add('dbl','Double letters mean the vowel before is short.');
+if(/([bcdfghjklmnpqrstvwxyzß])\1/.test(w))add('dbl','Double consonants mean the vowel before is short (kommen, Sonne).');
+if(/(aa|ee|oo)/.test(w))add('vv','Double vowels aa, ee, oo are long: hold the vowel (See, Boot, Saal).');
 return t}
 // writing compare
 const toks=s=>s.match(/[\p{L}\p{N}'’-]+|[^\s\p{L}\p{N}]/gu)||[];

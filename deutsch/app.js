@@ -394,9 +394,9 @@ function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='play';L.qa={};L.qright=0;
  if(L.dp==='prod'){const pk=L.pk||0,tn=d.turns[pk];
   const h2=`<div class="pmeta"><div class="pmrow"><span class="punit">${esc(u.t)}</span><span class="rvt">${bi('Say it','قولها')}</span><span class="pnum">${pk+1} / ${d.turns.length}</span></div><div class="pbar"><i style="width:${Math.round(pk/d.turns.length*100)}%"></i></div></div>`;
   return `<div class="pwrap">${h2}<div class="pcenter"><div class="pcard dcard">
-   <div class="lhead">${ico('hp')} ${bi('Listen, then say it','استمع وبعدين قولها')}<span class="dhh">${bi('No text until you try','من غير نص لحد ما تحاول')}</span></div>
+   <div class="lhead">${ico('hp')} ${bi('Listen, then say it','استمع وبعدين قولها')}<span class="dhh">${bi('No text yet','من غير نص')}</span></div>
    <button class="bigbtn bplay" id="pplay" style="margin-top:14px"><span>${ico('play')}</span><span class="bl"><b>استمع</b><i>Play</i></span></button>
-   <textarea id="ptxt" dir="ltr" style="margin-top:14px;width:100%;min-height:76px;border-radius:14px;padding:12px;background:rgba(255,255,255,.06);color:inherit;border:1px solid rgba(255,255,255,.16);font-size:16px;font-family:inherit" placeholder="${bi('Type it here if you want','اكتبها هنا لو عايز')}">${esc(L.ptxt||'')}</textarea>
+   <textarea id="ptxt" dir="ltr" style="margin-top:14px;width:100%;min-height:76px;border-radius:14px;padding:12px;background:rgba(255,255,255,.06);color:inherit;border:1px solid rgba(255,255,255,.16);font-size:16px;font-family:inherit" placeholder="اكتبها هنا لو عايز · Type it here if you want">${esc(L.ptxt||'')}</textarea>
    ${L.pshow?`<div class="dwrap dar" style="margin-top:14px"><div class="dtx" style="font-size:17px;line-height:1.65">${esc(tn[1])}<span class="dtar" dir="rtl" lang="ar">${arH(tn[3])}</span></div></div>`:`<div style="margin-top:14px;text-align:center"><button class="glchip" id="pshow">${ico('bulb')} ${bi('Show the line','أظهر السطر')}</button></div>`}
   </div></div>
   <div class="pbottom" style="display:grid;gap:9px">

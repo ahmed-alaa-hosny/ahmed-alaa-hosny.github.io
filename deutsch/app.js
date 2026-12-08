@@ -36,7 +36,7 @@ function revView(){
  if(RV.idx>=RV.list.length){RV=null;return revView()}
  const x=RV.list[RV.idx],u=unitById(x.u),d=u.dlg,turn=d.turns[x.t];
  const head=`<div class="pmeta"><div class="pmrow"><span class="punit">${esc(u.t)}</span><span class="rvt">مراجعة · Review</span><span class="pnum">${RV.idx+1} / ${RV.list.length}</span></div><div class="pbar"><i style="width:${Math.round(RV.idx/RV.list.length*100)}%"></i></div></div>`;
- const line=RV.shown?`<div class="dtx" style="font-size:17px;line-height:1.65">${esc(turn[1])}<span class="dtar" dir="rtl" lang="ar">${arH(turn[3])}</span></div>`:`<div class="lcount" style="text-align:center"><span>${bi('Say it out loud before you look.','قولها بصوت عالي قبل ما تبص.')}</span></div>`;
+ const line=RV.shown?`<div class="dwrap dar"><div class="dtx" style="font-size:17px;line-height:1.65">${esc(turn[1])}<span class="dtar" dir="rtl" lang="ar">${arH(turn[3])}</span></div></div>`:`<div class="lcount" style="text-align:center"><span>${bi('Say it out loud before you look.','قولها بصوت عالي قبل ما تبص.')}</span></div>`;
  return `<div class="pwrap">${head}<div class="pcenter"><div class="pcard dcard">
  <div class="lhead">${ico('hp')} ${bi('Listen, then say it','استمع وبعدين قولها')}</div>
  <button class="bigbtn bplay" id="rvp" style="margin-top:14px"><span>${ico('play')}</span><span class="bl"><b>استمع</b><i>Play</i></span></button>

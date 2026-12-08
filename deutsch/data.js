@@ -155,7 +155,7 @@ achtzig|eighty (80)|ثمانون (80)
 neunzig|ninety (90)|تسعون (90)
 hundert|one hundred (100)|مئة (100)
 Ich bin dreißig Jahre alt.|I am thirty years old.|عمري ثلاثون سنة.
-Das kostet zehn Euro.|That costs ten euros.|هذا يكلّف عشرة يورو.
+Das kostet zehn Euro.|That costs ten euros.|هذا يكلّف عشرة يورو.|In shops you will hear "Was kostet das?" more than the verb kosten.|في الكلام العادي نقول «بكام؟» أكثر من «كم يكلّف؟».
 Das kostet fünf Euro.|That costs five euros.|هذا يكلّف خمسة يورو.
 Ich habe zwei Kinder.|I have two children.|لدي طفلان.`,
 {noteAr:`احفظ الأرقام من 1 إلى 12 عن ظهر قلب. من 13 إلى 19 القاعدة: الوحدة + zehn (drei + zehn تعني dreizehn). استثناءان: sechzehn (وليس sechszehn) وsiebzehn (وليس siebenzehn).
@@ -270,7 +270,7 @@ I wie Insel|I as in Insel (island)|حرف I كما في Insel (جزيرة)
 J wie Jacke|J as in Jacke (jacket)|حرف J كما في Jacke (جاكيت)|J sounds like the English "y" in "yes".|حرف J يُنطق مثل «ي» في الكلمة الإنجليزية yes.
 Q wie Quelle|Q as in Quelle (spring, source)|حرف Q كما في Quelle (نبع، مصدر)|Q is always followed by u. Together "qu" sounds like "kv".|بعد حرف Q يأتي دائمًا u، ومعًا تُنطقان تقريبًا «كف».
 V wie Vogel|V as in Vogel (bird)|حرف V كما في Vogel (طائر)|V usually sounds like f.|حرف V يُنطق غالبًا مثل f.
-X wie Xylophon|X as in Xylophon|حرف X كما في Xylophon (آلة الإكسيليفون)|X sounds like "ks".|حرف X يُنطق «كس».
+X wie Xylophon|X as in Xylophon|حرف X كما في Xylophon (زيلوفون)|X sounds like "ks".|حرف X يُنطق «كس».
 Y wie Yoga|Y as in Yoga|حرف Y كما في Yoga (يوغا)|Y is rare. Its German name is "Ypsilon".|حرف Y نادر. واسمه بالألمانية Ypsilon.`,
 {noteAr:`سبعة حروف أخرى. بعضها يشبه الإنجليزية في الشكل لكنه يختلف في النطق: J يُنطق مثل «ي» الإنجليزية، وV يُنطق غالبًا مثل f، وW يُنطق مثل v الإنجليزية.`}),
 P('f3','F','core','New sounds: ä ö ü ß',
@@ -279,7 +279,7 @@ P('f3','F','core','New sounds: ä ö ü ß',
 Das ist schön.|That is beautiful.|هذا جميل.|ö: say "eh" but round your lips as for "oh".|ö: قل «إ» (e) مع تدوير الشفتين كما عند «o».
 Die Tür ist grün.|The door is green.|الباب أخضر.|ü: say "ee" but round your lips as for "oo".|ü: قل «ي» مع تدوير الشفتين كما عند «و».
 Die Straße ist groß.|The street is big.|الشارع كبير.|ß: a sharp "ss". The vowel before it is long.|ß: صوت «سس» حاد، وحرف العلة قبله طويل.
-Ich möchte ein Brötchen.|I would like a bread roll.|أريد خبزًا صغيرًا (بروتشن).|ö twice here: o with rounded lips.|حرف ö في الكلمتين: انطق e مع تدوير الشفتين.
+Ich möchte ein Brötchen.|I would like a bread roll.|أريد خبزًا صغيرًا (عيش فينو).|ö twice here: o with rounded lips.|حرف ö في الكلمتين: انطق e مع تدوير الشفتين.
 Das Büro ist über der Apotheke.|The office is above the pharmacy.|المكتب فوق الصيدلية.|ü in Büro and über.|حرف ü في Büro وفي über.
 Die Mädchen sind müde.|The girls are tired.|البنات متعبات.|ä in Mädchen, ü in müde.|ä في Mädchen وü في müde.`,
 {noteAr:`ثلاثة أحرف علة بنقطتين، وحرف ß. حرف ä قريب من الإمالة في العربية. أما ö وü فلا وجود لهما في العربية ولا في الإنجليزية: شكّل شفتيك لحرف علة وانطق حرفاً آخر.`}),
@@ -811,7 +811,7 @@ der Großvater|the grandfather|الجد
 die Großmutter|the grandmother|الجدة
 der Onkel|the uncle|العم أو الخال
 die Tante|the aunt|العمة أو الخالة
-Ich habe zwei Geschwister.|I have two siblings.|عندي أخوان (أخ وأخت، أو أخوان، أو أختان).
+Ich habe zwei Geschwister.|I have two siblings.|عندي أخوان (أخ وأخت، أو أختان).
 Wie viele Geschwister hast du?|How many siblings do you have?|كم أخًا وأختًا عندك؟
 Mein Vater ist Ingenieur.|My father is an engineer.|أبي مهندس.
 Meine Mutter arbeitet als Lehrerin.|My mother works as a teacher.|أمي تعمل معلمة.

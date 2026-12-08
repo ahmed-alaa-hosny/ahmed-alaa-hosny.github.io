@@ -411,11 +411,11 @@ function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='study';L.qa={};L.qright=0
   return `<div class="pwrap">${h2}<div class="pcenter"><div class="pcard dcard pcardprod${L.pshow?' rv':''}">
    <div class="lhead" style="align-items:flex-start">${ico('hp')}<div style="flex:1"><div>${bi('Listen, then say it','استمع وبعدين قولها')}</div><span class="dhh">${bi('No text yet','من غير نص')}</span></div></div>
    <button class="bigbtn bplay" id="pplay" style="margin-top:14px"><span>${ico('play')}</span><span class="bl"><b>استمع</b><i>Play</i></span></button>
+   <div style="margin-top:8px;text-align:center"><button class="linkbtn" id="pstudy" style="font-size:12px">${bi('Show the text','ورّيني النص')}</button></div>
    ${L.pshow?(L.ptxt?`<div style="margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" dir="ltr">${esc(L.ptxt)}</div>`:''):`<textarea id="ptxt" dir="ltr" style="margin-top:12px;width:100%;min-height:64px;border-radius:14px;padding:12px;background:rgba(255,255,255,.06);color:inherit;border:1px solid rgba(255,255,255,.16);font-size:16px;font-family:inherit;scrollbar-width:none" placeholder="اكتبها هنا لو عايز · Type it here if you want">${esc(L.ptxt||'')}</textarea>`}
    ${L.pshow?`<div class="dwrap dar"><div class="dtx" style="font-size:17px;line-height:1.65">${esc(tn[1])}<span class="dtar" dir="rtl" lang="ar">${arH(tn[3])}</span></div></div>`:`<div style="margin-top:14px;text-align:center"><button class="glchip" id="pshow">${ico('bulb')} ${bi('Show the line','أظهر السطر')}</button></div>`}
   </div></div>
   <div class="pbottom" style="display:grid;gap:9px">
-   <button class="btn ghost block" id="pstudy" style="display:block;padding:11px 14px">${bi('Show the text','ورّيني النص')}</button>
    <button class="btn good block" id="pok" style="display:block">${bi('Got it','عرفتها')}</button>
    <button class="btn ghost block" id="pagain" style="display:block;padding:12px 14px">${bi('Again','تاني')}</button>
   </div></div>`}

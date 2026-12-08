@@ -485,6 +485,7 @@ return `<div class="pwrap">
  ${L.lbad?`<div class="lres">${bi((L.lhit||0)+' of '+(L.ltot||0)+(L.ltot===1?' word':' words')+' heard','سمعت '+(L.lhit||0)+' من '+(L.ltot||0)+' كلمة')}</div>`:''}
  ${L.ltyped?`<div class="ltyped"><span>كتبت · You wrote</span> <b>${esc(L.ltyped)}</b></div>`:''}
  <div class="pword" id="sent" style="--fs:${fsFor(it[0])}px">${sentenceHTML(it,L.lbad)}</div>
+ ${(()=>{const lx=(L.lbad&&L.ltyped)?compareWrite(it[0],L.ltyped):null;return (lx&&!lx.ok&&lx.ex.length)?`<div class="exp">${lx.ex.slice(0,6).map(e=>`<div class="ex"><b>${esc(e[0])}.</b> ${esc(e[1])}${arLine(AR_EX[e[0]])}</div>`).join('')}</div>`:''})()}
  <div id="glw">${glossHTML(it,L.gloss)}</div>
  ${L.miss?`<div class="rep"><button class="btn good" id="rep">${ico("play")} ${bi('Play it again','اسمع تاني')}</button></div>`:''}
  <div class="phint">اضغط أي كلمة لتسمعها · Tap a word to hear it</div>

@@ -282,6 +282,8 @@ function dlgCSS(){if(document.getElementById('dlgcss'))return;const s=document.c
 .dst{font-size:14px;color:#ffe6ad}
 .dss{font-size:14px;color:#eaf0ff;font-weight:700;margin-top:3px}
 .dstreet .dga{font-size:13px;margin-top:4px;display:block}
+.pwrap.dtxwrap{padding-bottom:28px;min-height:0}
+.dacts{display:grid;gap:10px;width:100%;margin-top:20px}
 `;document.head.appendChild(s)}
 function dlgSrc(d){if(DLGURL)return Promise.resolve(DLGURL);return fetch(d.audio,{cache:'force-cache'}).then(r=>r.text()).then(t=>{const b=atob(t.replace(/\s+/g,''));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);DLGURL=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}));return DLGURL})}
 function dlgStop(){try{clearTimeout(DLGT)}catch(e){}try{if(DLGA)DLGA.pause()}catch(e){}}
@@ -312,11 +314,11 @@ function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='play';L.qa={};L.qright=0}
   return `<div class="pwrap">${head}<div class="pcenter"><div class="pcard dcard"><div class="lhead">${bi('Two questions','سؤالان')}<span class="dhh">${bi('Answer before you read the text','أجب قبل أن تقرأ النص')}</span></div><div class="dqwrap">${qs}</div></div></div>
 <div class="pbottom"><button class="bigbtn bnext" id="dtx" ${done?'':'style="opacity:.45"'}><span class="bl"><b>أظهر النص</b><i>Show the transcript</i></span><span>→</span></button></div></div>`}
  const lines=d.turns.map((t,k)=>`<button class="dline" data-k="${k}"><span class="dspk ${t[0]==='B'?'b':''}">${t[0]}</span><span class="dtx">${esc(t[1])}<span class="dtar" dir="rtl" lang="ar">${arH(t[3])}</span></span></button>`).join('');
- return `<div class="pwrap">${head}
+ return `<div class="pwrap dtxwrap">${head}
 <div class="pcenter"><div class="pcard dcard">
  <div class="lhead">${bi('The transcript','النص')}<span class="dhh">${bi('Tap a line to hear it again','المس أي سطر لتسمعه مرة أخرى')}</span></div>
+ <button class="glchip" id="dgl" style="margin:10px 0 0">${ico('bulb')} ${bi('Arabic','العربية')}</button>
  <div class="dwrap ${L.dgl?'ar':''}" id="dwrap">${lines}</div>
- <button class="glchip" id="dgl" style="margin-top:12px">${ico('bulb')} ${bi('Arabic','العربية')}</button>
  <div class="dnotes">
   <div class="dnt">${bi('What happened','المعنى')}</div><div class="dpar" dir="rtl" lang="ar">${arH(d.ar)}</div>
   <div class="dnt">${bi('Words','مفردات')}</div><div class="dv">${d.vocab.map(v=>`<span class="dg">${esc(v[0])}</span><span class="dga" dir="rtl" lang="ar">${arH(v[1])}</span>`).join('')}</div>
@@ -325,8 +327,9 @@ function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='play';L.qa={};L.qright=0}
   ${d.street.map(s=>`<div class="dstreet"><div class="dst">${esc(s[0])}</div><div class="dss">${esc(s[1])}</div><div class="dga" dir="rtl" lang="ar">${arH(s[2])}</div></div>`).join('')}
  </div>
 </div></div>
-<div class="pbottom"><div class="pbtns one"><button class="bigbtn bplay" id="p1"><span>${ico('play')}</span><span class="bl"><b>استمع للكل</b><i>Play all</i></span></button></div>
-<button class="bigbtn bnext" id="dfin"><span class="bl"><b>أنهِ الحوار</b><i>Finish</i></span><span>→</span></button></div></div>`}
+<div class="dacts"><button class="bigbtn bplay" id="p1"><span>${ico('play')}</span><span class="bl"><b>استمع للكل</b><i>Play all</i></span></button>
+<button class="bigbtn bnext" id="dfin"><span class="bl"><b>أنهِ الحوار</b><i>Finish</i></span><span>→</span></button></div>
+</div></div>`}
 function wireDlg(){if(!L)return;const u=unitById(L.u),d=u.dlg;
  const p1=$('#p1');if(p1)p1.onclick=()=>{p1.classList.add('on');sfx.tap();dlgPlay(d,null,1)};
  const sl=$('#dslow');if(sl)sl.onclick=()=>{sfx.tap();dlgPlay(d,null,.75)};

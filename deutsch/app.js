@@ -232,7 +232,7 @@ return `<div class="pwrap">
 </div>
 <div class="pcenter"><div class="pcard">
  <div class="pword" id="sent" style="--fs:${fsFor(it[0])}px">${sentenceHTML(it)}</div>
- <div class="pgloss"><span class="par" dir="rtl" lang="ar">${arH(it[3]||'')}</span><span class="pen" id="en">${esc(it[1]||'')}</span></div>
+ <div class="pgloss"><span class="par" dir="rtl" lang="ar">${arH(it[3]||'')}</span>${S.set.en?`<span class="pen" id="en">${esc(it[1]||'')}</span>`:''}</div>
  <div class="phint">اضغط أي كلمة لتسمعها · Tap a word to hear it</div>
 </div>
 <div class="prow"><button class="linkbtn" id="p2">${ico("turtle")} بطيء · Slow</button><button class="linkbtn" id="more">⋯ المزيد · More</button></div>

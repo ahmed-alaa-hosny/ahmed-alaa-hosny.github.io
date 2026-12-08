@@ -214,7 +214,7 @@ LEVELS.forEach(l=>{const us=UNITS.filter(u=>u.lvl===l.id&&u.trk===trk);if(!us.le
 const pend=PENDING.filter(u=>u.trk===trk).length;const pmsg=pend>0?bi('Still being built. Only units that are checked and have Arabic explanations are shown. '+(trk==='core'?'Stage 0 and A1 come first, then A2, B1 and B2.':'The health track starts at A1 and grows with the core path.')+' '+pend+' more units are in preparation and are not shown yet.','ما زال البناء مستمرًا. لا تظهر هنا إلا الوحدات التي روجعت وفيها شرح بالعربية. '+(trk==='core'?'تأتي المرحلة صفر وA1 أولًا، ثم A2 وB1 وB2.':'يبدأ مسار الصحة من A1 وينمو مع المسار الأساسي.')+' هناك '+pend+' وحدات أخرى قيد الإعداد ولم تظهر بعد.'):bi('Every unit through B2 is here. A second review pass over the grammar and the Arabic is still running.','كل الوحدات حتى B2 موجودة هنا. وما زالت مراجعة ثانية للقواعد والعربية جارية.');h+=`<div class="card" style="margin-top:22px">${pmsg}</div>`;
 return h}
 // ---------- LOOP ----------
-function startItem(u,i,queue){const un=unitById(u);S.cur={u,i};save();L={u,i,q:queue||null,steps:{read:false,listen:false,speak:false,write:false},spk:null,mistakes:0,done:false,slow:false};go('loop')}
+function startItem(u,i,queue){const un=unitById(u);S.cur={u,i};save();L={u,i,q:queue||null,steps:{read:false,listen:false,speak:false,write:false},spk:null,mistakes:0,revealed:false,done:false,slow:false};go('loop')}
 function sentenceHTML(it){return it[0].split(/\s+/).map((w,k)=>`<button data-w="${esc(w)}" style="animation-delay:${k*45}ms">${esc(w)}</button>`).join('')}
 function loopView(){if(!L)return home();const u=unitById(L.u),it=u.items[L.i],n=u.items.length;CURSP={u:u.id,i:L.i};
 const dsk=(!canSpeak||(VOICES.length&&!deVoice()&&!bundleReady()))?(!canSpeak?'audio':(VOICES.length&&!deVoice()?'voice':'')):'';
@@ -235,7 +235,7 @@ return `<div class="pwrap">
 <div id="spk"></div>
 <div id="speechNote" data-k="${dsk}">${note}</div>
 <div class="pwrite" id="writeWrap" hidden>
- <div class="whead"><span class="lab">اكتبها وتحقّق · Type it and check</span><button class="linkbtn" id="reveal">${bi('أظهر الجملة','Show sentence')}</button></div>
+ <div class="whead"><span class="lab">اكتبها وتحقّق · Type it and check</span><span class="wacts"><button class="linkbtn" id="reveal">أظهر · Show</button><button class="linkbtn" id="wclose">إغلاق · Close</button></span></div>
  <textarea class="in" id="in" lang="de" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="اكتب الجملة هنا · Type here"></textarea>
  <div class="row" style="margin-top:10px"><button class="btn good" id="chk">افحص · Check</button></div><div class="umrow"><button class="btn ghost sm" id="umk">ä</button><button class="btn ghost sm" id="umk2">ö</button><button class="btn ghost sm" id="umk3">ü</button><button class="btn ghost sm" id="umk4">ß</button></div>
  <div id="wr"></div>
@@ -261,8 +261,9 @@ function wireLoop(){if(!L)return;const u=unitById(L.u),it=u.items[L.i];stepMark(
 $$('#sent button').forEach(b=>b.onclick=e=>{e.stopPropagation();sfx.tap();b.classList.add('say');say(b.dataset.w.replace(/[.,!?:;]/g,''),.9,null,()=>b.classList.remove('say'))});
 const p1=$('#p1');p1.onclick=()=>{p1.classList.add('on');say(it[0],.95,null,()=>{p1.classList.remove('on');stepMark('listen')})};
 const p2=$('#p2');if(p2)p2.onclick=()=>{say(it[0],.55,null,()=>stepMark('listen'))};
-const rev=$('#reveal');if(rev)rev.onclick=()=>{$('#sent').classList.remove('blurred');rev.remove()};
-$('#wshow').onclick=()=>{const w=$('#writeWrap');if(w){w.hidden=false;const sn=$('#sent');if(sn)sn.classList.add('blurred');w.scrollIntoView({block:'start'});const i=$('#in');if(i)setTimeout(()=>i.focus(),150)}};
+const rev=$('#reveal');if(rev)rev.onclick=()=>{const sn=$('#sent');if(!sn)return;if(sn.classList.contains('blurred')){sn.classList.remove('blurred');rev.textContent='أخفِ · Hide';L.revealed=true}else{sn.classList.add('blurred');rev.textContent='أظهر · Show'}};
+const wcl=$('#wclose');if(wcl)wcl.onclick=()=>{const w=$('#writeWrap');if(!w)return;w.hidden=true;const sn=$('#sent');if(sn)sn.classList.remove('blurred')};
+$('#wshow').onclick=()=>{const w=$('#writeWrap');if(w){w.hidden=false;const sn=$('#sent');if(sn)sn.classList.add('blurred');const rv2=$('#reveal');if(rv2)rv2.textContent='أظهر · Show';w.scrollIntoView({block:'start'});const i=$('#in');if(i)setTimeout(()=>i.focus(),150)}};
 const more=$('#more');if(more)more.onclick=()=>{const p=$('#morePanel');p.hidden=!p.hidden;if(!p.hidden){more.classList.add('on');const y=p.getBoundingClientRect().bottom;if(y>innerHeight-160)p.scrollIntoView({block:'start'})}else more.classList.remove('on')};
 $('#t-en').onclick=()=>{S.set.en=!S.set.en;save();render();wireLoop()};
 $('#mic').onclick=()=>recordAttempt(it);
@@ -303,10 +304,12 @@ ${tips.length?`<div class="tips">${tips.slice(0,3).map(t=>`<div class="tip"><b>$
 L.spk=Math.max(L.spk||0,c.score);animRings($('#spk'));$$('#spk .w').forEach(w=>w.onclick=()=>{if(w.classList.contains('ext'))return;say(w.firstChild.textContent,.7)});
 if(c.score>=.7){stepMark('speak');sfx.good();buzz([20,40,20])}else{sfx.bad();buzz(40)}$('#micmsg').innerHTML=bi('Tap the microphone to try again.','المس الميكروفون للمحاولة مرة أخرى.')}
 async function checkWrite(it){const ta=$('#in'),v=ta.value.trim();if(!v)return;const r=compareWrite(it[0],v),box=$('#wr'),card=$('#loopc');
-if(r.ok){stepMark('write');box.innerHTML=`<div class="diff">${r.diff.map(d=>`<span class="ok">${esc(d.w)}</span>`).join(' ')}</div><div class="ex" style="background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.4)"><b style="color:#8bf0c1">${bi('Perfect. Every word, capital letter and mark is right.','ممتاز! كل كلمة وكل حرف كبير وكل علامة صحيحة.')}</b></div>`;card.classList.add('glow');setTimeout(()=>card.classList.remove('glow'),1000);complete();return}
+if(r.ok){const dif=`<div class="diff">${r.diff.map(d=>`<span class="ok">${esc(d.w)}</span>`).join(' ')}</div>`;
+ if(L.revealed){box.innerHTML=dif+`<div class="note">${bi('That matches, but you revealed the sentence, so it does not count as a written answer. Close the drill, open it again and type it from memory to earn it.','الجملة مطابقة، لكنك أظهرت الجملة، لذلك لا تُحتسب كتابةً. أغلق التمرين وافتحه مرة أخرى واكتبها من ذاكرتك لتُحتسب.')}</div>`;complete(true);return}
+ stepMark('write');box.innerHTML=dif+`<div class="ex" style="background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.4)"><b style="color:#8bf0c1">${bi('Perfect. Every word, capital letter and mark is right.','ممتاز! كل كلمة وكل حرف كبير وكل علامة صحيحة.')}</b></div>`;card.classList.add('glow');setTimeout(()=>card.classList.remove('glow'),1000);complete(false);return}
 L.mistakes++;sfx.bad();buzz([30,30,30]);ta.classList.remove('shake');void ta.offsetWidth;ta.classList.add('shake');
 box.innerHTML=`<div class="diff">${r.diff.map(d=>`<span class="${d.s}">${esc(d.w)}</span>`).join(' ')}</div><div class="exp">${r.ex.slice(0,6).map(e=>`<div class="ex"><b>${esc(e[0])}.</b> ${esc(e[1])}${arLine(AR_EX[e[0]])}</div>`).join('')}</div><div class="note">${bi('Correct sentence:','الجملة الصحيحة:')}<b>${esc(it[0])}</b>${bi('Fix it and check again.','صحّحها ثم افحص مرة أخرى.')}</div>`}
-function complete(){if(L.done)return;L.done=true;const k=iid(L.u,L.i),st=itemState(L.u,L.i);st.m=Math.min(3,st.m+1);st.n++;st.spk=Math.max(st.spk||0,L.spk||0);st.wr=1;st.t=Date.now();S.items[k]=st;let xp=10+(L.spk>=.8?5:0)+(L.mistakes===0?5:0);S.xp+=xp;bump();save();sfx.good();buzz([30,50,30,50,60]);confetti(L.mistakes?50:100);toast('+'+xp+' XP'+(L.mistakes===0?' · first try':''));const x=$('.chip span:last-child');$$('header .chip')[1].lastElementChild.textContent=S.xp;$$('header .chip')[0].lastElementChild.textContent=curStreak()}
+function complete(revealed){if(L.done)return;L.done=true;const k=iid(L.u,L.i),st=itemState(L.u,L.i);st.m=Math.min(3,st.m+1);st.n++;st.spk=Math.max(st.spk||0,L.spk||0);st.wr=revealed?0:1;if(revealed)st.rv=1;st.t=Date.now();S.items[k]=st;let xp=10+(L.spk>=.8?5:0)+((L.mistakes===0&&!revealed)?5:0);S.xp+=xp;bump();save();sfx.good();buzz([30,50,30,50,60]);confetti(revealed?40:(L.mistakes?50:100));toast('+'+xp+' XP'+((L.mistakes===0&&!revealed)?' · first try':''));const x=$('.chip span:last-child');$$('header .chip')[1].lastElementChild.textContent=S.xp;$$('header .chip')[0].lastElementChild.textContent=curStreak()}
 function advance(skipped){stopAll();const u=unitById(L.u);if(!L.done&&skipped!==true&&false){}
 if(!L.done){const k=iid(L.u,L.i);const st=itemState(L.u,L.i);st.n++;S.items[k]=st;save()}
 if(L.q){const nx=L.q.shift();if(nx)return startItem(nx[0],nx[1],L.q);toast('Review done');return go('home')}

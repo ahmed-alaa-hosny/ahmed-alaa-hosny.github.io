@@ -217,19 +217,23 @@ LEVELS.forEach(l=>{const us=UNITS.filter(u=>u.lvl===l.id&&u.trk===trk);if(!us.le
 const pend=PENDING.filter(u=>u.trk===trk).length;const pmsg=pend>0?bi('Still being built. Only units that are checked and have Arabic explanations are shown. '+(trk==='core'?'Stage 0 and A1 come first, then A2, B1 and B2.':'The health track starts at A1 and grows with the core path.')+' '+pend+' more units are in preparation and are not shown yet.','ما زال البناء مستمرًا. لا تظهر هنا إلا الوحدات التي روجعت وفيها شرح بالعربية. '+(trk==='core'?'تأتي المرحلة صفر وA1 أولًا، ثم A2 وB1 وB2.':'يبدأ مسار الصحة من A1 وينمو مع المسار الأساسي.')+' هناك '+pend+' وحدات أخرى قيد الإعداد ولم تظهر بعد.'):bi('Every unit through B2 is here. A second review pass over the grammar and the Arabic is still running.','كل الوحدات حتى B2 موجودة هنا. وما زالت مراجعة ثانية للقواعد والعربية جارية.');h+=`<div class="card" style="margin-top:22px">${pmsg}</div>`;
 return h}
 // ---------- LOOP ----------
-function startItem(u,i,queue){const un=unitById(u);S.cur={u,i};save();L={u,i,q:queue||null,steps:{read:false,listen:false,speak:false,write:false},spk:null,mistakes:0,revealed:false,done:false,slow:false};go('loop')}
-function sentenceHTML(it){return it[0].split(/\s+/).map((w,k)=>`<button data-w="${esc(w)}" style="animation-delay:${k*45}ms">${esc(w)}</button>`).join('')}
+function startItem(u,i,queue){const un=unitById(u);S.cur={u,i};save();const st=itemState(u,i);const mastered=!!(st.lis&&st.spk>0&&st.wr);L={u,i,q:queue||null,steps:{read:false,listen:false,speak:false,write:false},spk:null,mistakes:0,revealed:false,done:false,slow:false,ph:mastered?'card':'listen',gloss:false,miss:false,lbad:null,lhit:0,ltot:0,auto:0};go('loop')}
+function sentenceHTML(it,marks){const ms=marks||null;return it[0].split(/\s+/).map((w,k)=>{const s=ms?ms[k]:null;const c=s==='ok'?'lok':s==='close'?'lclose':(s==='bad'||s==='miss')?'lbad':'';return `<button data-w="${esc(w)}" class="${c}" style="animation-delay:${k*45}ms">${esc(w)}</button>`}).join('')}
 function loopView(){if(!L)return home();const u=unitById(L.u),it=u.items[L.i],n=u.items.length;CURSP={u:u.id,i:L.i};
+if(L.ph==='listen'&&!canSpeak&&!bundleReady())L.ph='card';
+if(L.ph==='listen')return listenView(u,it,n);
 const dsk=(!canSpeak||(VOICES.length&&!deVoice()&&!bundleReady()))?(!canSpeak?'audio':(VOICES.length&&!deVoice()?'voice':'')):'';
 const note=!canSpeak?`<div class="banner">${bi(SP_NO_AUDIO[0],SP_NO_AUDIO[1])}</div>`:((VOICES.length&&!deVoice()&&!bundleReady())?`<div class="banner">${bi(SP_NO_VOICE[0],SP_NO_VOICE[1])}</div>`:'');
 return `<div class="pwrap">
 <div class="pmeta">
- <div class="pmrow"><span class="punit">${esc(u.t)}</span><span class="pnum">${L.i+1} / ${n}</span></div>
+ <div class="pmrow"><span class="punit">${esc(u.t)}</span>${L.q?'<span class="rvt">مراجعة · Review</span>':''}<span class="pnum">${L.i+1} / ${n}</span></div>
  <div class="pbar"><i style="width:${Math.round((L.i+1)/n*100)}%"></i></div>
 </div>
 <div class="pcenter"><div class="pcard">
- <div class="pword" id="sent" style="--fs:${fsFor(it[0])}px">${sentenceHTML(it)}</div>
+ ${L.lbad?`<div class="lres">${bi((L.lhit||0)+' of '+(L.ltot||0)+' words heard','سمعت '+(L.lhit||0)+' من '+(L.ltot||0)+' كلمة')}</div>`:''}
+ <div class="pword" id="sent" style="--fs:${fsFor(it[0])}px">${sentenceHTML(it,L.lbad)}</div>
  <div class="pgloss"><span class="par" dir="rtl" lang="ar">${arH(it[3]||'')}</span><span class="pen" id="en">${esc(it[1]||'')}</span></div>
+ ${L.miss?`<div class="rep"><button class="btn good" id="rep">${ico("play")} ${bi('Play it again','استمع مرة أخرى')}</button></div>`:''}
  <div class="phint">اضغط أي كلمة لتسمعها · Tap a word to hear it</div>
 </div>
 <div class="prow"><button class="linkbtn" id="more">${ico("book")} القاعدة والمزيد · Rule and more</button><button class="linkbtn" id="p2">${ico("turtle")} بطيء · Slow</button></div>
@@ -255,6 +259,38 @@ return `<div class="pwrap">
  <button class="bigbtn bnext" id="nxt"><span class="bl"><b>${L.i+1<n?'التالي':'أنهِ الوحدة'}</b><i>${L.i+1<n?'Next':'Finish unit'}</i></span><span>→</span></button>
 </div>
 </div>`}
+function listenView(u,it,n){const w=it[0].split(/\s+/).filter(Boolean);
+return `<div class="pwrap">
+<div class="pmeta">
+ <div class="pmrow"><span class="punit">${esc(u.t)}</span>${L.q?'<span class="rvt">مراجعة · Review</span>':''}<span class="pnum">${L.i+1} / ${n}</span></div>
+ <div class="pbar"><i style="width:${Math.round((L.i+1)/n*100)}%"></i></div>
+</div>
+<div class="pcenter"><div class="pcard">
+ <div class="lhead">${ico("play")} ${bi('Listen first','استمع أولًا')}</div>
+ <div class="ldots">${w.map((_,k)=>`<i style="animation-delay:${k*70}ms"></i>`).join('')}</div>
+ <div class="lcount">${bi(w.length+' words',w.length+' كلمة')}</div>
+</div>
+<div class="prow"><button class="linkbtn" id="p2">${ico("turtle")} بطيء · Slow</button></div>
+</div>
+<div id="micmsg" class="sm mut"></div>
+<div class="ltype">
+ <textarea class="in" id="lin" lang="de" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="اكتب ما سمعت · Type what you heard"></textarea>
+ <div class="row"><button class="btn good" id="lchk">افحص · Check</button><button class="btn ghost" id="lmiss">لم أسمعها · I did not catch it</button></div>
+</div>
+<div class="pbottom"><div class="pbtns one"><button class="bigbtn bplay" id="p1"><span>${ico("play")}</span><span class="bl"><b>استمع</b><i>Play</i></span></button></div></div>
+</div>`}
+function wireListen(){if(!L)return;const u=unitById(L.u),it=u.items[L.i];
+const p1=$('#p1');if(p1)p1.onclick=()=>{p1.classList.add('on');say(it[0],.95,null,()=>p1.classList.remove('on'))};
+const p2=$('#p2');if(p2)p2.onclick=()=>say(it[0],.55);
+if(!L.auto){L.auto=1;setTimeout(()=>{try{if(L&&L.ph==='listen')say(it[0],.95)}catch(e){}},420)}
+const ta=$('#lin');
+const lc=$('#lchk');if(lc)lc.onclick=()=>{const v=ta.value.trim();if(!v){ta.classList.remove('shake');void ta.offsetWidth;ta.classList.add('shake');return}
+ const c=compareSpeech(it[0],v),tot=it[0].split(/\s+/).filter(Boolean).length;
+ L.lhit=c.words.filter(x=>x.s==='ok'||x.s==='close').length;L.ltot=tot;L.lbad=c.words.filter(x=>x.s!=='ext').map(x=>x.s);
+ stepMark('listen');sfx.tap();L.ph='card';L.miss=false;render()};
+const lm=$('#lmiss');if(lm)lm.onclick=()=>{stepMark('listen');sfx.tap();L.ph='card';L.miss=true;L.lbad=null;render()};
+if(ta)ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(lc)lc.click()}});
+}
 function fsFor(t){const n=(t||'').replace(/\s+/g,' ').length;const vw=Math.min(window.innerWidth||390,430);
  if(n<=10)return Math.round(vw*0.112);if(n<=18)return Math.round(vw*0.094);if(n<=28)return Math.round(vw*0.078);
  if(n<=42)return Math.round(vw*0.064);if(n<=60)return Math.round(vw*0.055);return Math.round(vw*0.048)}
@@ -270,6 +306,7 @@ $('#wshow').onclick=()=>{const w=$('#writeWrap');if(w){const mp=$('#morePanel');
 const more=$('#more');if(more)more.onclick=()=>{const p=$('#morePanel');p.hidden=!p.hidden;if(!p.hidden){more.classList.add('on');p.scrollIntoView({block:'start'});fitRuleSoon()}else{more.classList.remove('on');p.style.maxHeight='';p.style.overflowY=''}};
 $('#t-en').onclick=()=>{S.set.en=!S.set.en;save();render();wireLoop()};
 $('#mic').onclick=()=>recordAttempt(it);
+const rep=$('#rep');if(rep)rep.onclick=()=>{rep.classList.add('on');say(it[0],.95,null,()=>rep.classList.remove('on'))};
 const ta=$('#in');[['#umk','ä'],['#umk2','ö'],['#umk3','ü'],['#umk4','ß']].forEach(([s,c])=>{const el=$(s);if(el)el.onclick=()=>{const a=ta.selectionStart;ta.setRangeText(c,a,ta.selectionEnd,'end');ta.focus()}});
 $('#chk').onclick=()=>checkWrite(it);ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();checkWrite(it)}});
 $('#nxt').onclick=advance;$('#skip').onclick=()=>advance(true);
@@ -393,7 +430,7 @@ if(!mk.length)return`<div class="ex" style="margin-top:14px;background:rgba(61,2
 return`<div class="diff" style="margin-top:14px;white-space:pre-wrap;font-weight:500">${h}</div><div class="exp">${mk.map((m,k)=>`<div class="ex lt"><b>${esc(text.slice(m.s,m.s+m.l)||'(end of text)')}</b>: ${esc(m.msg)}<div class="mut sm">${esc(GLOSS[m.cat]||GLOSS.MISC)}${arLine(AR_GLOSS[m.cat]||AR_GLOSS.MISC)}</div>${m.rep.map(r=>`<button class="fix" data-s="${m.s}" data-l="${m.l}" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div>`).join('')}</div>`}
 async function runFree(ta,out,after){const text=ta.value;if(!text.trim())return;out.innerHTML='<div class="note">'+bi('Checking...','جارٍ الفحص...')+'</div>';let html;try{const ms=await ltCheck(text);const loc=localCheck(text).filter(x=>!ms.some(m=>m.offset<=x.s&&m.offset+m.length>=x.s));html=renderMatches(text,ms.concat(loc),'lt')}catch(e){html=`<div class="banner">${bi('The online grammar checker is not reachable right now ('+(e.message||'offline')+'). Showing only the basic offline checks: capital letters, final punctuation, and nouns this app knows. Grammar is not checked.','مدقق القواعد عبر الإنترنت غير متاح الآن. أعرض فقط الفحوصات الأساسية دون إنترنت: الحروف الكبيرة وعلامات الترقيم الأخيرة والأسماء التي يعرفها التطبيق. القواعد لا تُفحص.')}</div>`+renderMatches(text,localCheck(text),'local')}
 out.innerHTML=html;$$('.fix',out).forEach(b=>b.onclick=()=>{ta.value=text.slice(0,+b.dataset.s)+b.dataset.r+text.slice(+b.dataset.s+ +b.dataset.l);sfx.tap();runFree(ta,out,after)});after&&after(html)}
-function wire(){if(route==='loop')wireLoop();if(route==='home'){$('#cont').onclick=()=>{const t=nextTarget();startItem(t.u.id,t.i)};const rv=$('#rev');if(rv)rv.onclick=()=>{const q=Object.entries(S.items).filter(([k,v])=>v.n>0&&v.m===0).map(([k])=>k.split(':')).map(a=>[a[0],+a[1]]);const f=q.shift();startItem(f[0],f[1],q)}}
+function wire(){if(route==='loop'){if(L&&L.ph==='listen')wireListen();else wireLoop()}if(route==='home'){$('#cont').onclick=()=>{const t=nextTarget();startItem(t.u.id,t.i)};const rv=$('#rev');if(rv)rv.onclick=()=>{const q=Object.entries(S.items).filter(([k,v])=>v.n>0&&v.m===0).map(([k])=>k.split(':')).map(a=>[a[0],+a[1]]);const f=q.shift();startItem(f[0],f[1],q)}}
 if(route==='path'){$$('.seg button').forEach(b=>b.onclick=()=>{trk=b.dataset.t;render()});$$('.node').forEach(n=>n.onclick=e=>{const k=e.target.closest('[data-k]');if(k){e.stopPropagation();const id=k.dataset.k,u=unitById(id);u.items.forEach((_,i)=>{const s=itemState(id,i);if(s.m<1){s.m=1;s.skipped=1}S.items[iid(id,i)]=s});save();toast(u.t+': marked as known');render();return}const u=unitById(n.dataset.u);let i=u.items.findIndex((_,i)=>itemState(u.id,i).m<1);if(i<0)i=0;startItem(u.id,i)})}
 if(route==='free'){const ta=$('#fin'),out=$('#fout');$('#fchk').onclick=()=>runFree(ta,out);[['#fu1','ä'],['#fu2','ö'],['#fu3','ü'],['#fu4','ß']].forEach(([s,c])=>$(s).onclick=()=>{ta.setRangeText(c,ta.selectionStart,ta.selectionEnd,'end');ta.focus()})}}
 function infoModal(){const tot=UNITS.reduce((a,u)=>a+u.items.length,0);const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card"><h1>Deutsch-Weg</h1><p class="mut">${bi('A personal German trainer, built for one learner, from zero to B2. One loop for every sentence: read, listen, speak, write.','مدرّب ألمانية شخصي صُنع لمتعلّم واحد، من الصفر حتى B2. حلقة واحدة لكل جملة: اقرأ، استمع، انطق، اكتب.')}</p>

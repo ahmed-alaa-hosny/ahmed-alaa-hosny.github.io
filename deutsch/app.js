@@ -283,7 +283,7 @@ function dlgCSS(){if(document.getElementById('dlgcss'))return;const s=document.c
 .lsee{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px 0 6px;text-align:center}
 .lsee b{font-size:21px;line-height:1.35;color:#eaf0ff}
 .lseeAr{font-size:14.5px;font-weight:600;color:var(--mut)}
-.ltyped{font-size:13px;color:var(--mut);margin-bottom:8px}
+.ltyped{display:flex;gap:8px;align-items:baseline;justify-content:center;font-size:13px;color:var(--mut);margin-bottom:8px}
 .ltyped b{color:#ffd9a8;font-weight:700}
 .lsee{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px 0 6px;text-align:center}
 .lsee b{font-size:21px;line-height:1.35;color:#eaf0ff}
@@ -402,7 +402,7 @@ return `<div class="pwrap">
 </div>
 <div class="pcenter"><div class="pcard">
  ${L.lbad?`<div class="lres">${bi((L.lhit||0)+' of '+(L.ltot||0)+(L.ltot===1?' word':' words')+' heard','سمعت '+(L.lhit||0)+' من '+(L.ltot||0)+' كلمة')}</div>`:''}
- ${L.ltyped?`<div class="ltyped">${bi('You wrote','كتبت')}: <b>${esc(L.ltyped)}</b></div>`:''}
+ ${L.ltyped?`<div class="ltyped"><span>كتبت · You wrote</span> <b>${esc(L.ltyped)}</b></div>`:''}
  <div class="pword" id="sent" style="--fs:${fsFor(it[0])}px">${sentenceHTML(it,L.lbad)}</div>
  <div id="glw">${glossHTML(it,L.gloss)}</div>
  ${L.miss?`<div class="rep"><button class="btn good" id="rep">${ico("play")} ${bi('Play it again','استمع مرة أخرى')}</button></div>`:''}

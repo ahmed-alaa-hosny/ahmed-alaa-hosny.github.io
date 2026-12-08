@@ -16,7 +16,7 @@ Guten Tag!|Good day! (hello)|نهارك سعيد! (تحية نهارية)|The st
 Guten Abend!|Good evening!|مساء الخير!
 Gute Nacht!|Good night!|تصبح على خير!|Only said when someone is going to bed.|تُقال فقط عندما يذهب أحد للنوم.
 Wie geht es dir?|How are you? (informal)|كيف حالك؟ (لصديق)
-Wie geht es Ihnen?|How are you? (formal)|كيف حالك؟ (بصيغة رسمية)|Ihnen is the formal "you". It starts with a capital letter.|Ihnen هي صيغة «أنت» الرسمية وتُكتب بحرف كبير.
+Wie geht es Ihnen?|How are you? (formal)|كيف حالك؟ (بصيغة رسمية)|Ihnen is the formal "you". It starts with a capital letter.|Ihnen هي صيغة المجرور (Dativ) من ضمير المخاطب الرسمي Sie.
 Mir geht es gut.|I am fine.|أنا بخير.
 Es geht mir gut, danke.|I am fine, thank you.|أنا بخير، شكرًا.
 Und dir?|And you? (informal)|وأنت؟
@@ -49,7 +49,7 @@ Entschuldigung!|Excuse me! / Sorry!|عفوًا! / آسف!
 Es tut mir leid.|I am sorry.|أنا آسف.
 Wie bitte?|Pardon? What did you say?|عفوًا؟ ماذا قلت؟
 Noch einmal, bitte.|Once more, please.|مرة أخرى من فضلك.
-Langsamer, bitte.|Slower, please.|أبطأ من فضلك.
+Langsamer, bitte.|Slower, please.|أبطأ قليلًا من فضلك.
 Einen Moment, bitte.|One moment, please.|لحظة من فضلك.
 Ich verstehe.|I understand.|أنا أفهم.
 Ich verstehe nicht.|I do not understand.|أنا لا أفهم.
@@ -171,7 +171,7 @@ Es ist drei Uhr.|It is three o'clock.|الساعة الثالثة.
 Es ist acht Uhr.|It is eight o'clock.|الساعة الثامنة.
 Es ist zwölf Uhr.|It is twelve o'clock.|الساعة الثانية عشرة.
 Es ist Viertel nach drei.|It is a quarter past three (3:15).|الساعة الثالثة والربع.
-Es ist Viertel vor vier.|It is a quarter to four (3:45).|الساعة الرابعة إلا ربعًا.
+Es ist Viertel vor vier.|It is a quarter to four (3:45).|الساعة الرابعة إلا ربع.
 Es ist fünf nach zwei.|It is five past two (2:05).|الساعة الثانية وخمس دقائق.
 Es ist zehn vor sechs.|It is ten to six (5:50).|الساعة السادسة إلا عشر دقائق.
 Es ist zwanzig nach acht.|It is twenty past eight (8:20).|الساعة الثامنة وعشرون دقيقة.
@@ -184,7 +184,7 @@ Um acht Uhr.|At eight o'clock.|في الساعة الثامنة.
 Der Termin ist um zehn Uhr.|The appointment is at ten o'clock.|الموعد في العاشرة.
 Der Zug kommt um halb neun.|The train comes at half past eight.|القطار يصل في الثامنة والنصف.`,
 {noteAr:`للسؤال عن الوقت: Wie viel Uhr ist es? أو Wie spät ist es؟ والجواب: Es ist ... Uhr.
-انتبه إلى halb: halb drei تعني الثانية والنصف (2:30) لأنها «نصف الطريق إلى الثالثة». Viertel nach تعني والربع، وViertel vor تعني إلا ربعًا. nach تعني بعد، وvor تعني قبل.`}),
+انتبه إلى halb: halb drei تعني الثانية والنصف (2:30) لأنها «نصف الطريق إلى الثالثة». Viertel nach تعني والربع، وViertel vor تعني إلا ربع. nach تعني بعد، وvor تعني قبل.`}),
 P('s0-uhr','S0','core','Uhrzeit: the clock, in full',
 `Two systems. Official (trains, shops, doctors, TV): 24 hours, said as numbers: 14:30 = vierzehn Uhr dreißig, 18:45 = achtzehn Uhr fünfundvierzig. Everyday speech: 12 hours, with halb, Viertel, nach, vor: Es ist halb drei.
 um = at an exact time (um neun Uhr). gegen = around (gegen acht). kurz nach / kurz vor = shortly after / shortly before. von ... bis ... = from ... to ...
@@ -196,7 +196,7 @@ Es ist drei Uhr nachmittags.|It is three in the afternoon.|الساعة الثا
 Um zwölf Uhr mittags.|At twelve noon.|في الثانية عشرة ظهرًا.
 Es ist drei Uhr nachts.|It is three at night.|الساعة الثالثة ليلًا.
 Es ist Viertel nach zehn.|It is a quarter past ten (10:15).|الساعة العاشرة والربع.
-Es ist Viertel vor acht.|It is a quarter to eight (7:45).|الساعة الثامنة إلا ربعًا.
+Es ist Viertel vor acht.|It is a quarter to eight (7:45).|الساعة الثامنة إلا ربع.
 Es ist kurz nach drei.|It is shortly after three.|الساعة الثالثة وبضع دقائق.
 Es ist kurz vor vier.|It is shortly before four.|الساعة الرابعة إلا قليلًا.
 Ich komme gegen acht Uhr.|I come at around eight o'clock.|آتي في حوالي الثامنة.|gegen means "around", not exact.|gegen تعني «حوالي» وليست وقتًا دقيقًا.
@@ -290,7 +290,7 @@ Die Schule ist schön.|The school is nice.|المدرسة جميلة.|sch: like 
 Ich spreche Deutsch und stehe auf.|I speak German and get up.|أتكلم الألمانية وأنهض.|sp and st at the start of a word: "shp" and "sht". tsch in Deutsch: like "ch" in "chip".|sp وst في أول الكلمة: «شب» و«شت». وtsch في Deutsch: «تش».
 Die Zeitung liegt hier.|The newspaper is here.|الجريدة هنا.|ei sounds like English "eye". ie sounds like "ee".|ei تُنطق «آي»، وie تُنطق ياء ممدودة.
 Meine neuen Freunde kommen heute.|My new friends are coming today.|أصدقائي الجدد سيأتون اليوم.|eu sounds like "oy". ei like "eye".|eu تُنطق «أوي». وei تُنطق «آي».
-Zwei Wochen sind viel Zeit.|Two weeks are a lot of time.|أسبوعان وقت كثير.|z = ts, w = v, v in "viel" = f.|z = «تس»، وw = «ڤ»، وv في viel = «ف».
+Zwei Wochen sind viel Zeit.|Two weeks are a lot of time.|أسبوعان وقت طويل.|z = ts, w = v, v in "viel" = f.|z = «تس»، وw = «ڤ»، وv في viel = «ف».
 Das ist richtig und ehrlich.|That is correct and honest.|هذا صحيح وصادق.|-ig at the end is said "ich". The r after a vowel is soft.|النهاية -ig تُنطق «ich». والراء بعد حرف العلة خفيفة.
 Der Apfel ist frisch.|The apple is fresh.|التفاحة طازجة.|pf: p and f together in one breath. Arabic has no p, so practise it slowly.|pf: «p» و«f» معاً بنفَس واحد. لا يوجد p في العربية، فتدرّب ببطء.
 Die Qualität ist gut.|The quality is good.|الجودة جيدة.|qu sounds like "kv".|qu تُنطق «كڤ».
@@ -605,7 +605,7 @@ anfangen|to begin|يبدأ
 Der Kurs fängt um neun Uhr an.|The course begins at nine o'clock.|الدورة تبدأ في التاسعة.
 aufhören|to stop, to finish|يتوقف / ينتهي
 Der Unterricht hört um zwölf Uhr auf.|The class ends at twelve o'clock.|الدرس ينتهي في الثانية عشرة.
-mitkommen|to come along|يأتي معه
+mitkommen|to come along|يأتي مع الآخرين
 Kommst du mit?|Are you coming along?|هل ستأتي معنا؟
 Er kann heute nicht mitkommen.|He cannot come along today.|لا يستطيع أن يأتي معنا اليوم.
 fernsehen|to watch TV|يشاهد التلفاز
@@ -662,7 +662,7 @@ Heute ist Samstag.|Today is Saturday.|اليوم هو السبت.
 Heute ist Sonntag.|Today is Sunday.|اليوم هو الأحد.
 Am Montag habe ich einen Termin.|On Monday I have an appointment.|يوم الاثنين لدي موعد.|"am" with a day of the week.|am مع أيام الأسبوع.
 Am Wochenende habe ich frei.|At the weekend I am off.|في عطلة نهاية الأسبوع أكون في إجازة.
-Welcher Tag ist heute?|What day is it today?|أي يوم هو اليوم؟
+Welcher Tag ist heute?|What day is it today?|ما هو اليوم؟
 der Januar|January|يناير
 der Februar|February|فبراير
 der März|March|مارس
@@ -688,7 +688,7 @@ Welches Datum ist heute?|What is the date today?|ما هو تاريخ اليوم
 الأعداد الترتيبية («الأول، الثاني»): من 1 إلى 19 نضيف -te (der vierte)، ومن 20 فما فوق نضيف -ste (der zwanzigste). والشاذة: erste وdritte وsiebte وachte. و«في الخامس من مايو» تُقال am fünften Mai.`}),
 P('a1-shop','A1','core','Shopping',
 `Useful phrases for the market and the supermarket. "Ich nehme das" means "I will take that". For prices say the number, then Euro: "zwölf Euro fünfzig".`,
-`Ich möchte ein Kilo Äpfel.|I would like a kilo of apples.|أريد كيلو من التفاح.
+`Ich möchte ein Kilo Äpfel.|I would like a kilo of apples.|أريد كيلو تفاح.
 Haben Sie Brot?|Do you have bread?|هل لديكم خبز؟
 Wo finde ich die Milch?|Where do I find the milk?|أين أجد الحليب؟
 Das ist zu teuer.|That is too expensive.|هذا غالٍ جدًا.

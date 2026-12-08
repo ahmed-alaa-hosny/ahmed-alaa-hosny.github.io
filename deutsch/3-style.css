@@ -218,7 +218,7 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:150px;backg
 .pbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#5b8cff,#7cc7ff);transition:width .3s ease}
 .pword.blurred{filter:blur(9px)}
 .pcenter{flex:1 1 auto;display:flex;flex-direction:column;gap:10px;align-items:stretch;justify-content:center;min-height:0}
-.pcenter>.pcard{width:100%;flex:0 1 auto;min-height:min(44vh,330px);position:relative;display:flex;flex-direction:column;justify-content:center;padding:26px 18px 40px}
+.pcenter>.pcard{width:100%;flex:0 1 auto;min-height:180px;position:relative;display:flex;flex-direction:column;justify-content:center;padding:22px 18px 34px}
 .pcard .pword button{font-size:var(--fs,32px);line-height:1.26}
 .phint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:11.5px;color:#6f81a6;letter-spacing:.01em}
 .pgloss .par{font-size:19px}

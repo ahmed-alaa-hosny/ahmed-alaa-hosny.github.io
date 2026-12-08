@@ -1147,7 +1147,7 @@ Die Schwester misst Fieber und Blutdruck.|The nurse measures temperature and blo
 Ich habe die Übergabe für heute Abend vorbereitet.|I have prepared the handover for this evening.|أعددت تسليم المناوبة لهذا المساء.
 Am Wochenende habe ich keinen Dienst.|At the weekend I am not on duty.|في عطلة نهاية الأسبوع ليس لدي مناوبة.
 Der Patient klagt über Schmerzen.|The patient complains of pain.|المريض يشكو من الألم.
-Die Entlassung ist für morgen geplant.|The discharge is planned for tomorrow.|الخروج مخطط له غدًا.
+Die Entlassung ist für morgen geplant.|The discharge is planned for tomorrow.|الخروج مقرر غدًا.
 Ich rufe die Station an.|I call the ward.|أتصل بالقسم.
 Können Sie mir den Dienstplan für nächste Woche schicken?|Can you send me next week's roster?|هل يمكنك إرسال جدول المناوبات للأسبوع القادم؟`,
 {noteAr:`يوم العمل في القسم. Visite هي جولة الأطباء، وÜbergabe هي تسليم المناوبة، وDienstplan جدول المناوبات، وDienst مناوبة أو خدمة.
@@ -1412,7 +1412,7 @@ Die Firma, bei der ich arbeite, ist in Berlin.|The company I work for is in Berl
 Der Bericht, den ich geschickt habe, ist fertig.|The report I sent is finished.|التقرير الذي أرسلته جاهز.|Accusative: den.|نصب: den.
 Das Zimmer, in dem der Patient liegt, ist ruhig.|The room in which the patient lies is quiet.|الغرفة التي يرقد فيها المريض هادئة.
 Ich kenne den Mann, der dort steht.|I know the man who is standing there.|أعرف الرجل الواقف هناك.
-Das ist die Ärztin, deren Termin ich habe.|That is the doctor whose appointment I have.|هذه هي الطبيبة التي عندها موعدي.|"deren" = whose, feminine.|deren تعني «التي لها».
+Das ist die Ärztin, deren Termin ich habe.|That is the doctor whose appointment I have.|هذه هي الطبيبة التي لديّ موعد عندها.|"deren" = whose, feminine.|deren تعني «التي لها».
 Die Software, die wir nutzen, ist veraltet.|The software that we use is outdated.|البرنامج الذي نستخدمه قديم.
 Der Patient, dem ich geholfen habe, ist gegangen.|The patient I helped has left.|المريض الذي ساعدته ذهب.|Dative: dem.|جر: dem.`,
 {noteAr:`الجملة الوصلية تصف اسمًا. وضمير الوصل يأخذ جنس ذلك الاسم وعدده، وحالته الإعرابية من وظيفته في الجملة الوصلية.
@@ -1455,7 +1455,7 @@ Bei Beschwerden soll der Patient die Praxis kontaktieren.|If symptoms occur the 
 Der Befund wird nachgereicht.|The findings will follow.|ستُرسل النتيجة لاحقًا.
 die Wiedervorstellung|the follow-up visit|المراجعة
 Die Wiedervorstellung ist in zwei Wochen geplant.|The follow-up visit is planned in two weeks.|المراجعة مخططة بعد أسبوعين.
-Mit kollegialen Grüßen|with collegial greetings (doctor to doctor)|مع تحياتي الزميلة`,
+Mit kollegialen Grüßen|with collegial greetings (doctor to doctor)|مع تحياتي المهنية.`,
 {noteAr:`العبارات التي يستخدمها تقرير الخروج الألماني والخطاب بين الأطباء فعليًا. التقارير غير شخصية وتُكتب بالمبني للمجهول، وتبدأ غالبًا بسبب القبول.
 وDer Patient stellte sich vor تعني «حضر المريض». وDie Behandlung wurde gut vertragen تعني «تحمّل المريض العلاج جيدًا». وMit kollegialen Grüßen تُنهي الخطاب من طبيب إلى طبيب.`}),
 P('b1-meetings','B1','core','Meetings and project language',
@@ -1507,7 +1507,7 @@ der Produktivbetrieb|live operation|التشغيل الفعلي
 die Ausfallzeit|the downtime|مدة التوقف
 die Datensicherung|the data backup|النسخ الاحتياطي
 die Anforderung|the requirement|المتطلب
-Das neue Modul wird in der Testumgebung geprüft.|The new module is tested in the test environment.|يُفحص الوحدة الجديدة في بيئة الاختبار.
+Das neue Modul wird in der Testumgebung geprüft.|The new module is tested in the test environment.|تُفحص الوحدة الجديدة في بيئة الاختبار.
 Nach der Freigabe geht es in den Produktivbetrieb.|After approval it goes into live operation.|بعد الاعتماد ينتقل إلى التشغيل الفعلي.
 Die Anbindung an das Labor muss geprüft werden.|The connection to the laboratory must be checked.|يجب فحص الربط بالمختبر.
 Die Ausfallzeit betrug zwei Stunden.|The downtime was two hours.|بلغت مدة التوقف ساعتين.

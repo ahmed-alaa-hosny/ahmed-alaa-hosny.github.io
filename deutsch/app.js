@@ -57,20 +57,14 @@ function bundlePlay(rate,onstart,onend){
  AEL.onloadedmetadata=go;
  setTimeout(()=>{try{if(!goed&&AEL.readyState>=1)go()}catch(e){}},700);
  return true}
-function say(text,rate=1,onstart,onend){
- if(!deVoice()&&bundlePlay(rate,onstart,onend))return;
- if(!canSpeak){if(bundlePlay(rate,onstart,onend))return;speechNote('audio');return}
- try{speechSynthesis.cancel()}catch(e){}
- const u=new SpeechSynthesisUtterance(text.replace(/\s+/g,' '));u.lang='de-DE';const v=deVoice();if(v)u.voice=v;u.rate=rate;u.pitch=1;
- let started=false,fell=false;
- const fallback=()=>{if(started||fell)return;fell=true;try{speechSynthesis.cancel()}catch(e){}
-  if(bundleReady()&&bundlePlay(rate,onstart,onend))return;
-  if(v)speechNote('audio');else speechNote('voice');onend&&onend()};
- u.onstart=()=>{if(fell)return;started=true;onstart&&onstart()};
- u.onerror=()=>{fallback()};
- u.onend=()=>{if(fell)return;onend&&onend()};
- try{setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){fallback()}},30)}catch(e){fallback();return}
- setTimeout(()=>{if(!started)fallback()},1200)}
+function say(text,rate=1,onstart,onend){if(!deVoice()&&bundlePlay(rate,onstart,onend))return;if(!canSpeak){speechNote('audio');return}
+try{speechSynthesis.cancel()}catch(e){}
+const u=new SpeechSynthesisUtterance(text.replace(/\s+/g,' '));u.lang='de-DE';const v=deVoice();if(v)u.voice=v;u.rate=rate;u.pitch=1;let started=false;
+u.onstart=()=>{started=true;onstart&&onstart()};
+u.onerror=()=>{if(deVoice()||!bundleReady())speechNote(deVoice()?'audio':'voice');onend&&onend()};
+u.onend=()=>{onend&&onend()};
+try{setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){speechNote('audio');onend&&onend()}},30)}catch(e){speechNote('audio');return}
+setTimeout(()=>{if(!started&&!deVoice()){if(!bundleReady())speechNote('voice');onend&&onend()}},2000)}
 // ---------- text compare ----------
 const NUM={0:'null',1:'eins',2:'zwei',3:'drei',4:'vier',5:'fünf',6:'sechs',7:'sieben',8:'acht',9:'neun',10:'zehn',11:'elf',12:'zwölf',13:'dreizehn',14:'vierzehn',15:'fünfzehn',16:'sechzehn',17:'siebzehn',18:'achtzehn',19:'neunzehn',20:'zwanzig',21:'einundzwanzig',22:'zweiundzwanzig',23:'dreiundzwanzig',30:'dreißig',40:'vierzig',50:'fünfzig',100:'hundert'};
 const normW=w=>{w=w.toLowerCase().replace(/[.,!?:;"„“”'’()…]/g,'').replace(/-/g,'');if(/^\d+$/.test(w)&&NUM[+w])w=NUM[+w];return w.replace(/ß/g,'ss')};
@@ -232,7 +226,7 @@ return `<div class="pwrap">
 </div>
 <div class="pcenter"><div class="pcard">
  <div class="pword" id="sent" style="--fs:${fsFor(it[0])}px">${sentenceHTML(it)}</div>
- <div class="pgloss"><span class="par" dir="rtl" lang="ar">${arH(it[3]||'')}</span>${S.set.en?`<span class="pen" id="en">${esc(it[1]||'')}</span>`:''}</div>
+ <div class="pgloss"><span class="par" dir="rtl" lang="ar">${arH(it[3]||'')}</span><span class="pen" id="en">${esc(it[1]||'')}</span></div>
  <div class="phint">اضغط أي كلمة لتسمعها · Tap a word to hear it</div>
 </div>
 <div class="prow"><button class="linkbtn" id="p2">${ico("turtle")} بطيء · Slow</button><button class="linkbtn" id="more">⋯ المزيد · More</button></div>
@@ -277,6 +271,24 @@ const ta=$('#in');[['#umk','ä'],['#umk2','ö'],['#umk3','ü'],['#umk4','ß']].f
 $('#chk').onclick=()=>checkWrite(it);ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();checkWrite(it)}});
 $('#nxt').onclick=advance;$('#skip').onclick=()=>advance(true);
 setTimeout(()=>{if(canSpeak&&!deVoice()&&!bundleReady())speechNote('voice')},1500)}
+function rateSelf(en,ar){const s=$('#spk');if(!s)return;
+ s.innerHTML=(en?`<div class="banner">${bi(en,ar)}</div>`:'')+`<div class="row" style="margin-top:8px"><button class="btn good sm" data-r="1">${bi('Sounded right','بدا صحيحًا')}</button><button class="btn ghost sm" data-r="0">${bi('Not yet','ليس بعد')}</button></div>`;
+ $$('#spk [data-r]').forEach(b=>b.onclick=()=>{if(b.dataset.r==='1'){stepMark('speak');L.spk=.8;sfx.good()}else sfx.bad()});fitSpk()}
+function fitSpk(){const s=$('#spk');if(!s)return;const pb=document.querySelector('.pbottom');
+ if(!s.innerHTML.trim()){s.style.maxHeight='';s.style.overflowY='';return}
+ s.style.maxHeight='';s.style.overflowY='visible';
+ const lim=(pb?pb.getBoundingClientRect().top:innerHeight-200)-10;
+ const nat=s.scrollHeight;const avail0=lim-s.getBoundingClientRect().top;
+ if(nat>avail0){const pageMax=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+  const need=Math.min(nat-avail0,200,pageMax);if(need>1)window.scrollBy(0,need)}
+ const avail=Math.max(96,lim-s.getBoundingClientRect().top);
+ s.style.maxHeight=Math.min(nat,avail)+'px';s.style.overflowY=nat>avail?'auto':'visible';s.style.overscrollBehavior='contain';s.scrollTop=0}
+const legendSeen={};
+function legendNote(){const seen=legendSeen[L.u];legendSeen[L.u]=1;
+ if(seen)return bi('Green matched, amber close, red different, dashed not heard.','أخضر مطابق، أصفر قريب، أحمر مختلف، متقطع لم يُسمع.');
+ return bi('Green: matched. Amber: close. Red: different word heard. Dashed: not heard. The browser\'s recogniser tends to guess the most likely German word, so it can be generous and it cannot judge fine accent. Treat the score as a guide, and use the slow playback to compare.','أخضر: مطابق. أصفر: قريب. أحمر: سُمعت كلمة مختلفة. متقطع: لم تُسمع. يميل المتصفح إلى تخمين أقرب كلمة ألمانية، لذلك قد يكون متساهلًا ولا يستطيع الحكم على اللكنة الدقيقة. اعتبر النتيجة دليلًا فقط، واستخدم التشغيل البطيء للمقارنة.')}
+let silentKey=null,silentN=0;
+addEventListener('resize',()=>{clearTimeout(window.__fitT);window.__fitT=setTimeout(fitSpk,120)});
 function micNote(kind){const m=$('#micmsg');if(!m)return;const T={
  denied:['Microphone is blocked for this site. Tap the lock icon next to the address, choose Permissions, allow the microphone, then tap Record again.','الميكروفون محظور لهذا الموقع. اضغط رمز القفل بجانب العنوان، اختر «الأذونات»، اسمح بالميكروفون، ثم اضغط سجّل مرة أخرى.'],
  nomedia:['This browser cannot record audio. Open the link in Chrome.','هذا المتصفح لا يستطيع التسجيل. افتح الرابط في كروم.'],
@@ -285,20 +297,23 @@ function micNote(kind){const m=$('#micmsg');if(!m)return;const T={
  error:['The microphone did not start. Check the browser permissions and try again.','لم يعمل الميكروفون. تحقّق من أذونات المتصفح وحاول مرة أخرى.']};
  const t=T[kind]||T.error;m.innerHTML=bi(t[0],t[1])}
 async function recordAttempt(it){const mic=$('#mic');
- if(!SR){micNote('nosr');$('#spk').innerHTML=`<div class="row" style="margin-top:8px"><button class="btn good sm" data-r="1">${bi('Sounded right','بدا صحيحًا')}</button><button class="btn ghost sm" data-r="0">${bi('Not yet','ليس بعد')}</button></div>`;$$('#spk [data-r]').forEach(b=>b.onclick=()=>{if(b.dataset.r==='1'){stepMark('speak');L.spk=.8;sfx.good()}else sfx.bad()});return}
+ if(!SR){micNote('nosr');rateSelf();return}
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){micNote('nomedia');return}
  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop())}
  catch(e){const n=(e&&e.name)||'';micNote(n==='NotAllowedError'||n==='SecurityError'?'denied':n==='NotFoundError'||n==='OverconstrainedError'?'nomicro':n==='NotSupportedError'?'nomedia':'error');return}
  toggleRec(it)}
 function wireLoop2(){wireLoop()}
 function toggleRec(it){const mic=$('#mic'),msg=$('#micmsg');
-if(!SR){$('#spk').innerHTML=`<div class="banner">${bi('No speech recognition here. Say it aloud, then rate yourself:','لا يوجد تعرّف على الكلام هنا. انطق الجملة بصوت عالٍ ثم قيّم نفسك:')}</div><div class="row" style="margin-top:8px"><button class="btn good sm" data-r="1">${bi('Sounded right','بدا صحيحًا')}</button><button class="btn ghost sm" data-r="0">${bi('Not yet','ليس بعد')}</button></div>`;$$('#spk [data-r]').forEach(b=>b.onclick=()=>{if(b.dataset.r==='1'){stepMark('speak');L.spk=.8;sfx.good()}else sfx.bad()});return}
+if(!SR){rateSelf('No speech recognition here. Say it aloud, then rate yourself:','لا يوجد تعرّف على الكلام هنا. انطق الجملة بصوت عالٍ ثم قيّم نفسك:');return}
 if(rec){try{rec.stop()}catch(e){}return}
 if(canSpeak){try{speechSynthesis.cancel()}catch(e){}};
 const r=new SR();rec=r;r.lang='de-DE';r.interimResults=true;r.maxAlternatives=3;r.continuous=false;let got=false;
 r.onstart=()=>{mic.classList.add('rec');msg.innerHTML=bi('Listening... say the sentence, then tap again or pause.','أنا أستمع... انطق الجملة ثم المس مرة أخرى أو توقف.');sfx.tap();buzz(15)};
 r.onresult=e=>{const res=e.results[e.results.length-1];if(!res.isFinal){msg.innerHTML=bi('Hearing: '+res[0].transcript,'أسمع: '+res[0].transcript);return}got=true;let best=null;for(let k=0;k<res.length;k++){const c=compareSpeech(it[0],res[k].transcript);if(!best||c.score>best.c.score)best={c,t:res[k].transcript}}showSpeech(it,best.c,best.t)};
-r.onerror=e=>{const m={'not-allowed':['Microphone blocked. Allow microphone access for this site in the browser settings, then try again.','الميكروفون محظور. اسمح لهذا الموقع باستخدام الميكروفون من إعدادات المتصفح ثم حاول مرة أخرى.'],'service-not-allowed':['Speech recognition is blocked on this device or browser.','التعرّف على الكلام محظور في هذا الجهاز أو المتصفح.'],'no-speech':['I did not hear anything. Move closer and try again.','لم أسمع شيئًا. اقترب من الميكروفون وحاول مرة أخرى.'],'audio-capture':['No microphone found.','لم يُعثر على ميكروفون.'],'network':['Speech recognition needs an internet connection.','التعرّف على الكلام يحتاج إلى اتصال بالإنترنت.'],'language-not-supported':['German speech recognition is not available in this browser.','التعرّف على الكلام الألماني غير متاح في هذا المتصفح.']}[e.error]||['Recognition stopped ('+e.error+').','توقف التعرّف على الكلام.'];msg.innerHTML=bi(m[0],m[1]);got=true};
+r.onerror=e=>{const m={'not-allowed':['Microphone blocked. Allow microphone access for this site in the browser settings, then try again.','الميكروفون محظور. اسمح لهذا الموقع باستخدام الميكروفون من إعدادات المتصفح ثم حاول مرة أخرى.'],'service-not-allowed':['Speech recognition is blocked on this device or browser.','التعرّف على الكلام محظور في هذا الجهاز أو المتصفح.'],'no-speech':['I did not hear anything. Move closer and try again.','لم أسمع شيئًا. اقترب من الميكروفون وحاول مرة أخرى.'],'audio-capture':['No microphone found.','لم يُعثر على ميكروفون.'],'network':['Speech recognition needs an internet connection.','التعرّف على الكلام يحتاج إلى اتصال بالإنترنت.'],'language-not-supported':['German speech recognition is not available in this browser.','التعرّف على الكلام الألماني غير متاح في هذا المتصفح.']}[e.error]||['Recognition stopped ('+e.error+').','توقف التعرّف على الكلام.'];
+ if(e.error==='no-speech'){const sk=iid(L.u,L.i);if(silentKey!==sk){silentKey=sk;silentN=0}silentN++;
+  if(silentN>=2){got=true;rateSelf('Your phone is not hearing you. Say it aloud, then rate yourself:','ميكروفون هاتفك لا يسمعك. انطق الجملة بصوت عالٍ ثم قيّم نفسك:');return}}
+ msg.innerHTML=bi(m[0],m[1]);got=true};
 r.onend=()=>{mic.classList.remove('rec');rec=null;if(!got)msg.innerHTML=bi('I did not catch that. Tap the microphone and try again.','لم ألتقط ذلك. المس الميكروفون وحاول مرة أخرى.')};
 try{r.start()}catch(e){rec=null;msg.innerHTML=bi('Could not start the microphone.','تعذّر تشغيل الميكروفون.')}}
 function showSpeech(it,c,heard){const pct=Math.round(c.score*100);const col=pct>=80?'#3ddc97':pct>=50?'#ffc857':'#ff6b7a';
@@ -306,9 +321,9 @@ const bad=c.words.filter(w=>w.s==='bad'||w.s==='close'||w.s==='miss');const tips
 $('#spk').innerHTML=`<div class="score">${ringSVG(c.score,86,9,col,pct+'%','match')}<div><b>${pct>=90?bi('Very clear.','واضح جدًا.'):pct>=70?bi('Good, a few words to fix.','جيد، بعض الكلمات تحتاج إلى تصحيح.'):pct>=40?bi('Getting there. Listen again and repeat.','اقتربت. استمع مرة أخرى وكرّر.'):bi('Not recognised well. Listen, then try again.','لم أتعرّف عليها جيدًا. استمع ثم حاول مرة أخرى.')}</b><div class="mut sm">${bi('I heard: "'+heard+'"','سمعتُ: «'+heard+'»')}</div></div></div>
 <div class="words">${c.words.map((w,k)=>`<div class="w ${w.s==='ok'?'ok':w.s==='close'?'close':w.s==='bad'?'bad':w.s==='miss'?'miss':'ext'}" style="animation-delay:${k*60}ms">${esc(w.w)}${w.h&&w.s!=='ok'?`<small>${tx('heardL')}: ${esc(w.h)}</small>`:w.s==='miss'?'<small>'+tx('notHeard')+'</small>':''}</div>`).join('')}</div>
 ${tips.length?`<div class="tips">${tips.slice(0,3).map(t=>`<div class="tip"><b>${esc(t.w)}</b>: ${esc(t.m)}${arLine(AR_TIP[t.k])}</div>`).join('')}</div>`:''}
-<div class="note">${bi('Green: matched. Amber: close. Red: different word heard. Dashed: not heard. The browser\'s recogniser tends to guess the most likely German word, so it can be generous and it cannot judge fine accent. Treat the score as a guide, and use the slow playback to compare.','أخضر: مطابق. أصفر: قريب. أحمر: سُمعت كلمة مختلفة. متقطع: لم تُسمع. يميل المتصفح إلى تخمين أقرب كلمة ألمانية، لذلك قد يكون متساهلًا ولا يستطيع الحكم على اللكنة الدقيقة. اعتبر النتيجة دليلًا فقط، واستخدم التشغيل البطيء للمقارنة.')}</div>`;
+<div class="note">${legendNote()}</div>`;
 L.spk=Math.max(L.spk||0,c.score);animRings($('#spk'));$$('#spk .w').forEach(w=>w.onclick=()=>{if(w.classList.contains('ext'))return;say(w.firstChild.textContent,.7)});
-if(c.score>=.7){stepMark('speak');sfx.good();buzz([20,40,20])}else{sfx.bad();buzz(40)}$('#micmsg').innerHTML=bi('Tap the microphone to try again.','المس الميكروفون للمحاولة مرة أخرى.')}
+if(c.score>=.7){stepMark('speak');sfx.good();buzz([20,40,20])}else{sfx.bad();buzz(40)}$('#micmsg').innerHTML=bi('Tap the microphone to try again.','المس الميكروفون للمحاولة مرة أخرى.');fitSpk()}
 async function checkWrite(it){const ta=$('#in'),v=ta.value.trim();if(!v)return;const r=compareWrite(it[0],v),box=$('#wr'),card=$('#loopc');
 if(r.ok){const dif=`<div class="diff">${r.diff.map(d=>`<span class="ok">${esc(d.w)}</span>`).join(' ')}</div>`;
  if(L.revealed){box.innerHTML=dif+`<div class="note">${bi('That matches, but you revealed the sentence, so it does not count as a written answer. Close the drill, open it again and type it from memory to earn it.','الجملة مطابقة، لكنك أظهرت الجملة، لذلك لا تُحتسب كتابةً. أغلق التمرين وافتحه مرة أخرى واكتبها من ذاكرتك لتُحتسب.')}</div>`;complete(true);return}

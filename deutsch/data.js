@@ -40,7 +40,7 @@ P('s0-polite','S0','core','Polite phrases for shops and offices',
 Entschuldigung gets someone's attention and also means "sorry" for a small thing. Es tut mir leid is a real apology.`,
 `Danke!|Thank you!|شكرًا!
 Danke schön!|Thank you very much!|شكرًا جزيلًا!
-Vielen Dank!|Many thanks!|شكرًا كثيرًا!
+Vielen Dank!|Many thanks!|ألف شكر!
 Bitte!|You are welcome! / Please|عفوًا! / من فضلك|Bitte means both "please" and "you are welcome".|كلمة Bitte تعني «من فضلك» و«عفوًا» معًا.
 Bitte schön.|Here you are.|تفضّل.
 Gern geschehen.|My pleasure.|على الرحب والسعة.
@@ -54,7 +54,7 @@ Einen Moment, bitte.|One moment, please.|لحظة من فضلك.
 Ich verstehe.|I understand.|أنا أفهم.
 Ich verstehe nicht.|I do not understand.|أنا لا أفهم.
 Sprechen Sie Englisch?|Do you speak English?|هل تتكلم الإنجليزية؟
-Ich spreche ein bisschen Deutsch.|I speak a little German.|أتكلم القليل من الألمانية.
+Ich spreche ein bisschen Deutsch.|I speak a little German.|أتحدث الألمانية قليلًا.
 Können Sie mir helfen?|Can you help me?|هل يمكنك مساعدتي؟
 Wo ist die Toilette?|Where is the toilet?|أين الحمّام؟
 Was kostet das?|How much is that?|بكم هذا؟
@@ -62,7 +62,7 @@ Ich möchte bezahlen.|I would like to pay.|أريد أن أدفع.
 Guten Appetit!|Enjoy your meal!|بالهناء والشفاء!
 Gesundheit!|Bless you! (after a sneeze)|يرحمك الله! (عند العطس)
 Viel Glück!|Good luck!|حظًا موفقًا!
-Alles Gute!|All the best!|كل التمنيات الطيبة!
+Alles Gute!|All the best!|أطيب التمنيات!
 Schönen Tag noch!|Have a nice day!|يومًا سعيدًا!`,
 {noteAr:`هذه العبارات تفتح لك الأبواب في المحل والمكتب والمستشفى. قل Bitte وDanke كثيرًا، فالألمان ينتبهون لذلك.
 Entschuldigung تلفت انتباه شخص وتعني «عفوًا» في الأمور الصغيرة. أما Es tut mir leid فهي اعتذار حقيقي.`}),

@@ -198,7 +198,7 @@ function openSettings(){infoModal();setTimeout(()=>{const c=document.querySelect
 function toggleNavSheet(){const ex=document.getElementById('navsheet');if(ex){ex.remove();return}const d=document.createElement('div');d.id='navsheet';d.className='navsheet';d.innerHTML=[[ 'path',bi('المسار','Path')],['set',bi('الإعدادات','Settings')],['home',bi('الرئيسية','Home')]].map(x=>`<button data-r="${x[0]}">${x[1]}</button>`).join('');document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(!b)return;sfx.tap();closeNavSheet();const r=b.dataset.r;if(r==='set')openSettings();else go(r)}}
 const sndL=()=>tx('sound')+': '+tx(S.set.snd?'on':'off');const goalL=()=>tx('goal')+': '+S.set.goal+' '+tx('rounds');const langL=()=>tx('lang')+': '+tx(S.set.lang==='de'?'modeDe':S.set.lang==='ae'?'modeAe':'modeAuto');
 function go(r){route=r;if(r!=='loop'){stopAll()}render();scrollTo({top:0});$$('nav.dock button').forEach(b=>b.classList.toggle('on',b.dataset.r===r))}
-function stopAll(){try{rec&&rec.abort()}catch(e){}rec=null;if(canSpeak){try{speechSynthesis.cancel()}catch(e){}}}
+function stopAll(){try{rec&&rec.abort()}catch(e){}rec=null;try{dlgStop()}catch(e){}if(canSpeak){try{speechSynthesis.cancel()}catch(e){}}}
 function header(){const st=curStreak();return`<header class="top"><div class="logo"><div class="flag"><b></b><b></b><b></b></div><div>Deutsch-Weg<small>Null bis B2</small></div></div><div class="sp"></div><div class="chip fire hstat" title="Day streak">${ico("flame")} <span>${st}</span><small>أيام</small></div><div class="chip hstat" title="XP, points">${ico("bolt")} <span>${S.xp}</span><small>XP</small></div><button class="icon-b" id="info" aria-label="About">${ico("info")}</button></header>`}
 function render(){navRender();const v=route==='home'?home():route==='path'?pathView():route==='loop'?loopView():freeView();app().innerHTML=header()+`<main class="view" id="v">${v}</main>`;$('#info').onclick=infoModal;wire();animRings(app())}
 // ---------- HOME ----------
@@ -223,11 +223,133 @@ const cur=nextTarget().u.id;
 LEVELS.forEach(l=>{const us=UNITS.filter(u=>u.lvl===l.id&&u.trk===trk);if(!us.length)return;const p=levelProg(l.id,trk);h+=`<div class="lvhead"><b>${lvName(l.id)}</b><span class="mut sm">${esc(l.sub)}</span></div><div class="bar"><i style="width:${p.t?p.d/p.t*100:0}%"></i></div><div class="sm mut">${cntLine(p.d+' / '+p.t)}</div><div class="path">${us.map((u,k)=>{const d=unitDone(u.id),n=u.items.length;return`<button class="node ${d===n?'done':''} ${u.id===cur?'cur':''}" data-u="${u.id}" style="animation-delay:${k*60}ms"><div class="nrow">${ringSVG(d/n,52,6,'url(#g)',d===n?'✓':d,'')}<div class="ntx"><div class="t">${esc(u.t)}</div><div class="s">${cntLine(n)}${u.trk==='health'?'<i class="tagh">'+arOnly('الصحة')+'</i>':''}</div></div></div>${d<n?`<span class="skipb" data-k="${u.id}">${tx('know')}</span>`:''}</button>`}).join('')}</div>`});
 const pend=PENDING.filter(u=>u.trk===trk).length;const pmsg=pend>0?bi('Still being built. Only units that are checked and have Arabic explanations are shown. '+(trk==='core'?'Stage 0 and A1 come first, then A2, B1 and B2.':'The health track starts at A1 and grows with the core path.')+' '+pend+' more units are in preparation and are not shown yet.','ما زال البناء مستمرًا. لا تظهر هنا إلا الوحدات التي روجعت وفيها شرح بالعربية. '+(trk==='core'?'تأتي المرحلة صفر وA1 أولًا، ثم A2 وB1 وB2.':'يبدأ مسار الصحة من A1 وينمو مع المسار الأساسي.')+' هناك '+pend+' وحدات أخرى قيد الإعداد ولم تظهر بعد.'):bi('Every unit through B2 is here. A second review pass over the grammar and the Arabic is still running.','كل الوحدات حتى B2 موجودة هنا. وما زالت مراجعة ثانية للقواعد والعربية جارية.');h+=`<div class="card" style="margin-top:22px">${pmsg}</div>`;
 return h}
+// ---------- DIALOGUE ITEMS (A2 listening) ----------
+const DLGS=[{
+ id:'dlg-a2-01',lvl:'A2',trk:'core',t:'حوار · Am Empfang',audio:'dlg-a2-01.b64',
+ off:[0,4162,5698,9499,13979,15738,20090,22371],
+ turns:[
+  ['A','Guten Morgen. Ich habe um zehn Uhr einen Termin bei Doktor Weber.','Good morning. I have an appointment with Dr Weber at ten.','صباح الخير، عندي موعد مع دكتور فيبر الساعة عشرة.'],
+  ['B','Wie heißen Sie bitte?','What is your name, please?','اسم حضرتك إيه؟'],
+  ['A','Ahmed Alaa. Ich habe den Termin gestern am Telefon gemacht.','Ahmed Alaa. I made the appointment on the phone yesterday.','أحمد علاء. أنا عملت الموعد أمس على التليفون.'],
+  ['B','Moment, ich schaue nach. Ich finde Sie nicht. Haben Sie die Überweisung dabei?','One moment, let me check. I cannot find you. Do you have the referral with you?','لحظة، أشوف. مش لاقي حضرتك. معاك ورقة التحويل؟'],
+  ['A','Ja, hier bitte.','Yes, here you are.','أيوه، اتفضلي.'],
+  ['B','Danke. Warten Sie bitte im zweiten Stock, Zimmer zweihundertvierzehn.','Thank you. Please wait on the second floor, room two hundred and fourteen.','شكرًا. استنى من فضلك في الدور التاني، أوضة مية وأربعتاشر.'],
+  ['A','Entschuldigung, wo ist der Aufzug?','Excuse me, where is the lift?','لو سمحتي، الأسانسير فين؟'],
+  ['B','Gleich links, hinter der Kaffeemaschine.','Just on the left, behind the coffee machine.','على الشمال على طول، ورا ماكينة القهوة.']
+ ],
+ qs:[
+  {q:'Wo soll Ahmed warten?',en:'Where should Ahmed wait?',opts:['Im Erdgeschoss','Im zweiten Stock, Zimmer 214','Vor der Kaffeemaschine'],a:1},
+  {q:'Was braucht die Frau am Empfang von ihm?',en:'What does the woman at reception need from him?',opts:['Seinen Ausweis','Die Überweisung','Seine Telefonnummer'],a:1}
+ ],
+ ar:'أحمد عنده موعد مع دكتور فيبر الساعة عشرة. الموظفة مش لاقية اسمه في النظام، فبتطلب منه ورقة التحويل، وبعدين تدله على مكان الانتظار وعلى الأسانسير.',
+ vocab:[['der Termin','الموعد'],['die Überweisung','ورقة التحويل'],['der Aufzug','الأسانسير'],['der zweite Stock','الدور التاني'],['warten','يستنى']],
+ gram:[['أمر الاحترام: الفعل ثم Sie','Warten Sie bitte im zweiten Stock.','استنى من فضلك في الدور التاني.'],['سؤال بـ wo: الأداة ثم الفعل','Wo ist der Aufzug?','الأسانسير فين؟']],
+ street:[
+  ['Wie heißen Sie bitte?','Wie war noch mal Ihr Name?','اسم حضرتك إيه تاني؟'],
+  ['Moment, ich schaue nach.','Moment mal, ich guck mal nach.','لحظة، أشوف.'],
+  ['Haben Sie die Überweisung dabei?','… haben Sie die Überweisung dabei, ne?','معاك ورقة التحويل، صح؟']
+ ]
+}];
+let DLGURL=null,DLGA=null,DLGT=null;
+function dlgCSS(){if(document.getElementById('dlgcss'))return;const s=document.createElement('style');s.id='dlgcss';s.textContent=`
+.dcard{justify-content:flex-start;min-height:0;padding:16px 14px 20px}
+.dhh{display:block;font-weight:500;font-size:11.5px;color:var(--mut);margin-top:3px}
+.dqwrap{display:flex;flex-direction:column;gap:18px;margin-top:14px;width:100%}
+.dqt{font-weight:800;font-size:15.5px;line-height:1.45;color:#eaf0ff}
+.dqe{display:block;font-weight:500;font-size:12.5px;color:var(--mut);margin-top:3px}
+.dopts{display:grid;gap:8px;margin-top:10px}
+.dopt{text-align:start;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(30,48,98,.45);font-size:14.5px;color:#dbe4ff;line-height:1.4;transition:border-color .18s,background .18s}
+.dopt.ok{border-color:rgba(61,220,151,.6);background:rgba(61,220,151,.14);color:#a9f5d0}
+.dopt.bad{border-color:rgba(255,107,122,.55);background:rgba(255,107,122,.12);color:#ffc3c9}
+.dwrap{display:flex;flex-direction:column;gap:7px;width:100%;margin-top:12px}
+.dline{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;padding:10px 12px;border-radius:14px;border:1px solid transparent;background:rgba(20,34,72,.5);transition:border-color .18s,background .18s}
+.dline.on{border-color:rgba(91,140,255,.55);background:rgba(91,140,255,.16)}
+.dspk{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;background:rgba(91,140,255,.3);color:#dce7ff;margin-top:1px}
+.dspk.b{background:rgba(53,224,194,.24);color:#c5fff2}
+.dtx{font-size:15px;line-height:1.5;color:#eaf0ff}
+.dtar{display:none;font-size:13.5px;line-height:1.6;color:var(--mut);margin-top:5px}
+.dwrap.ar .dtar{display:block}
+.dnotes{width:100%;margin-top:18px}
+.dnt{font-weight:800;font-size:13px;color:#c6d3ef;margin:16px 0 7px;letter-spacing:.01em}
+.dpar{font-size:14.5px;line-height:1.85;color:#dfe7ff}
+.dv{display:grid;grid-template-columns:1fr auto;gap:7px 12px;font-size:14px;align-items:baseline}
+.dg{color:#eaf0ff;font-weight:600}
+.dga{color:var(--mut)}
+.dgr{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:13px;border:1px solid var(--line);background:rgba(20,34,72,.45);margin-bottom:8px;font-size:14px}
+.dgi{color:#b9c8ec;font-style:italic}
+.dsm{font-size:12px;color:var(--mut);margin:-2px 0 8px}
+.dstreet{padding:11px 12px;border-radius:13px;border:1px solid rgba(255,200,87,.28);background:rgba(255,200,87,.07);margin-bottom:8px}
+.dst{font-size:14px;color:#ffe6ad}
+.dss{font-size:14px;color:#eaf0ff;font-weight:700;margin-top:3px}
+.dstreet .dga{font-size:13px;margin-top:4px;display:block}
+`;document.head.appendChild(s)}
+function dlgSrc(d){if(DLGURL)return Promise.resolve(DLGURL);return fetch(d.audio,{cache:'force-cache'}).then(r=>r.text()).then(t=>{const b=atob(t.replace(/\s+/g,''));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);DLGURL=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}));return DLGURL})}
+function dlgStop(){try{clearTimeout(DLGT)}catch(e){}try{if(DLGA)DLGA.pause()}catch(e){}}
+function dlgPlay(d,idx,rate){return dlgSrc(d).then(url=>{if(!DLGA){DLGA=new Audio(url);DLGA.preload='auto'}
+ const a=DLGA;dlgStop();a.playbackRate=rate||1;
+ const from=(idx==null?0:d.off[idx])/1000;
+ const to=idx==null?null:(d.off[idx+1]!=null?d.off[idx+1]/1000:null);
+ try{a.currentTime=from}catch(e){}
+ const p=a.play();if(p&&p.catch)p.catch(()=>toast('الصوت لم يبدأ · Audio did not start'));
+ if(to!=null){const ms=Math.max(300,(to-from)*1000/(rate||1)+80);DLGT=setTimeout(()=>{try{a.pause()}catch(e){}},ms)}
+ return true}).catch(()=>{toast('تعذّر تحميل الصوت · Audio did not load')})}
+const dlgUnit=d=>({id:d.id,lvl:d.lvl,trk:d.trk,t:d.t,items:[[d.turns[0][1],'','','']],dlg:d});
+DLGS.forEach(d=>{if(!unitById(d.id))UNITS.push(dlgUnit(d))});
+function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='play';L.qa={};L.qright=0}
+ const head=`<div class="pmeta"><div class="pmrow"><span class="punit">${esc(u.t)}</span>${L.q?'<span class="rvt">مراجعة · Review</span>':''}<span class="pnum">${L.i+1} / ${n}</span></div><div class="pbar"><i style="width:100%"></i></div></div>`;
+ if(L.dp==='play')return `<div class="pwrap">${head}
+<div class="pcenter"><div class="pcard">
+ <div class="lhead">${ico('hp')} ${bi('Listen first','استمع أولًا')}</div>
+ <div class="ldots">${d.turns.map((t,k)=>`<i style="animation-delay:${k*70}ms"></i>`).join('')}</div>
+ <div class="lcount"><span>${bi(d.turns.length+' turns · about 25 seconds',d.turns.length+' أدوار · حوالي ٢٥ ثانية')}</span><span style="margin-top:6px">${bi('A conversation at a reception desk. No text yet.','حوار على استقبال عيادة. بدون نص حتى الآن.')}</span></div>
+</div>
+<div class="prow"><button class="linkbtn" id="dslow">${ico('turtle')} بطيء · Slow</button></div></div>
+<div class="pbottom"><div class="pbtns one"><button class="bigbtn bplay" id="p1"><span>${ico('play')}</span><span class="bl"><b>استمع</b><i>Play</i></span></button></div>
+<button class="bigbtn bnext" id="dq"><span class="bl"><b>الأسئلة</b><i>Two questions</i></span><span>→</span></button></div></div>`;
+ if(L.dp==='q'){const done=Object.keys(L.qa).length>=d.qs.length;
+  const qs=d.qs.map((q,qi)=>{const picked=L.qa[qi];const opts=q.opts.map((o,oi)=>{const st=picked==null?'':(oi===q.a?'ok':(oi===picked?'bad':''));return `<button class="dopt ${st}" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`}).join('');
+   return `<div class="dq"><div class="dqt">${qi+1}. ${esc(q.q)}<span class="dqe">${esc(q.en)}</span></div><div class="dopts">${opts}</div></div>`}).join('');
+  return `<div class="pwrap">${head}<div class="pcenter"><div class="pcard dcard"><div class="lhead">${bi('Two questions','سؤالان')}<span class="dhh">${bi('Answer before you read the text','أجب قبل أن تقرأ النص')}</span></div><div class="dqwrap">${qs}</div></div></div>
+<div class="pbottom"><button class="bigbtn bnext" id="dtx" ${done?'':'style="opacity:.45"'}><span class="bl"><b>أظهر النص</b><i>Show the transcript</i></span><span>→</span></button></div></div>`}
+ const lines=d.turns.map((t,k)=>`<button class="dline" data-k="${k}"><span class="dspk ${t[0]==='B'?'b':''}">${t[0]}</span><span class="dtx">${esc(t[1])}<span class="dtar" dir="rtl" lang="ar">${arH(t[3])}</span></span></button>`).join('');
+ return `<div class="pwrap">${head}
+<div class="pcenter"><div class="pcard dcard">
+ <div class="lhead">${bi('The transcript','النص')}<span class="dhh">${bi('Tap a line to hear it again','المس أي سطر لتسمعه مرة أخرى')}</span></div>
+ <div class="dwrap ${L.dgl?'ar':''}" id="dwrap">${lines}</div>
+ <button class="glchip" id="dgl" style="margin-top:12px">${ico('bulb')} ${bi('Arabic','العربية')}</button>
+ <div class="dnotes">
+  <div class="dnt">${bi('What happened','المعنى')}</div><div class="dpar" dir="rtl" lang="ar">${arH(d.ar)}</div>
+  <div class="dnt">${bi('Words','مفردات')}</div><div class="dv">${d.vocab.map(v=>`<span class="dg">${esc(v[0])}</span><span class="dga" dir="rtl" lang="ar">${arH(v[1])}</span>`).join('')}</div>
+  <div class="dnt">${bi('Grammar','قواعد')}</div>${d.gram.map(g=>`<div class="dgr"><b>${esc(g[0])}</b><span class="dgi">${esc(g[1])}</span><span class="dga" dir="rtl" lang="ar">${arH(g[2])}</span></div>`).join('')}
+  <div class="dnt">${bi('Street German beside the standard form','ألماني الشارع بجانب الصيغة الفصحى')}</div>
+  ${d.street.map(s=>`<div class="dstreet"><div class="dst">${esc(s[0])}</div><div class="dss">${esc(s[1])}</div><div class="dga" dir="rtl" lang="ar">${arH(s[2])}</div></div>`).join('')}
+ </div>
+</div></div>
+<div class="pbottom"><div class="pbtns one"><button class="bigbtn bplay" id="p1"><span>${ico('play')}</span><span class="bl"><b>استمع للكل</b><i>Play all</i></span></button></div>
+<button class="bigbtn bnext" id="dfin"><span class="bl"><b>أنهِ الحوار</b><i>Finish</i></span><span>→</span></button></div></div>`}
+function wireDlg(){if(!L)return;const u=unitById(L.u),d=u.dlg;
+ const p1=$('#p1');if(p1)p1.onclick=()=>{p1.classList.add('on');sfx.tap();dlgPlay(d,null,1)};
+ const sl=$('#dslow');if(sl)sl.onclick=()=>{sfx.tap();dlgPlay(d,null,.75)};
+ const dq=$('#dq');if(dq)dq.onclick=()=>{dlgStop();L.dp='q';sfx.tap();render()};
+ $$('.dopt').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q,oi=+b.dataset.o;if(L.qa[qi]!=null)return;L.qa[qi]=oi;if(oi===d.qs[qi].a){L.qright++;sfx.good()}else{sfx.bad();buzz(40)}render()});
+ const dtx=$('#dtx');if(dtx)dtx.onclick=()=>{if(Object.keys(L.qa).length<d.qs.length)return;L.dp='txt';sfx.tap();render()};
+ $$('.dline').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;$$('.dline').forEach(x=>x.classList.remove('on'));b.classList.add('on');sfx.tap();dlgPlay(d,k,1)});
+ const g=$('#dgl');if(g)g.onclick=()=>{L.dgl=!L.dgl;const w=$('#dwrap');if(w)w.classList.toggle('ar',L.dgl);g.classList.toggle('on',L.dgl);sfx.tap()};
+ const fin=$('#dfin');if(fin)fin.onclick=dlgFinish}
+function dlgFinish(){const u=unitById(L.u),d=u.dlg,k=iid(L.u,L.i),st=itemState(L.u,L.i);
+ st.m=Math.min(3,(st.m||0)+1);st.n=(st.n||0)+1;st.lis=1;st.wr=(L.qright>=d.qs.length)?1:0;st.t=Date.now();S.items[k]=st;
+ const perfect=L.qright>=d.qs.length;const xp=10+(perfect?10:0);S.xp+=xp;
+ if(perfect)clearRev(k);else addRev(L.u,L.i);
+ bump();save();sfx.good();buzz([30,50,30,50,60]);confetti(perfect?100:50);toast('+'+xp+' XP');
+ const hs=$$('header .chip');if(hs[1])hs[1].lastElementChild.textContent=S.xp;if(hs[0])hs[0].lastElementChild.textContent=curStreak();
+ advance()}
+dlgCSS();
+
 // ---------- LOOP ----------
 function startItem(u,i,queue){const un=unitById(u);S.cur={u,i};save();const st=itemState(u,i);const mastered=!!(st.lis&&st.spk>0&&st.wr);L={u,i,q:queue||null,steps:{read:false,listen:false,speak:false,write:false},spk:null,mistakes:0,revealed:false,done:false,slow:false,ph:mastered?'card':'listen',gloss:false,miss:false,lbad:null,lhit:0,ltot:0,auto:0};go('loop')}
 function glossHTML(it,on){return on?`<div class="pgloss" id="gloss"><span class="par" dir="rtl" lang="ar">${arH(it[3]||'')}</span><span class="pen" id="en">${esc(it[1]||'')}</span></div><button class="linkbtn gllhide" id="glh">${bi('Hide','أخفِ')}</button>`:`<button class="glchip" id="gl">${ico('bulb')} ${bi('Meaning','المعنى')}</button>`}
 function sentenceHTML(it,marks){const ms=marks||null;return it[0].split(/\s+/).map((w,k)=>{const s=ms?ms[k]:null;const c=s==='ok'?'lok':s==='close'?'lclose':(s==='bad'||s==='miss')?'lbad':'';return `<button data-w="${esc(w)}" class="${c}" style="animation-delay:${k*45}ms">${esc(w)}</button>`}).join('')}
-function loopView(){if(!L)return home();const u=unitById(L.u),it=u.items[L.i],n=u.items.length;CURSP={u:u.id,i:L.i};
+function loopView(){if(!L)return home();const u=unitById(L.u),it=u.items[L.i],n=u.items.length;CURSP={u:u.id,i:L.i};if(u.dlg)return dlgView(u,it,n);
 if(L.ph==='listen'&&!canSpeak&&!bundleReady())L.ph='card';
 if(L.ph==='listen')return listenView(u,it,n);
 const dsk=(!canSpeak||(VOICES.length&&!deVoice()&&!bundleReady()))?(!canSpeak?'audio':(VOICES.length&&!deVoice()?'voice':'')):'';
@@ -440,7 +562,7 @@ if(!mk.length)return`<div class="ex" style="margin-top:14px;background:rgba(61,2
 return`<div class="diff" style="margin-top:14px;white-space:pre-wrap;font-weight:500">${h}</div><div class="exp">${mk.map((m,k)=>`<div class="ex lt"><b>${esc(text.slice(m.s,m.s+m.l)||'(end of text)')}</b>: ${esc(m.msg)}<div class="mut sm">${esc(GLOSS[m.cat]||GLOSS.MISC)}${arLine(AR_GLOSS[m.cat]||AR_GLOSS.MISC)}</div>${m.rep.map(r=>`<button class="fix" data-s="${m.s}" data-l="${m.l}" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div>`).join('')}</div>`}
 async function runFree(ta,out,after){const text=ta.value;if(!text.trim())return;out.innerHTML='<div class="note">'+bi('Checking...','جارٍ الفحص...')+'</div>';let html;try{const ms=await ltCheck(text);const loc=localCheck(text).filter(x=>!ms.some(m=>m.offset<=x.s&&m.offset+m.length>=x.s));html=renderMatches(text,ms.concat(loc),'lt')}catch(e){html=`<div class="banner">${bi('The online grammar checker is not reachable right now ('+(e.message||'offline')+'). Showing only the basic offline checks: capital letters, final punctuation, and nouns this app knows. Grammar is not checked.','مدقق القواعد عبر الإنترنت غير متاح الآن. أعرض فقط الفحوصات الأساسية دون إنترنت: الحروف الكبيرة وعلامات الترقيم الأخيرة والأسماء التي يعرفها التطبيق. القواعد لا تُفحص.')}</div>`+renderMatches(text,localCheck(text),'local')}
 out.innerHTML=html;$$('.fix',out).forEach(b=>b.onclick=()=>{ta.value=text.slice(0,+b.dataset.s)+b.dataset.r+text.slice(+b.dataset.s+ +b.dataset.l);sfx.tap();runFree(ta,out,after)});after&&after(html)}
-function wire(){if(route==='loop'){if(L&&L.ph==='listen')wireListen();else wireLoop()}if(route==='home'){$('#cont').onclick=()=>{const d=revDue();if(d.length)return startRev(d);const t=nextTarget();startItem(t.u.id,t.i)};const rv=$('#rev');if(rv)rv.onclick=()=>{const q=Object.entries(S.items).filter(([k,v])=>v.n>0&&v.m===0).map(([k])=>k.split(':')).map(a=>[a[0],+a[1]]);const f=q.shift();startItem(f[0],f[1],q)}}
+function wire(){if(route==='loop'){if(L&&unitById(L.u)&&unitById(L.u).dlg)wireDlg();else if(L&&L.ph==='listen')wireListen();else wireLoop()}if(route==='home'){$('#cont').onclick=()=>{const d=revDue();if(d.length)return startRev(d);const t=nextTarget();startItem(t.u.id,t.i)};const rv=$('#rev');if(rv)rv.onclick=()=>{const q=Object.entries(S.items).filter(([k,v])=>v.n>0&&v.m===0).map(([k])=>k.split(':')).map(a=>[a[0],+a[1]]);const f=q.shift();startItem(f[0],f[1],q)}}
 if(route==='path'){$$('.seg button').forEach(b=>b.onclick=()=>{trk=b.dataset.t;render()});$$('.node').forEach(n=>n.onclick=e=>{const k=e.target.closest('[data-k]');if(k){e.stopPropagation();const id=k.dataset.k,u=unitById(id);u.items.forEach((_,i)=>{const s=itemState(id,i);if(s.m<1){s.m=1;s.skipped=1}S.items[iid(id,i)]=s});save();toast(u.t+': marked as known');render();return}const u=unitById(n.dataset.u);let i=u.items.findIndex((_,i)=>itemState(u.id,i).m<1);if(i<0)i=0;startItem(u.id,i)})}
 if(route==='free'){const ta=$('#fin'),out=$('#fout');$('#fchk').onclick=()=>runFree(ta,out);[['#fu1','ä'],['#fu2','ö'],['#fu3','ü'],['#fu4','ß']].forEach(([s,c])=>$(s).onclick=()=>{ta.setRangeText(c,ta.selectionStart,ta.selectionEnd,'end');ta.focus()})}}
 function infoModal(){const tot=UNITS.reduce((a,u)=>a+u.items.length,0);const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card"><h1>Deutsch-Weg</h1><p class="mut">${bi('A personal German trainer, built for one learner, from zero to B2. One loop for every sentence: read, listen, speak, write.','مدرّب ألمانية شخصي صُنع لمتعلّم واحد، من الصفر حتى B2. حلقة واحدة لكل جملة: اقرأ، استمع، انطق، اكتب.')}</p>

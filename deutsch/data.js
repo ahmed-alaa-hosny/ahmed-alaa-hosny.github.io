@@ -984,7 +984,7 @@ Die Suppe schmeckt dem Kind.|The soup tastes good to the child.|الحساء ي�
 Ich antworte der Ärztin.|I answer the doctor (female).|أجيب الطبيبة.
 Ich gebe dem Patienten die Tabletten.|I give the patient the tablets.|أعطي المريض الأقراص.
 Ich gebe der Patientin das Rezept.|I give the patient (female) the prescription.|أعطي المريضة الوصفة.
-Er zeigt mir den Weg.|He shows me the way.|يُظهر لي الطريق.
+Er zeigt mir den Weg.|He shows me the way.|يريني الطريق.
 Das gefällt mir sehr.|I like that very much.|هذا يعجبني كثيرًا.
 Ich wünsche dir gute Besserung.|I wish you a speedy recovery.|أتمنى لك الشفاء العاجل.
 Es geht mir gut.|I am well.|أنا بخير.
@@ -1008,7 +1008,7 @@ Ich gehe in die Apotheke.|I go into the pharmacy.|أدخل إلى الصيدلي
 Die Tabletten liegen auf dem Tisch.|The tablets are on the table.|الأقراص على الطاولة.|Place: dative, auf dem.|مكان: جر، auf dem.
 Ich lege das Buch auf den Tisch.|I put the book on the table.|أضع الكتاب على الطاولة.|Direction: accusative.|اتجاه: نصب.
 Die Katze sitzt unter dem Stuhl.|The cat is sitting under the chair.|القطة جالسة تحت الكرسي.
-Die Katze läuft unter den Stuhl.|The cat runs under the chair.|القطة تركض تحت الكرسي.
+Die Katze läuft unter den Stuhl.|The cat runs under the chair.|القطة تجري إلى تحت الكرسي.
 Der Schrank steht an der Wand.|The cupboard stands against the wall.|الخزانة عند الجدار.
 Ich hänge das Bild an die Wand.|I hang the picture on the wall.|أعلّق الصورة على الجدار.
 Der Bus steht vor der Praxis.|The bus is in front of the practice.|الحافلة أمام العيادة.

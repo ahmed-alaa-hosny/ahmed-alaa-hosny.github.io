@@ -244,7 +244,7 @@ function render(){navRender();const v=route==='home'?home():route==='path'?pathV
 // ---------- HOME ----------
 function nextTarget(){let u=unitById(S.cur.u)||UNITS[0],i=Math.min(S.cur.i,u.items.length-1);return{u,i}}
 function prodTarget(){try{const t=nextTarget(),tu=unitById(t.u.id);if(tu&&tu.dlg)return{u:tu.id,i:0};let best=null;DLGS.forEach(d=>{const st=S.items[iid(d.id,0)];if(st&&st.lis){const tm=st.t||0;if(!best||tm>best.tm)best={u:d.id,i:0,tm:tm}}});return best?{u:best.u,i:0}:null}catch(e){return null}}
-function startProd(p){if(!p)return;startItem(p.u,p.i);L.dp='prod';L.pk=0;L.pshow=false;L.ptxt='';render()}
+function startProd(p){if(!p)return;startItem(p.u,p.i);L.dp='prod';L.pst='study';L.pk=0;L.pshow=false;L.ptxt='';render()}
 function home(){const t=nextTarget(),it=t.u.items[t.i];const td=S.days[today()]||0,goal=S.set.goal;const h=new Date().getHours();const gr=tx(h<11?'morning':h<18?'day':'evening');
 const days=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-(6-k));const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return{n:S.days[key]||0,l:['S','M','T','W','T','F','S'][d.getDay()]}});const mx=Math.max(5,...days.map(d=>d.n));
 const tot=UNITS.reduce((a,u)=>a+u.items.length,0),dn=UNITS.reduce((a,u)=>a+unitDone(u.id),0);
@@ -256,7 +256,7 @@ ${rev?`<button class="btn ghost block" id="rev" style="margin-top:10px">${bi('Re
 <div class="card" style="padding:12px 12px 4px"><div class="sm mut" style="margin:0 0 2px">${bi('Three ways to practise','٣ طرق للتمرين')}</div>
 <button id="p3path" style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;padding:9px 0;text-align:start;color:inherit;cursor:pointer"><span style="flex:0 0 auto;opacity:.9">${ico('hp')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('The path','المسار')}</b><span class="sm mut" style="display:block;line-height:1.45">${bi('Hear it, say it, write it.','اسمعها، قولها، اكتبها.')}</span></span></button>
 ${srevCount()?`<button id="p3rev" style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);padding:9px 0;text-align:start;color:inherit;cursor:pointer"><span style="flex:0 0 auto;opacity:.9">${ico('flame')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('Review','مراجعة')}<span style="font-weight:500;opacity:.8;margin-inline-start:6px">· ${srevCount()} ${srevCount()===1?bi('line due','سطر مستحق'):bi('lines due','سطر مستحق')}</span></b><span class="sm mut" style="display:block;line-height:1.45">${bi('Lines you missed come back until they stick.','الأسطر اللي غلطت فيها ترجع لحد ما تثبت.')}</span></span></button>`:''}
-${(()=>{const pt=prodTarget();return `<button id="p3prod" ${pt?'':'disabled'} style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);padding:9px 0;text-align:start;color:inherit;cursor:pointer;${pt?'':'opacity:.5'}"><span style="flex:0 0 auto;opacity:.9">${ico('play')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('Without the text','من غير النص')}</b><span class="sm mut" style="display:block;line-height:1.45">${pt?bi('Hear a paragraph, say it, then look.','استمع لفقرة، قولها، وبعدين شوف.'):bi('Nothing heard yet. Finish one listening item first.','لسه مسمعتش حاجة. خلّص حوار سماعي الأول.')}</span></span></button>`})()}
+${(()=>{const pt=prodTarget();return `<button id="p3prod" ${pt?'':'disabled'} style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);padding:9px 0;text-align:start;color:inherit;cursor:pointer;${pt?'':'opacity:.5'}"><span style="flex:0 0 auto;opacity:.9">${ico('play')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('Without the text','من غير النص')}</b><span class="sm mut" style="display:block;line-height:1.45">${pt?bi('Hear a paragraph, say it, then look.','اسمع فقرة، قولها، وبعدين شوف.'):bi('Nothing heard yet. Finish one listening item first.','لسه مسمعتش حاجة. خلّص حوار سماعي الأول.')}</span></span></button>`})()}
 </div>
 <div class="card"><h2>${tx('yourPath')}</h2><div class="lv">${lv}</div><div class="bar"><i style="width:${dn/tot*100}%"></i></div><div class="sm mut">${bi(dn+' of '+tot+' sentences completed once or more. B2 is the target.','أنجزت '+dn+' من '+tot+' جملة مرة واحدة على الأقل. الهدف هو B2.')}</div></div></div>
 <div class="grid"><div class="card"><h2>${tx('week')}</h2><div class="week">${days.map((d,k)=>`<div><i class="${d.n?'on':''}" style="height:${Math.max(6,d.n/mx*58)}px;animation-delay:${k*70}ms"></i>${d.l}</div>`).join('')}</div>
@@ -383,8 +383,13 @@ function dlgPlay(d,idx,rate){return dlgSrc(d).then(url=>{if(!DLGA||DLGA.src!==ur
  return true}).catch(()=>{toast('تعذّر تحميل الصوت · Audio did not load')})}
 const dlgUnit=d=>({id:d.id,lvl:d.lvl,trk:d.trk,t:d.t,items:[[d.turns[0][1],'','','']],dlg:d});
 DLGS.forEach(d=>{if(!unitById(d.id))UNITS.push(dlgUnit(d))});
-function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='play';L.qa={};L.qright=0;L.rep=0}
- const head=`<div class="pmeta"><div class="pmrow"><span class="punit">${esc(u.t)}</span>${L.q?'<span class="rvt">مراجعة · Review</span>':''}<span class="pnum">${L.i+1} / ${n}</span></div><div class="pbar"><i style="width:100%"></i></div></div>`;
+function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='study';L.qa={};L.qright=0;L.rep=0}
+ const _ids=DLGS.map(x=>x.id),_di=_ids.indexOf(d.id),_pv=_di>0?_ids[_di-1]:null,_nx=_di<_ids.length-1?_ids[_di+1]:null;
+ const nav=`<div style="display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px"><button id="dprev" ${_pv?'':'disabled'} style="background:none;border:0;color:inherit;font:inherit;padding:4px 2px;cursor:pointer;${_pv?'':'opacity:.35'}">‹ ${bi('Previous','السابق')}</button><button id="dnext" ${_nx?'':'disabled'} style="background:none;border:0;color:inherit;font:inherit;padding:4px 2px;cursor:pointer;${_nx?'':'opacity:.35'}">${bi('Next','التالي')} ›</button></div>`;
+ const head=`<div class="pmeta"><div class="pmrow"><span class="punit">${esc(u.t)}</span>${L.q?'<span class="rvt">مراجعة · Review</span>':''}<span class="pnum">${L.i+1} / ${n}</span></div><div class="pbar"><i style="width:100%"></i></div>${nav}</div>`;
+ if(L.dp==='study'){const sl=d.turns.map(t=>`<div class="dline" style="cursor:default"><span class="dspk ${t[0]==='B'?'b':''}">${t[0]}</span><span class="dtx">${esc(t[1])}<span class="dtar" dir="rtl" lang="ar">${arH(t[3])}</span></span></div>`).join('');
+  return `<div class="pwrap">${head}<div class="pcenter"><div class="pcard dcard pcardstudy"><div class="lhead">${ico('hp')} ${bi('Read it first','اقراها الأول')}<span class="dhh">${bi('Nothing plays until you press Start','مفيش صوت غير لما تدوس ابدأ')}</span></div><div class="dwrap dar" id="dwrap">${sl}</div></div></div>
+<div class="pbottom"><button class="bigbtn bplay" id="pstart"><span class="bl"><b>ابدأ</b><i>Start</i></span></button></div></div>`}
  if(L.dp==='play')return `<div class="pwrap">${head}
 <div class="pcenter"><div class="pcard">
  <div class="lhead">${ico('hp')} ${bi('Listen first','استمع أولًا')}</div>
@@ -392,13 +397,16 @@ function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='play';L.qa={};L.qright=0;
  <div class="lcount"><span>${bi(d.turns.length+' turns · about '+Math.round(d.sec||25)+' seconds',d.turns.length+' أدوار · حوالي '+String(Math.round(d.sec||25)).replace(/[0-9]/g,c=>'٠١٢٣٤٥٦٧٨٩'[c])+' ثانية')}</span><span style="margin-top:6px">${bi(d.descEn||'A conversation. No text yet.',d.desc||'حوار. بدون نص حتى الآن.')}</span></div>
 </div>
 <div class="lplay"><button class="bigbtn bplay" id="p1"><span>${ico('play')}</span><span class="bl"><b>استمع</b><i>Play</i></span></button><button class="linkbtn lslow" id="dslow">${ico('turtle')} بطيء · Slow</button></div></div>
-<div class="pbottom"><button class="bigbtn bnext" id="dq"><span class="bl"><b>الأسئلة</b><i>${d.qs.length===3?'Three questions':'Two questions'}</i></span><span>→</span></button></div></div>`;
+<div class="pbottom" style="display:grid;gap:8px"><button class="bigbtn bnext" id="dq"><span class="bl"><b>الأسئلة</b><i>${d.qs.length===3?'Three questions':'Two questions'}</i></span><span>→</span></button><button class="btn ghost block" id="dstudy" style="display:block;padding:11px 14px">${bi('Show the text','ورّيني النص')}</button></div></div>`;
  if(L.dp==='q'){const done=Object.keys(L.qa).length>=d.qs.length;
   const qs=d.qs.map((q,qi)=>{const picked=L.qa[qi];const opts=q.opts.map((o,oi)=>{const st=picked==null?'':(oi===q.a?'ok':(oi===picked?'bad':''));return `<button class="dopt ${st}" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`}).join('');
    return `<div class="dq"><div class="dqt">${qi+1}. ${esc(q.q)}<span class="dqe">${esc(q.en)}</span></div><div class="dopts">${opts}</div></div>`}).join('');
   return `<div class="pwrap">${head}<div class="pcenter"><div class="pcard dcard"><div class="lhead">${bi(d.qs.length===3?'3 questions':'Two questions',d.qs.length===3?'٣ أسئلة':'سؤالان')}<span class="dhh">${bi('Answer before you read the text','أجب قبل أن تقرأ النص')}</span></div><div class="dqwrap">${qs}</div></div></div>
 <div class="pbottom"><button class="bigbtn bnext" id="dtx" ${done?'':'style="opacity:.45"'}><span class="bl"><b>أظهر النص</b><i>Show the transcript</i></span><span>→</span></button></div></div>`}
  if(L.dp==='prod'){const pk=L.pk||0,tn=d.turns[pk];
+  if(L.pst!=='exam'){const h3=`<div class="pmeta"><div class="pmrow"><span class="punit">${esc(u.t)}</span><span class="rvt">${bi('Say it','قولها')}</span><span class="pnum">${pk+1} / ${d.turns.length}</span></div><div class="pbar"><i style="width:${Math.round(pk/d.turns.length*100)}%"></i></div></div>`;
+   return `<div class="pwrap">${h3}<div class="pcenter"><div class="pcard dcard pcardstudy"><div class="lhead">${ico('hp')} ${bi('Read it first','اقراها الأول')}<span class="dhh">${bi('Nothing plays until you press Start','مفيش صوت غير لما تدوس ابدأ')}</span></div><div class="dwrap dar"><div class="dtx" style="font-size:17px;line-height:1.6">${esc(tn[1])}<span class="dtar" dir="rtl" lang="ar">${arH(tn[3])}</span></div></div></div></div>
+<div class="pbottom"><button class="bigbtn bplay" id="pstart"><span class="bl"><b>ابدأ</b><i>Start</i></span></button></div></div>`}
   const h2=`<div class="pmeta"><div class="pmrow"><span class="punit">${esc(u.t)}</span><span class="rvt">${bi('Say it','قولها')}</span><span class="pnum">${pk+1} / ${d.turns.length}</span></div><div class="pbar"><i style="width:${Math.round(pk/d.turns.length*100)}%"></i></div></div>`;
   return `<div class="pwrap">${h2}<div class="pcenter"><div class="pcard dcard pcardprod${L.pshow?' rv':''}">
    <div class="lhead" style="align-items:flex-start">${ico('hp')}<div style="flex:1"><div>${bi('Listen, then say it','استمع وبعدين قولها')}</div><span class="dhh">${bi('No text yet','من غير نص')}</span></div></div>
@@ -407,6 +415,7 @@ function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='play';L.qa={};L.qright=0;
    ${L.pshow?`<div class="dwrap dar"><div class="dtx" style="font-size:17px;line-height:1.65">${esc(tn[1])}<span class="dtar" dir="rtl" lang="ar">${arH(tn[3])}</span></div></div>`:`<div style="margin-top:14px;text-align:center"><button class="glchip" id="pshow">${ico('bulb')} ${bi('Show the line','أظهر السطر')}</button></div>`}
   </div></div>
   <div class="pbottom" style="display:grid;gap:9px">
+   <button class="btn ghost block" id="pstudy" style="display:block;padding:11px 14px">${bi('Show the text','ورّيني النص')}</button>
    <button class="btn good block" id="pok" style="display:block">${bi('Got it','عرفتها')}</button>
    <button class="btn ghost block" id="pagain" style="display:block;padding:12px 14px">${bi('Again','تاني')}</button>
   </div></div>`}
@@ -432,15 +441,20 @@ function wireDlg(){if(!L)return;const u=unitById(L.u),d=u.dlg;
  const p1=$('#p1');if(p1)p1.onclick=()=>{p1.classList.add('on');sfx.tap();dlgPlay(d,null,1)};
  const sl=$('#dslow');if(sl)sl.onclick=()=>{sfx.tap();dlgPlay(d,null,.75)};
  const dq=$('#dq');if(dq)dq.onclick=()=>{dlgStop();L.dp='q';sfx.tap();render()};
+ const pst=$('#pstart');if(pst)pst.onclick=()=>{sfx.tap();if(L.dp==='prod'){L.pst='exam';render();dlgPlay(d,L.pk||0,1)}else{L.dp='play';render();dlgPlay(d,null,1)}};
+ const psu=$('#pstudy');if(psu)psu.onclick=()=>{dlgStop();L.pst='study';sfx.tap();render()};
+ const dst=$('#dstudy');if(dst)dst.onclick=()=>{dlgStop();L.dp='study';sfx.tap();render()};
+ const dpv=$('#dprev');if(dpv)dpv.onclick=()=>{const i=DLGS.findIndex(x=>x.id===L.u);if(i>0){dlgStop();sfx.tap();startItem(DLGS[i-1].id,0)}};
+ const dnx=$('#dnext');if(dnx)dnx.onclick=()=>{const i=DLGS.findIndex(x=>x.id===L.u);if(i>=0&&i<DLGS.length-1){dlgStop();sfx.tap();startItem(DLGS[i+1].id,0)}};
  $$('.dopt').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q,oi=+b.dataset.o;if(L.qa[qi]!=null)return;L.qa[qi]=oi;if(oi===d.qs[qi].a){L.qright++;sfx.good()}else{sfx.bad();buzz(40);try{srevAdd(L.u,L.i,qi,true)}catch(e){}}render()});
  const dtx=$('#dtx');if(dtx)dtx.onclick=()=>{if(Object.keys(L.qa).length<d.qs.length)return;L.dp='txt';sfx.tap();render()};
  $$('.dline').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;$$('.dline').forEach(x=>x.classList.remove('on'));b.classList.add('on');L.rep=(L.rep||0)+1;sfx.tap();dlgPlay(d,k,1)});
  const g=$('#dgl');if(g)g.onclick=()=>{L.dgl=!L.dgl;const w=$('#dwrap');if(w)w.classList.toggle('dar',L.dgl);g.classList.toggle('on',L.dgl);sfx.tap()};
- const dp=$('#dprod');if(dp)dp.onclick=()=>{dlgStop();L.dp='prod';L.pk=0;L.ptxt='';L.pshow=false;sfx.tap();render()};
+ const dp=$('#dprod');if(dp)dp.onclick=()=>{dlgStop();L.dp='prod';L.pst='study';L.pk=0;L.ptxt='';L.pshow=false;sfx.tap();render()};
  const pp=$('#pplay');if(pp)pp.onclick=()=>{sfx.tap();dlgPlay(d,L.pk||0,1)};
  const ptx=$('#ptxt');if(ptx)ptx.oninput=()=>{L.ptxt=ptx.value};
  const psh=$('#pshow');if(psh)psh.onclick=()=>{L.pshow=true;sfx.tap();render()};
- const pok=$('#pok');if(pok)pok.onclick=()=>{const pk=L.pk||0;sfx.good();if(pk+1>=d.turns.length){L.dp='txt';L.pk=0;L.pshow=false;L.ptxt='';toast('خلصت · Done');render()}else{L.pk=pk+1;L.pshow=false;L.ptxt='';render()}};
+ const pok=$('#pok');if(pok)pok.onclick=()=>{const pk=L.pk||0;sfx.good();if(pk+1>=d.turns.length){L.dp='txt';L.pk=0;L.pshow=false;L.ptxt='';L.pst='study';toast('خلصت · Done');render()}else{L.pk=pk+1;L.pshow=false;L.ptxt='';L.pst='study';render()}};
  const pag=$('#pagain');if(pag)pag.onclick=()=>{sfx.tap();dlgPlay(d,L.pk||0,1)};
  const fin=$('#dfin');if(fin)fin.onclick=dlgFinish}
 function dlgFinish(){const u=unitById(L.u),d=u.dlg,k=iid(L.u,L.i),st=itemState(L.u,L.i);
@@ -706,4 +720,4 @@ function inAppGate(){
  return true;
 }
 document.addEventListener('DOMContentLoaded',()=>{$('nav.dock').classList.add('single');$('nav.dock').innerHTML=`<button id="navbtn" class="navone"><span class="dots">⋯</span><span class="lb">القائمة · Menu</span></button>`;$('nav.dock').onclick=e=>{const b=e.target.closest('button');if(!b)return;sfx.tap();toggleNavSheet()};if(inAppGate())return;const qp=new URLSearchParams(location.search),vw=qp.get('v');if(vw==='path'||vw==='free'||vw==='home'){go(vw)}else if(vw==='loop'){const qu=qp.get('u'),qi=parseInt(qp.get('i')||'0',10);if(qu&&unitById(qu)){const uu=unitById(qu);startItem(qu,(isFinite(qi)&&qi>=0&&qi<uu.items.length)?qi:0)}else if(S.cur&&unitById(S.cur.u)){const uu=unitById(S.cur.u);startItem(S.cur.u,(isFinite(S.cur.i)&&S.cur.i>=0&&S.cur.i<uu.items.length)?S.cur.i:0)}else{const t0=nextTarget();startItem(t0.u.id,t0.i)}}else if(!S.seen){S.seen=1;save();go('home')}else{const t0=nextTarget();startItem(t0.u.id,t0.i)}});
-;(function(){var s=document.createElement('style');s.id='psty';s.textContent='#v{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}.pcardprod{overflow:hidden!important;display:flex!important;flex-direction:column!important;min-height:0!important}.pcardprod #ptxt{min-height:40px!important;height:40px!important;font-size:12.5px!important;margin-top:10px!important;resize:none!important;scrollbar-width:none}.pcardprod .dwrap.dar{margin-top:10px!important;max-height:min(320px,40vh)!important;flex:0 1 auto!important;min-height:0!important;overflow-y:auto!important}.pcardprod .dwrap.dar .dtx{font-size:17px!important;line-height:1.6!important}.pcardprod .dwrap.dar .dtar{font-size:14px!important;line-height:1.55!important}.pcardprod.rv .lhead{display:none!important}.pcardprod.rv{padding-bottom:6px!important}.pcardprod.rv #pplay{margin-top:0!important}';document.head.appendChild(s)})();
+;(function(){var s=document.createElement('style');s.id='psty';s.textContent='.pcardstudy .dwrap{max-height:min(430px,52vh)!important;overflow-y:auto!important}#v{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}.pcardprod{overflow:hidden!important;display:flex!important;flex-direction:column!important;min-height:0!important}.pcardprod #ptxt{min-height:40px!important;height:40px!important;font-size:12.5px!important;margin-top:10px!important;resize:none!important;scrollbar-width:none}.pcardprod .dwrap.dar{margin-top:10px!important;max-height:min(320px,40vh)!important;flex:0 1 auto!important;min-height:0!important;overflow-y:auto!important}.pcardprod .dwrap.dar .dtx{font-size:17px!important;line-height:1.6!important}.pcardprod .dwrap.dar .dtar{font-size:14px!important;line-height:1.55!important}.pcardprod.rv .lhead{display:none!important}.pcardprod.rv{padding-bottom:6px!important}.pcardprod.rv #pplay{margin-top:0!important}';document.head.appendChild(s)})();

@@ -218,6 +218,7 @@ const pend=PENDING.filter(u=>u.trk===trk).length;const pmsg=pend>0?bi('Still bei
 return h}
 // ---------- LOOP ----------
 function startItem(u,i,queue){const un=unitById(u);S.cur={u,i};save();const st=itemState(u,i);const mastered=!!(st.lis&&st.spk>0&&st.wr);L={u,i,q:queue||null,steps:{read:false,listen:false,speak:false,write:false},spk:null,mistakes:0,revealed:false,done:false,slow:false,ph:mastered?'card':'listen',gloss:false,miss:false,lbad:null,lhit:0,ltot:0,auto:0};go('loop')}
+function glossHTML(it,on){return on?`<div class="pgloss" id="gloss"><span class="par" dir="rtl" lang="ar">${arH(it[3]||'')}</span><span class="pen" id="en">${esc(it[1]||'')}</span></div><button class="linkbtn gllhide" id="glh">${bi('Hide','أخفِ')}</button>`:`<button class="glchip" id="gl">${ico('bulb')} ${bi('Meaning','المعنى')}</button>`}
 function sentenceHTML(it,marks){const ms=marks||null;return it[0].split(/\s+/).map((w,k)=>{const s=ms?ms[k]:null;const c=s==='ok'?'lok':s==='close'?'lclose':(s==='bad'||s==='miss')?'lbad':'';return `<button data-w="${esc(w)}" class="${c}" style="animation-delay:${k*45}ms">${esc(w)}</button>`}).join('')}
 function loopView(){if(!L)return home();const u=unitById(L.u),it=u.items[L.i],n=u.items.length;CURSP={u:u.id,i:L.i};
 if(L.ph==='listen'&&!canSpeak&&!bundleReady())L.ph='card';
@@ -232,7 +233,7 @@ return `<div class="pwrap">
 <div class="pcenter"><div class="pcard">
  ${L.lbad?`<div class="lres">${bi((L.lhit||0)+' of '+(L.ltot||0)+(L.ltot===1?' word':' words')+' heard','سمعت '+(L.lhit||0)+' من '+(L.ltot||0)+' كلمة')}</div>`:''}
  <div class="pword" id="sent" style="--fs:${fsFor(it[0])}px">${sentenceHTML(it,L.lbad)}</div>
- <div class="pgloss"><span class="par" dir="rtl" lang="ar">${arH(it[3]||'')}</span><span class="pen" id="en">${esc(it[1]||'')}</span></div>
+ <div id="glw">${glossHTML(it,L.gloss)}</div>
  ${L.miss?`<div class="rep"><button class="btn good" id="rep">${ico("play")} ${bi('Play it again','استمع مرة أخرى')}</button></div>`:''}
  <div class="phint">اضغط أي كلمة لتسمعها · Tap a word to hear it</div>
 </div>
@@ -307,6 +308,7 @@ $('#wshow').onclick=()=>{const w=$('#writeWrap');if(w){const mp=$('#morePanel');
 const more=$('#more');if(more)more.onclick=()=>{const p=$('#morePanel');p.hidden=!p.hidden;if(!p.hidden){more.classList.add('on');p.scrollIntoView({block:'start'});fitRuleSoon()}else{more.classList.remove('on');p.style.maxHeight='';p.style.overflowY=''}};
 $('#t-en').onclick=()=>{S.set.en=!S.set.en;save();render();wireLoop()};
 $('#mic').onclick=()=>recordAttempt(it);
+const glw=$('#glw');const bindGloss=()=>{if(!glw)return;const g=$('#gl');if(g)g.onclick=()=>{L.gloss=true;glw.innerHTML=glossHTML(it,true);bindGloss()};const gh=$('#glh');if(gh)gh.onclick=()=>{L.gloss=false;glw.innerHTML=glossHTML(it,false);bindGloss()}};bindGloss();
 const rep=$('#rep');if(rep)rep.onclick=()=>{rep.classList.add('on');say(it[0],.95,null,()=>rep.classList.remove('on'))};
 const ta=$('#in');[['#umk','ä'],['#umk2','ö'],['#umk3','ü'],['#umk4','ß']].forEach(([s,c])=>{const el=$(s);if(el)el.onclick=()=>{const a=ta.selectionStart;ta.setRangeText(c,a,ta.selectionEnd,'end');ta.focus()}});
 $('#chk').onclick=()=>checkWrite(it);ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();checkWrite(it)}});

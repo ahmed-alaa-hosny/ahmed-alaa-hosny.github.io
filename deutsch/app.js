@@ -278,11 +278,13 @@ function fitSpk(){const s=$('#spk');if(!s)return;const pb=document.querySelector
  if(!s.innerHTML.trim()){s.style.maxHeight='';s.style.overflowY='';return}
  s.style.maxHeight='';s.style.overflowY='visible';
  const lim=(pb?pb.getBoundingClientRect().top:innerHeight-200)-10;
- const nat=s.scrollHeight;let avail=lim-s.getBoundingClientRect().top;
- if(avail<140){const pageMax=Math.max(0,document.documentElement.scrollHeight-innerHeight);
-  const need=Math.min(140-avail,pageMax);if(need>1){window.scrollBy(0,need);avail=lim-s.getBoundingClientRect().top}}
- const h=Math.max(96,avail);
- s.style.maxHeight=Math.min(nat,h)+'px';s.style.overflowY=nat>h?'auto':'visible';s.style.overscrollBehavior='contain';s.style.scrollbarWidth='thin';s.scrollTop=0;
+ const nat=s.scrollHeight;
+ let h=Math.max(96,lim-s.getBoundingClientRect().top);
+ for(let i=0;i<3;i++){s.style.maxHeight=h+'px';const t=s.getBoundingClientRect().top;const nh=Math.max(96,lim-t);if(Math.abs(nh-h)<1){h=nh;break}h=nh}
+ h=Math.min(nat,h);
+ s.style.maxHeight=h+'px';s.style.overflowY=nat>h?'auto':'visible';s.style.overscrollBehavior='contain';s.style.scrollbarWidth='thin';s.scrollTop=0;
+ const r=s.getBoundingClientRect();
+ if(r.bottom>lim){const pageMax=Math.max(0,document.documentElement.scrollHeight-innerHeight);const need=Math.min(r.bottom-lim,pageMax);if(need>1)window.scrollBy(0,need)}
  if(!window.__fitObs){window.__fitObs=1;
   if(window.ResizeObserver){try{new ResizeObserver(()=>{clearTimeout(window.__fitS);window.__fitS=setTimeout(fitSpk,120)}).observe(document.body)}catch(e){}}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitSpk()).catch(()=>{})}}

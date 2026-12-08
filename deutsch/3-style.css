@@ -295,7 +295,8 @@ nav.dock.single .navone span{font-size:14px;display:inline;transform:none}
 .ldots{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:22px 0 10px}
 .ldots i{width:12px;height:12px;border-radius:50%;background:rgba(140,170,255,.4);animation:lp 1.7s ease-in-out infinite}
 @keyframes lp{0%,100%{opacity:.3;transform:scale(.85)}50%{opacity:.95;transform:scale(1.15)}}
-.lcount{text-align:center;font-size:12.5px;color:var(--mut)}
+.lcount{display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;font-size:12.5px;color:var(--mut)}
+.lmissb{display:flex;margin:12px auto 0;font-size:13.5px}
 .ltype{margin-top:2px}
 textarea.in#lin{min-height:78px;font-size:18px}
 .ltype .row{display:flex;gap:10px;margin-top:10px}

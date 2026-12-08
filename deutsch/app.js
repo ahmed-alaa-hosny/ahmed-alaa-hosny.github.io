@@ -277,6 +277,21 @@ const DLGS=[{
 let DLGCACHE={},DLGA=null,DLGT=null;
 function dlgCSS(){if(document.getElementById('dlgcss'))return;const s=document.createElement('style');s.id='dlgcss';s.textContent=`
 .dcard{justify-content:flex-start;min-height:0;padding:16px 14px 20px}
+.lplay{display:grid;gap:6px;margin-top:20px;width:100%}
+.off{display:none}
+.lshowrow{display:flex;justify-content:center;margin:2px 0 6px}
+.lsee{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px 0 6px;text-align:center}
+.lsee b{font-size:21px;line-height:1.35;color:#eaf0ff}
+.lseeAr{font-size:14.5px;font-weight:600;color:var(--mut)}
+.ltyped{font-size:13px;color:var(--mut);margin-bottom:8px}
+.ltyped b{color:#ffd9a8;font-weight:700}
+.lsee{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px 0 6px;text-align:center}
+.lsee b{font-size:21px;line-height:1.35;color:#eaf0ff}
+.lseeAr{font-size:14.5px;font-weight:600;color:var(--mut)}
+.ltyped{font-size:13px;color:var(--mut);margin-bottom:8px}
+.ltyped b{color:#ffd9a8;font-weight:700}
+.lslow{justify-self:center}
+.ltype{margin-top:4px}
 .dhh{display:block;font-weight:500;font-size:11.5px;color:var(--mut);margin-top:3px}
 .dqwrap{display:flex;flex-direction:column;gap:18px;margin-top:14px;width:100%}
 .dqt{font-weight:800;font-size:15.5px;line-height:1.45;color:#eaf0ff}
@@ -329,9 +344,8 @@ function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='play';L.qa={};L.qright=0;
  <div class="ldots">${d.turns.map((t,k)=>`<i style="animation-delay:${k*70}ms"></i>`).join('')}</div>
  <div class="lcount"><span>${bi(d.turns.length+' turns · about 25 seconds',d.turns.length+' أدوار · حوالي ٢٥ ثانية')}</span><span style="margin-top:6px">${bi('A conversation at a reception desk. No text yet.','حوار على استقبال عيادة. بدون نص حتى الآن.')}</span></div>
 </div>
-<div class="prow"><button class="linkbtn" id="dslow">${ico('turtle')} بطيء · Slow</button></div></div>
-<div class="pbottom"><div class="pbtns one"><button class="bigbtn bplay" id="p1"><span>${ico('play')}</span><span class="bl"><b>استمع</b><i>Play</i></span></button></div>
-<button class="bigbtn bnext" id="dq"><span class="bl"><b>الأسئلة</b><i>Two questions</i></span><span>→</span></button></div></div>`;
+<div class="lplay"><button class="bigbtn bplay" id="p1"><span>${ico('play')}</span><span class="bl"><b>استمع</b><i>Play</i></span></button><button class="linkbtn lslow" id="dslow">${ico('turtle')} بطيء · Slow</button></div></div>
+<div class="pbottom"><button class="bigbtn bnext" id="dq"><span class="bl"><b>الأسئلة</b><i>Two questions</i></span><span>→</span></button></div></div>`;
  if(L.dp==='q'){const done=Object.keys(L.qa).length>=d.qs.length;
   const qs=d.qs.map((q,qi)=>{const picked=L.qa[qi];const opts=q.opts.map((o,oi)=>{const st=picked==null?'':(oi===q.a?'ok':(oi===picked?'bad':''));return `<button class="dopt ${st}" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`}).join('');
    return `<div class="dq"><div class="dqt">${qi+1}. ${esc(q.q)}<span class="dqe">${esc(q.en)}</span></div><div class="dopts">${opts}</div></div>`}).join('');
@@ -388,6 +402,7 @@ return `<div class="pwrap">
 </div>
 <div class="pcenter"><div class="pcard">
  ${L.lbad?`<div class="lres">${bi((L.lhit||0)+' of '+(L.ltot||0)+(L.ltot===1?' word':' words')+' heard','سمعت '+(L.lhit||0)+' من '+(L.ltot||0)+' كلمة')}</div>`:''}
+ ${L.ltyped?`<div class="ltyped">${bi('You wrote','كتبت')}: <b>${esc(L.ltyped)}</b></div>`:''}
  <div class="pword" id="sent" style="--fs:${fsFor(it[0])}px">${sentenceHTML(it,L.lbad)}</div>
  <div id="glw">${glossHTML(it,L.gloss)}</div>
  ${L.miss?`<div class="rep"><button class="btn good" id="rep">${ico("play")} ${bi('Play it again','استمع مرة أخرى')}</button></div>`:''}
@@ -424,29 +439,31 @@ return `<div class="pwrap">
 </div>
 <div class="pcenter"><div class="pcard">
  <div class="lhead">${ico("hp")} ${bi('Listen first','استمع أولًا')}</div>
- <div class="ldots">${w.map((_,k)=>`<i style="animation-delay:${k*70}ms"></i>`).join('')}</div>
+ <div class="ldots ${L.lshow?'off':''}" id="ldots">${w.map((_,k)=>`<i style="animation-delay:${k*70}ms"></i>`).join('')}</div>
+ <div class="lsee ${L.lshow?'':'off'}" id="lsee"><b>${esc(it[0])}</b><span class="lseeAr" dir="rtl" lang="ar">${arH(it[3]||'')}</span></div>
  <div class="lcount">${bi(w.length===1?'1 word':w.length+' words',w.length===1?'كلمة واحدة':w.length+' كلمة')}</div>
+ <div class="lplay"><button class="bigbtn bplay" id="p1"><span>${ico("play")}</span><span class="bl"><b>استمع</b><i>Play</i></span></button><button class="linkbtn lslow" id="p2">${ico("turtle")} بطيء · Slow</button></div>
 </div>
-<div class="prow"><button class="linkbtn" id="p2">${ico("turtle")} بطيء · Slow</button></div>
 </div>
 <div id="micmsg" class="sm mut"></div>
 <div class="ltype">
+ <div class="lshowrow"><button class="linkbtn" id="lshow">${L.lshow?bi('Hide','أخفِ'):bi('Show the words','أظهر الكلمات')}</button></div>
  <textarea class="in" id="lin" lang="de" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="اكتب ما سمعت · Type what you heard"></textarea>
  <button class="btn good block" id="lchk">افحص · Check</button>
  <button class="linkbtn lmissb" id="lmiss">لم أسمعها · I did not catch it</button>
 </div>
-<div class="pbottom"><div class="pbtns one"><button class="bigbtn bplay" id="p1"><span>${ico("play")}</span><span class="bl"><b>استمع</b><i>Play</i></span></button></div></div>
 </div>`}
 function wireListen(){if(!L)return;const u=unitById(L.u),it=u.items[L.i];
 const p1=$('#p1');if(p1)p1.onclick=()=>{p1.classList.add('on');say(it[0],.95,null,()=>p1.classList.remove('on'))};
 const p2=$('#p2');if(p2)p2.onclick=()=>say(it[0],.55);
+const sh=$('#lshow');if(sh)sh.onclick=()=>{L.lshow=!L.lshow;const a=$('#ldots'),b=$('#lsee');if(a)a.classList.toggle('off',L.lshow);if(b)b.classList.toggle('off',!L.lshow);sh.innerHTML=L.lshow?bi('Hide','أخفِ'):bi('Show the words','أظهر الكلمات');sfx.tap()};
 if(!L.auto){L.auto=1;setTimeout(()=>{try{if(L&&L.ph==='listen')say(it[0],.95)}catch(e){}},420)}
 const ta=$('#lin');
 const lc=$('#lchk');if(lc)lc.onclick=()=>{const v=ta.value.trim();if(!v){ta.classList.remove('shake');void ta.offsetWidth;ta.classList.add('shake');return}
  const c=compareSpeech(it[0],v),tot=it[0].split(/\s+/).filter(Boolean).length;
  L.lhit=c.words.filter(x=>x.s==='ok'||x.s==='close').length;L.ltot=tot;L.lbad=c.words.filter(x=>x.s!=='ext').map(x=>x.s);
- stepMark('listen');if(c.score<.6)addRev(L.u,L.i);else if(c.score>=.8)clearRev(iid(L.u,L.i));sfx.tap();L.ph='card';L.miss=false;render()};
-const lm=$('#lmiss');if(lm)lm.onclick=()=>{stepMark('listen');addRev(L.u,L.i);sfx.tap();L.ph='card';L.miss=true;L.lbad=null;render()};
+ L.ltyped=v;L.gloss=true;stepMark('listen');if(c.score<.6)addRev(L.u,L.i);else if(c.score>=.8)clearRev(iid(L.u,L.i));sfx.tap();L.ph='card';L.miss=false;render()};
+const lm=$('#lmiss');if(lm)lm.onclick=()=>{stepMark('listen');addRev(L.u,L.i);sfx.tap();L.ph='card';L.miss=true;L.lbad=null;L.gloss=true;L.ltyped='';render()};
 if(ta)ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(lc)lc.click()}});
 }
 function fsFor(t){const n=(t||'').replace(/\s+/g,' ').length;const vw=Math.min(window.innerWidth||390,430);

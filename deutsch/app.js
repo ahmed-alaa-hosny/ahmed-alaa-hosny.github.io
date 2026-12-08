@@ -213,7 +213,7 @@ const _ix=(k,i)=>(I18N[k]||[k,k,k])[i];
 // html: English with Arabic beside it (before A2), or German only
 function tx(k){const m=uiMode();if(m==='de')return _ix(k,2);return _ix(k,0)+`<span class="ar2"><s>·</s><bdi dir="rtl" lang="ar">${_ix(k,1)}</bdi></span>`}
 // plain text for textContent and toasts
-function tp(k){const m=uiMode();return m==='de'?_ix(k,2):_ix(k,0)+' · '+_ix(k,1)}
+function tp(k){const m=uiMode();return m==='de'?_ix(k,2):_ix(k,0)+'&nbsp;·&nbsp;'+_ix(k,1)}
 
 const lvName=id=>id==='S0'?tx('stage0'):id==='F'?tx('foundations'):esc(id);
 // bilingual block, Arabic first and English beneath
@@ -255,7 +255,7 @@ return`<div class="grid two"><div class="grid"><div class="card"><div class="her
 ${rev?`<button class="btn ghost block" id="rev" style="margin-top:10px">${bi('Review '+rev+' sentence'+(rev>1?'s':'')+' you attempted but have not written correctly yet',rev===1?'راجع جملة واحدة حاولتها ولسه مكتوبتهاش صح':'راجع '+rev+' جمل حاولتها ولسه مكتوبتهاش صح')}</button>`:''}</div>
 <div class="card" style="padding:12px 12px 4px"><div class="sm mut" style="margin:0 0 2px">${bi('Three ways to practise','٣ طرق للتمرين')}</div>
 <button id="p3path" style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;padding:9px 0;text-align:start;color:inherit;cursor:pointer"><span style="flex:0 0 auto;opacity:.9">${ico('hp')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('The path','المسار')}</b><span class="sm mut" style="display:block;line-height:1.45">${bi('Hear it, say it, write it.','اسمعها، قولها، اكتبها.')}</span></span></button>
-${srevCount()?`<button id="p3rev" style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);padding:9px 0;text-align:start;color:inherit;cursor:pointer"><span style="flex:0 0 auto;opacity:.9">${ico('flame')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('Review','مراجعة')}<span style="font-weight:500;opacity:.8;margin-inline-start:6px">· ${srevCount()===1?bi('1 line due','فيه سطر مستني المراجعة'):bi(srevCount()+' lines due','فيه '+String(srevCount()).replace(/[0-9]/g,c=>'٠١٢٣٤٥٦٧٨٩'[c])+' أسطر مستنية المراجعة')}</span></b><span class="sm mut" style="display:block;line-height:1.45">${bi('Lines you missed come back until they stick.','الأسطر اللي غلطت فيها ترجع لحد ما تثبت.')}</span></span></button>`:''}
+${srevCount()?`<button id="p3rev" style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);padding:9px 0;text-align:start;color:inherit;cursor:pointer"><span style="flex:0 0 auto;opacity:.9">${ico('flame')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('Review','مراجعة')}<span style="font-weight:500;opacity:.8;margin-inline-start:6px">&nbsp;·&nbsp;${srevCount()===1?bi('1 line due','فيه سطر مستني المراجعة'):bi(srevCount()+' lines due','فيه '+String(srevCount()).replace(/[0-9]/g,c=>'٠١٢٣٤٥٦٧٨٩'[c])+' أسطر مستنية المراجعة')}</span></b><span class="sm mut" style="display:block;line-height:1.45">${bi('Lines you missed come back until they stick.','الأسطر اللي غلطت فيها ترجع لحد ما تثبت.')}</span></span></button>`:''}
 ${(()=>{const pt=prodTarget();return `<button id="p3prod" ${pt?'':'disabled'} style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);padding:9px 0;text-align:start;color:inherit;cursor:pointer;${pt?'':'opacity:.5'}"><span style="flex:0 0 auto;opacity:.9">${ico('play')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('Without the text','من غير النص')}</b><span class="sm mut" style="display:block;line-height:1.45">${pt?bi('Hear a paragraph, say it, then look.','اسمع فقرة، قولها، وبعدين شوف.'):bi('Nothing heard yet. Finish one listening item first.','لسه مسمعتش حاجة. خلّص حوار سماعي الأول.')}</span></span></button>`})()}
 </div>
 <div class="card"><h2>${tx('yourPath')}</h2><div class="lv">${lv}</div><div class="bar"><i style="width:${dn/tot*100}%"></i></div><div class="sm mut">${bi(dn+' of '+tot+' sentences completed once or more. B2 is the target.','خلّصت '+dn+' من '+tot+' جملة مرة واحدة على الأقل. الهدف B2.')}</div></div></div>
@@ -413,7 +413,7 @@ function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='study';L.qa={};L.qright=0
    <button class="bigbtn bplay" id="pplay" style="margin-top:14px"><span>${ico('play')}</span><span class="bl"><b>استمع</b><i>Play</i></span></button>
    <div style="margin-top:8px;text-align:center"><button class="linkbtn" id="pstudy" style="font-size:12px">${L.pshow?bi('Hide the text','خبّي النص'):bi('Show the text','ورّيني النص')}</button></div>
    ${L.pshow?(L.ptxt?`<div style="margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" dir="ltr">${esc(L.ptxt)}</div>`:''):`<textarea id="ptxt" dir="ltr" style="margin-top:12px;width:100%;min-height:64px;border-radius:14px;padding:12px;background:rgba(255,255,255,.06);color:inherit;border:1px solid rgba(255,255,255,.16);font-size:16px;font-family:inherit;scrollbar-width:none" placeholder="اكتبها هنا لو عايز · Type it here if you want">${esc(L.ptxt||'')}</textarea>`}
-   ${L.pshow?`<div class="dwrap dar"><div class="dtx" style="font-size:17px;line-height:1.65">${esc(tn[1])}<span class="dtar" dir="rtl" lang="ar">${arH(tn[3])}</span></div></div>`:`<div style="margin-top:14px;text-align:center"><button class="glchip" id="pshow">${ico('bulb')} ${bi('Show the line','أظهر السطر')}</button></div>`}
+   ${L.pshow?`<div class="dwrap dar"><div class="dtx" style="font-size:17px;line-height:1.65">${esc(tn[1])}<span class="dtar" dir="rtl" lang="ar">${arH(tn[3])}</span></div></div>`:`<div style="margin-top:14px;text-align:center"><button class="glchip" id="pshow">${ico('bulb')} ${bi('Show the line','ورّيني السطر')}</button></div>`}
   </div></div>
   <div class="pbottom" style="display:grid;gap:9px">
    <button class="btn good block" id="pok" style="display:block">${bi('Got it','عرفتها')}</button>
@@ -468,7 +468,7 @@ dlgCSS();
 
 // ---------- LOOP ----------
 function startItem(u,i,queue){const un=unitById(u);S.cur={u,i};save();const st=itemState(u,i);const mastered=!!(st.lis&&st.spk>0&&st.wr);L={u,i,q:queue||null,steps:{read:false,listen:false,speak:false,write:false},spk:null,mistakes:0,revealed:false,done:false,slow:false,ph:mastered?'card':'listen',gloss:false,miss:false,lbad:null,lhit:0,ltot:0,auto:0};go('loop')}
-function glossHTML(it,on){return on?`<div class="pgloss" id="gloss"><span class="par" dir="rtl" lang="ar">${arH(it[3]||'')}</span><span class="pen" id="en">${esc(it[1]||'')}</span></div><button class="linkbtn gllhide" id="glh">${bi('Hide','أخفِ')}</button>`:`<button class="glchip" id="gl">${ico('bulb')} ${bi('Meaning','المعنى')}</button>`}
+function glossHTML(it,on){return on?`<div class="pgloss" id="gloss"><span class="par" dir="rtl" lang="ar">${arH(it[3]||'')}</span><span class="pen" id="en">${esc(it[1]||'')}</span></div><button class="linkbtn gllhide" id="glh">${bi('Hide','خبّي')}</button>`:`<button class="glchip" id="gl">${ico('bulb')} ${bi('Meaning','المعنى')}</button>`}
 function sentenceHTML(it,marks){const ms=marks||null;return it[0].split(/\s+/).map((w,k)=>{const s=ms?ms[k]:null;const c=s==='ok'?'lok':s==='close'?'lclose':(s==='bad'||s==='miss')?'lbad':'';return `<button data-w="${esc(w)}" class="${c}" style="animation-delay:${k*45}ms">${esc(w)}</button>`}).join('')}
 function loopView(){if(!L)return home();const u=unitById(L.u),it=u.items[L.i],n=u.items.length;CURSP={u:u.id,i:L.i};if(u.dlg)return dlgView(u,it,n);
 if(L.ph==='listen'&&!canSpeak&&!bundleReady())L.ph='card';
@@ -508,7 +508,7 @@ return `<div class="pwrap">
   <button class="bigbtn bplay" id="p1"><span>${ico("play")}</span><span class="bl"><b>استمع</b><i>Play</i></span></button>
   <button class="bigbtn brec" id="mic"><span>${ico("mic")}</span><span class="bl"><b>سجّل</b><i>Record</i></span></button>
  </div>
- <button class="bigbtn bnext" id="nxt"><span class="bl"><b>${L.i+1<n?'التالي':'أنهِ الوحدة'}</b><i>${L.i+1<n?'Next':'Finish unit'}</i></span><span>→</span></button>
+ <button class="bigbtn bnext" id="nxt"><span class="bl"><b>${L.i+1<n?'التالي':'خلّص الوحدة'}</b><i>${L.i+1<n?'Next':'Finish unit'}</i></span><span>→</span></button>
 </div>
 </div>`}
 function listenView(u,it,n){const w=it[0].split(/\s+/).filter(Boolean);
@@ -518,8 +518,8 @@ return `<div class="pwrap">
  <div class="pbar"><i style="width:${Math.round((L.i+1)/n*100)}%"></i></div>
 </div>
 <div class="pcenter"><div class="pcard">
- <div class="lhead">${ico("hp")} ${bi('Listen first','استمع أولًا')}</div>
- <div class="lshowrow"><button class="linkbtn" id="lshow">${L.lshow?bi('Hide','أخفِ'):bi('Show the words','ورّيني الكلمات')}</button></div>
+ <div class="lhead">${ico("hp")} ${bi('Listen first','اسمع الأول')}</div>
+ <div class="lshowrow"><button class="linkbtn" id="lshow">${L.lshow?bi('Hide','خبّي'):bi('Show the words','ورّيني الكلمات')}</button></div>
  <div class="ldots ${L.lshow?'off':''}" id="ldots">${w.map((_,k)=>`<i style="animation-delay:${k*70}ms"></i>`).join('')}</div>
  <div class="lsee ${L.lshow?'':'off'}" id="lsee"><b>${esc(it[0])}</b><span class="lseeAr" dir="rtl" lang="ar">${arH(it[3]||'')}</span></div>
  <div class="lcount">${bi(w.length===1?'1 word':w.length+' words',w.length===1?'كلمة واحدة':w.length+' كلمة')}</div>
@@ -536,7 +536,7 @@ return `<div class="pwrap">
 function wireListen(){if(!L)return;const u=unitById(L.u),it=u.items[L.i];
 const p1=$('#p1');if(p1)p1.onclick=()=>{p1.classList.add('on');say(it[0],.95,null,()=>p1.classList.remove('on'))};
 const p2=$('#p2');if(p2)p2.onclick=()=>say(it[0],.55);
-const sh=$('#lshow');if(sh)sh.onclick=()=>{L.lshow=!L.lshow;const a=$('#ldots'),b=$('#lsee');if(a)a.classList.toggle('off',L.lshow);if(b)b.classList.toggle('off',!L.lshow);sh.innerHTML=L.lshow?bi('Hide','أخفِ'):bi('Show the words','أظهر الكلمات');sfx.tap()};
+const sh=$('#lshow');if(sh)sh.onclick=()=>{L.lshow=!L.lshow;const a=$('#ldots'),b=$('#lsee');if(a)a.classList.toggle('off',L.lshow);if(b)b.classList.toggle('off',!L.lshow);sh.innerHTML=L.lshow?bi('Hide','خبّي'):bi('Show the words','أظهر الكلمات');sfx.tap()};
 if(!L.auto){L.auto=1;setTimeout(()=>{try{if(L&&L.ph==='listen')say(it[0],.95)}catch(e){}},420)}
 const ta=$('#lin');
 const lc=$('#lchk');if(lc)lc.onclick=()=>{const v=ta.value.trim();if(!v){ta.classList.remove('shake');void ta.offsetWidth;ta.classList.add('shake');return}

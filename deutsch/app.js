@@ -349,7 +349,7 @@ function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='play';L.qa={};L.qright=0;
  if(L.dp==='q'){const done=Object.keys(L.qa).length>=d.qs.length;
   const qs=d.qs.map((q,qi)=>{const picked=L.qa[qi];const opts=q.opts.map((o,oi)=>{const st=picked==null?'':(oi===q.a?'ok':(oi===picked?'bad':''));return `<button class="dopt ${st}" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`}).join('');
    return `<div class="dq"><div class="dqt">${qi+1}. ${esc(q.q)}<span class="dqe">${esc(q.en)}</span></div><div class="dopts">${opts}</div></div>`}).join('');
-  return `<div class="pwrap">${head}<div class="pcenter"><div class="pcard dcard"><div class="lhead">${bi(d.qs.length===3?'Three questions':'Two questions',d.qs.length===3?'ثلاثة أسئلة':'سؤالان')}<span class="dhh">${bi('Answer before you read the text','أجب قبل أن تقرأ النص')}</span></div><div class="dqwrap">${qs}</div></div></div>
+  return `<div class="pwrap">${head}<div class="pcenter"><div class="pcard dcard"><div class="lhead">${bi(d.qs.length===3?'3 questions':'Two questions',d.qs.length===3?'٣ أسئلة':'سؤالان')}<span class="dhh">${bi('Answer before you read the text','أجب قبل أن تقرأ النص')}</span></div><div class="dqwrap">${qs}</div></div></div>
 <div class="pbottom"><button class="bigbtn bnext" id="dtx" ${done?'':'style="opacity:.45"'}><span class="bl"><b>أظهر النص</b><i>Show the transcript</i></span><span>→</span></button></div></div>`}
  const lines=d.turns.map((t,k)=>`<button class="dline" data-k="${k}"><span class="dspk ${t[0]==='B'?'b':''}">${t[0]}</span><span class="dtx">${esc(t[1])}<span class="dtar" dir="rtl" lang="ar">${arH(t[3])}</span></span></button>`).join('');
  return `<div class="pwrap dtxwrap">${head}

@@ -278,7 +278,7 @@ let DLGCACHE={},DLGA=null,DLGT=null;
 function dlgCSS(){if(document.getElementById('dlgcss'))return;const s=document.createElement('style');s.id='dlgcss';s.textContent=`
 .dcard{justify-content:flex-start;min-height:0;padding:16px 14px 20px}
 .lplay{display:grid;gap:6px;margin-top:20px;width:100%}
-.off{display:none}
+.off{display:none !important}
 .lshowrow{display:flex;justify-content:center;margin:2px 0 6px}
 .lsee{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px 0 6px;text-align:center}
 .lsee b{font-size:21px;line-height:1.35;color:#eaf0ff}
@@ -439,6 +439,7 @@ return `<div class="pwrap">
 </div>
 <div class="pcenter"><div class="pcard">
  <div class="lhead">${ico("hp")} ${bi('Listen first','استمع أولًا')}</div>
+ <div class="lshowrow"><button class="linkbtn" id="lshow">${L.lshow?bi('Hide','أخفِ'):bi('Show the words','أظهر الكلمات')}</button></div>
  <div class="ldots ${L.lshow?'off':''}" id="ldots">${w.map((_,k)=>`<i style="animation-delay:${k*70}ms"></i>`).join('')}</div>
  <div class="lsee ${L.lshow?'':'off'}" id="lsee"><b>${esc(it[0])}</b><span class="lseeAr" dir="rtl" lang="ar">${arH(it[3]||'')}</span></div>
  <div class="lcount">${bi(w.length===1?'1 word':w.length+' words',w.length===1?'كلمة واحدة':w.length+' كلمة')}</div>
@@ -447,7 +448,6 @@ return `<div class="pwrap">
 </div>
 <div id="micmsg" class="sm mut"></div>
 <div class="ltype">
- <div class="lshowrow"><button class="linkbtn" id="lshow">${L.lshow?bi('Hide','أخفِ'):bi('Show the words','أظهر الكلمات')}</button></div>
  <textarea class="in" id="lin" lang="de" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="اكتب ما سمعت · Type what you heard"></textarea>
  <button class="btn good block" id="lchk">افحص · Check</button>
  <button class="linkbtn lmissb" id="lmiss">لم أسمعها · I did not catch it</button>

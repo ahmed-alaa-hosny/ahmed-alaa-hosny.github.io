@@ -57,14 +57,20 @@ function bundlePlay(rate,onstart,onend){
  AEL.onloadedmetadata=go;
  setTimeout(()=>{try{if(!goed&&AEL.readyState>=1)go()}catch(e){}},700);
  return true}
-function say(text,rate=1,onstart,onend){if(!deVoice()&&bundlePlay(rate,onstart,onend))return;if(!canSpeak){speechNote('audio');return}
-try{speechSynthesis.cancel()}catch(e){}
-const u=new SpeechSynthesisUtterance(text.replace(/\s+/g,' '));u.lang='de-DE';const v=deVoice();if(v)u.voice=v;u.rate=rate;u.pitch=1;let started=false;
-u.onstart=()=>{started=true;onstart&&onstart()};
-u.onerror=()=>{if(deVoice()||!bundleReady())speechNote(deVoice()?'audio':'voice');onend&&onend()};
-u.onend=()=>{onend&&onend()};
-try{setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){speechNote('audio');onend&&onend()}},30)}catch(e){speechNote('audio');return}
-setTimeout(()=>{if(!started&&!deVoice()){if(!bundleReady())speechNote('voice');onend&&onend()}},2000)}
+function say(text,rate=1,onstart,onend){
+ if(!deVoice()&&bundlePlay(rate,onstart,onend))return;
+ if(!canSpeak){if(bundlePlay(rate,onstart,onend))return;speechNote('audio');return}
+ try{speechSynthesis.cancel()}catch(e){}
+ const u=new SpeechSynthesisUtterance(text.replace(/\s+/g,' '));u.lang='de-DE';const v=deVoice();if(v)u.voice=v;u.rate=rate;u.pitch=1;
+ let started=false,fell=false;
+ const fallback=()=>{if(started||fell)return;fell=true;try{speechSynthesis.cancel()}catch(e){}
+  if(bundleReady()&&bundlePlay(rate,onstart,onend))return;
+  if(v)speechNote('audio');else speechNote('voice');onend&&onend()};
+ u.onstart=()=>{if(fell)return;started=true;onstart&&onstart()};
+ u.onerror=()=>{fallback()};
+ u.onend=()=>{if(fell)return;onend&&onend()};
+ try{setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){fallback()}},30)}catch(e){fallback();return}
+ setTimeout(()=>{if(!started)fallback()},1200)}
 // ---------- text compare ----------
 const NUM={0:'null',1:'eins',2:'zwei',3:'drei',4:'vier',5:'fünf',6:'sechs',7:'sieben',8:'acht',9:'neun',10:'zehn',11:'elf',12:'zwölf',13:'dreizehn',14:'vierzehn',15:'fünfzehn',16:'sechzehn',17:'siebzehn',18:'achtzehn',19:'neunzehn',20:'zwanzig',21:'einundzwanzig',22:'zweiundzwanzig',23:'dreiundzwanzig',30:'dreißig',40:'vierzig',50:'fünfzig',100:'hundert'};
 const normW=w=>{w=w.toLowerCase().replace(/[.,!?:;"„“”'’()…]/g,'').replace(/-/g,'');if(/^\d+$/.test(w)&&NUM[+w])w=NUM[+w];return w.replace(/ß/g,'ss')};

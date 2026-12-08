@@ -176,7 +176,7 @@ else if(o.t){diff.push({s:'m',w:isW(o.t)?'___':o.t});if(!isW(o.t)){ex.push(o.t==
 else{diff.push({s:'e',w:o.h});ex.push(isW(o.h)?['Extra word','"'+o.h+'" is not in the sentence.']:['Extra punctuation','"'+o.h+'" is not needed here.'])}});
 return{ok:false,diff,ex}}
 
-const AR_TIP={'sch':'تُنطق «sch» مثل «ش».','ch-hard':'بعد a وo وu: صوت «ch» خشن من الحلق، قريب من «خ» العربية.','ch-soft':'بعد i وe وä وö وü وl وn وr: صوت «ch» خفيف، قريب من «ه» المهموسة مع رفع اللسان نحو سقف الفم.','x':'تُنطق «chs» مثل «كس».','ö':'انطق حرف الإمالة «e» مع تدوير الشفتين كما عند نطق «o».','ü':'انطق «ي» مع تدوير الشفتين كما عند نطق «و».','ä':'تُنطق مثل «e» في كلمة bed، أي فتحة مائلة إلى الكسرة.','ß':'صوت «سس» حاد، وحرف العلة قبله طويل.','sp':'في أول الكلمة تُنطق sp «شب» وst «شت».','ei':'تُنطق «ei» «آي» مثل eye.','ie':'تُنطق «ie» ياء ممدودة.','eu':'تُنطق «eu» و«äu» «أوي».','z':'تُنطق «z» «تس».','w':'تُنطق «w» مثل «v» الإنجليزية، أي «ڤ».','v':'غالباً تُنطق «v» «ف» في الكلمات الألمانية (Vater, viel).','j':'تُنطق «j» «ي».','pf':'«p» و«f» معاً بنفَس واحد. لا يوجد حرف p في العربية، فتدرّب ببطء.','qu':'تُنطق «qu» «كڤ».','ig':'النهاية -ig تُنطق «ich».','tsch':'تُنطق «tsch» «تش».','r':'يُنطق الراء الألماني من الحلق، وبعد حرف العلة يصبح خفيفاً جداً.','s':'تُنطق «s» قبل حرف العلة مثل «ز».','dbl':'الحرف المضاعف يعني أن حرف العلة قبله قصير.'};
+const AR_TIP={'sch':'تُنطق «sch» مثل «ش».','ch-hard':'بعد a وo وu: صوت «ch» خشن من الحلق، قريب من «خ» العربي.','ch-soft':'بعد i وe وä وö وü وl وn وr: صوت «ch» خفيف، قريب من «ه» المهموسة مع رفع اللسان نحو سقف الفم.','x':'تُنطق «chs» مثل «كس».','ö':'انطق حرف الإمالة «e» مع تدوير الشفتين كما عند نطق «o».','ü':'انطق «ي» مع تدوير الشفتين كما عند نطق «و».','ä':'تُنطق مثل «e» في كلمة bed، أي فتحة مائلة إلى الكسرة.','ß':'صوت «سس» حاد، وحرف العلة قبله طويل.','sp':'في أول الكلمة تُنطق sp «شب» وst «شت».','ei':'تُنطق «ei» «آي» مثل eye.','ie':'تُنطق «ie» ياء ممدودة.','eu':'تُنطق «eu» و«äu» «أوي».','z':'تُنطق «z» «تس».','w':'تُنطق «w» مثل «v» الإنجليزية، أي «ڤ».','v':'غالباً تُنطق «v» «ف» في الكلمات الألمانية (Vater, viel).','j':'تُنطق «j» «ي».','pf':'«p» و«f» معاً بنفَس واحد. لا يوجد حرف p في العربية، فتدرّب ببطء.','qu':'تُنطق «qu» «كڤ».','ig':'النهاية -ig تُنطق «ich».','tsch':'تُنطق «tsch» «تش».','r':'يُنطق الراء الألماني من الحلق، وبعد حرف العلة يصبح خفيفاً جداً.','s':'تُنطق «s» قبل حرف العلة مثل «ز».','dbl':'الحرف المضاعف يعني أن حرف العلة قبله قصير.'};
 const AR_EX={'Capital letter':'كل الأسماء في الألمانية تبدأ بحرف كبير.','No capital':'هذه الكلمة ليست اسماً، فتُكتب بحرف صغير (إلا في بداية الجملة).','Capital letters':'تحقق من الحروف الكبيرة.','Umlaut or ß':'الحروف ä وö وü وß حروف حقيقية، وغياب النقطتين قد يغيّر المعنى. على الهاتف اضغط مطولاً على الحرف.','ae/oe/ue/ss':'هذه طريقة بديلة عند الضرورة. الكتابة العادية تستخدم ä وö وü وß.','ei or ie':'تُنطق ei «آي» وie «ي». هذا من أكثر أخطاء الإملاء شيوعاً.','Double letter':'بعد حرف العلة القصير يُضاعَف الحرف الساكن غالباً (kommen, Sonne).','Spelling':'راجع حروف الكلمة حرفاً حرفاً.','Different word':'كلمة مختلفة عن المطلوبة.','Word order':'الكلمات صحيحة لكن ترتيبها خاطئ. في الجملة الخبرية يأتي الفعل المصرَّف في الموضع الثاني.','Comma':'تُوضع الفاصلة قبل الجملة الفرعية (weil, dass, ob, obwohl, damit).','End of sentence':'أنهِ الجملة بعلامة الترقيم المناسبة.','Missing word':'كلمة ناقصة.','Extra word':'كلمة زائدة.','Punctuation':'علامة ترقيم.','Extra punctuation':'علامة ترقيم زائدة.'};
 const AR_GLOSS={TYPOS:'إملاء: الكلمة غير موجودة في القاموس.',CASING:'الحروف الكبيرة: الأسماء وبداية الجملة تُكتب بحرف كبير.',GRAMMAR:'قواعد: تحقق من النهايات والأداة وصيغة الفعل.',PUNCTUATION:'علامات الترقيم.',TYPOGRAPHY:'تنسيق: مسافات أو علامات اقتباس.',CONFUSED_WORDS:'كلمتان يسهل الخلط بينهما.',COMPOUNDING:'الكلمات المركبة تُكتب متصلة في الألمانية.',STYLE:'اقتراح أسلوبي وليس خطأ.',REDUNDANCY:'حشو في الصياغة.',SEMANTICS:'المعنى: الكلمات لا تتناسب مع بعضها.',MISC:'اقتراح آخر.'};
 const arH=t=>arN(esc(t).split(/(&#?\w+;)/).map((p,k)=>k%2?p:p.replace(/([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9\s,.\-\/'+:]*[A-Za-zÄÖÜäöüß0-9])/g,'<bdi dir="ltr">$1</bdi>').replace(/(\d+[A-Za-z][A-Za-z0-9]*)/g,'<bdi dir="ltr">$1</bdi>')).join(''));
@@ -186,25 +186,25 @@ const arLine=t=>t?`<div class="ar" dir="rtl" lang="ar">${arH(t)}</div>`:'';
 // ---------- INTERFACE STRINGS: [en, ar, de] ----------
 const I18N={
 home:['Home','الرئيسية','Heute'],path:['Path','المسار','Pfad'],practice:['Practice','تمرين','Üben'],free:['Write','كتابة','Frei'],
-read:['Read','اقرأ','Lesen'],listen:['Listen','استمع','Hören'],speak:['Speak','تكلّم','Sprechen'],write:['Write','اكتب','Schreiben'],
+read:['Read','اقرا','Lesen'],listen:['Listen','استمع','Hören'],speak:['Speak','اتكلم','Sprechen'],write:['Write','اكتب','Schreiben'],
 normal:['Normal','عادي','Normal'],slow:['Slow','بطيء','Langsam'],
-check:['Check my writing','تحقق من كتابتي','Schreiben prüfen'],skip:['Skip','تخطَّ','Überspringen'],
-next:['Next sentence','الجملة التالية','Nächster Satz'],finish:['Finish unit','أنهِ الوحدة','Einheit beenden'],
-showEn:['Show English','أظهر الإنجليزية','Englisch zeigen'],hideEn:['Hide English','أخفِ الإنجليزية','Englisch ausblenden'],rule:['Rule','القاعدة','Regel'],
-yourPath:['Your path to B2','طريقك إلى B2','Dein Weg zu B2'],week:['This week','هذا الأسبوع','Diese Woche'],
-streak:['day streak','أيام متتالية','Tage in Folge'],best:['best streak','أفضل سلسلة','beste Serie'],
-how:['How a round works','كيف تعمل الجولة','So funktioniert eine Runde'],
+check:['Check my writing','صحّح كتابتي','Schreiben prüfen'],skip:['Skip','عدّي','Überspringen'],
+next:['Next sentence','الجملة اللي بعدها','Nächster Satz'],finish:['Finish unit','خلّص الوحدة','Einheit beenden'],
+showEn:['Show English','ورّيني الإنجليزي','Englisch zeigen'],hideEn:['Hide English','خبّي الإنجليزي','Englisch ausblenden'],rule:['Rule','القاعدة','Regel'],
+yourPath:['Your path to B2','طريقك إلى B2','Dein Weg zu B2'],week:['This week','الأسبوع ده','Diese Woche'],
+streak:['day streak','أيام ورا بعض','Tage in Folge'],best:['best streak','أحسن سلسلة','beste Serie'],
+how:['How a round works','إزاي الجولة بتشتغل','So funktioniert eine Runde'],
 core:['Core','الأساسي','Kern'],health:['Health','الصحة','Gesundheit'],
 freeT:['Free writing','كتابة حرة','Freies Schreiben'],freeChk:['Check my German','صحّح ألماني','Mein Deutsch prüfen'],
-morning:['Good morning','صباح الخير','Guten Morgen'],day:['Hello','مرحبًا','Guten Tag'],evening:['Good evening','مساء الخير','Guten Abend'],
-start:['Start','ابدأ','Start'],cont:['Continue','تابع','Weiter'],
-settings:['Settings','الإعدادات','Einstellungen'],close:['Close','إغلاق','Schließen'],reset:['Reset progress','مسح التقدم','Fortschritt löschen'],
-sound:['Sound','الصوت','Ton'],on:['on','تشغيل','an'],off:['off','إيقاف','aus'],goal:['Daily goal','الهدف اليومي','Tagesziel'],rounds:['rounds','جولات','Runden'],
+morning:['Good morning','صباح الخير','Guten Morgen'],day:['Hello','أهلاً','Guten Tag'],evening:['Good evening','مساء الخير','Guten Abend'],
+start:['Start','ابدأ','Start'],cont:['Continue','كمّل','Weiter'],
+settings:['Settings','الإعدادات','Einstellungen'],close:['Close','اقفل','Schließen'],reset:['Reset progress','امسح التقدم','Fortschritt löschen'],
+sound:['Sound','الصوت','Ton'],on:['on','شغّل','an'],off:['off','وقّف','aus'],goal:['Daily goal','هدف النهارده','Tagesziel'],rounds:['rounds','جولات','Runden'],
 lang:['Interface language','لغة الواجهة','Sprache der Oberfläche'],
 modeAuto:['Auto','تلقائي','Automatisch'],modeAe:['Arabic + English','عربي + إنجليزي','Arabisch + Englisch'],modeDe:['German','ألماني','Deutsch'],
 goalDone:['Daily goal reached. Every extra round counts.','وصلت إلى هدفك اليومي. كل جولة إضافية تحسب.','Tagesziel erreicht. Jede weitere Runde zählt.'],
 stage0:['Stage 0','المرحلة صفر','Stufe 0'],foundations:['Foundations','الأساسيات','Grundlagen'],
-dictOn:['Dictation: hide sentence','إملاء: أخفِ الجملة','Diktat: Satz ausblenden'],dictOff:['Show sentence','أظهر الجملة','Satz zeigen']
+dictOn:['Dictation: hide sentence','إملاء: خبّي الجملة','Diktat: Satz ausblenden'],dictOff:['Show sentence','ورّيني الجملة','Satz zeigen']
 };
 const A2GATE='A2';
 function a2Done(){const p=levelProg(A2GATE,'core');return p.t>0&&p.d>=p.t}
@@ -220,8 +220,8 @@ const lvName=id=>id==='S0'?tx('stage0'):id==='F'?tx('foundations'):esc(id);
 const bi=(en,ar)=>`<span class="ar bi-ar" dir="rtl" lang="ar">${arH(ar)}</span><span class="bi-en">${esc(en)}</span>`;
 const WHINT=['Or write it instead: open "Rule and more" under the sentence and tap "Write it".','أو اكتبها بدلًا من ذلك: افتح «القاعدة والمزيد» تحت الجملة واضغط «اكتبها».'];
 const withWriteHint=h=>h+`<div class="sm mut" style="margin-top:6px">${bi(WHINT[0],WHINT[1])}</div>`;
-I18N.sentences=['sentences','جملة','Sätze'];I18N.know=['I know this','أعرف هذا','Kenne ich schon'];
-I18N.heardL=['heard','سُمع','gehört'];I18N.notHeard=['not heard','لم يُسمع','nicht gehört'];I18N.nextU=['Next','التالي','Weiter'];
+I18N.sentences=['sentences','جملة','Sätze'];I18N.know=['I know this','عارفها','Kenne ich schon'];
+I18N.heardL=['heard','اتسمع','gehört'];I18N.notHeard=['not heard','ماتسمعش','nicht gehört'];I18N.nextU=['Next','التالي','Weiter'];
 
 // a count of sentences: Arabic first, English beneath, no dot separators
 function cntLine(n){const m=uiMode();if(m==='de')return n+' Sätze';return `<bdi>${n}</bdi> <span dir="rtl" lang="ar">جملة</span><i class="en2i">sentences</i>`}

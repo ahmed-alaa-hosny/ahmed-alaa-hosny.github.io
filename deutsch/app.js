@@ -345,7 +345,7 @@ function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='play';L.qa={};L.qright=0;
  <div class="lcount"><span>${bi(d.turns.length+' turns · about '+Math.round(d.sec||25)+' seconds',d.turns.length+' أدوار · حوالي '+String(Math.round(d.sec||25)).replace(/[0-9]/g,c=>'٠١٢٣٤٥٦٧٨٩'[c])+' ثانية')}</span><span style="margin-top:6px">${bi(d.descEn||'A conversation. No text yet.',d.desc||'حوار. بدون نص حتى الآن.')}</span></div>
 </div>
 <div class="lplay"><button class="bigbtn bplay" id="p1"><span>${ico('play')}</span><span class="bl"><b>استمع</b><i>Play</i></span></button><button class="linkbtn lslow" id="dslow">${ico('turtle')} بطيء · Slow</button></div></div>
-<div class="pbottom"><button class="bigbtn bnext" id="dq"><span class="bl"><b>الأسئلة</b><i>Two questions</i></span><span>→</span></button></div></div>`;
+<div class="pbottom"><button class="bigbtn bnext" id="dq"><span class="bl"><b>الأسئلة</b><i>${d.qs.length===3?'Three questions':'Two questions'}</i></span><span>→</span></button></div></div>`;
  if(L.dp==='q'){const done=Object.keys(L.qa).length>=d.qs.length;
   const qs=d.qs.map((q,qi)=>{const picked=L.qa[qi];const opts=q.opts.map((o,oi)=>{const st=picked==null?'':(oi===q.a?'ok':(oi===picked?'bad':''));return `<button class="dopt ${st}" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`}).join('');
    return `<div class="dq"><div class="dqt">${qi+1}. ${esc(q.q)}<span class="dqe">${esc(q.en)}</span></div><div class="dopts">${opts}</div></div>`}).join('');

@@ -410,7 +410,7 @@ $('#spk').innerHTML=`<div class="score">${ringSVG(c.score,86,9,col,pct+'%','matc
 <div class="words">${c.words.map((w,k)=>`<div class="w ${w.s==='ok'?'ok':w.s==='close'?'close':w.s==='bad'?'bad':w.s==='miss'?'miss':'ext'}" style="animation-delay:${k*60}ms">${esc(w.w)}${w.h&&w.s!=='ok'?`<small>${tx('heardL')}: ${esc(w.h)}</small>`:w.s==='miss'?'<small>'+tx('notHeard')+'</small>':''}</div>`).join('')}</div>
 ${tips.length?`<div class="tips">${tips.slice(0,3).map(t=>`<div class="tip"><b>${esc(t.w)}</b>: ${esc(t.m)}${arLine(AR_TIP[t.k])}</div>`).join('')}</div>`:''}
 <div class="note">${legendNote()}</div>`;
-L.spk=Math.max(L.spk||0,c.score);if(c.score<.6)addRev(L.u,L.i);else if(c.score>=.8)clearRev(iid(L.u,L.i));animRings($('#spk'));$('#spk .w').forEach(w=>w.onclick=()=>{if(w.classList.contains('ext'))return;say(w.firstChild.textContent,.7)});
+L.spk=Math.max(L.spk||0,c.score);if(c.score<.6)addRev(L.u,L.i);else if(c.score>=.8)clearRev(iid(L.u,L.i));animRings($('#spk'));$$('#spk .w').forEach(w=>w.onclick=()=>{if(w.classList.contains('ext'))return;say(w.firstChild.textContent,.7)});
 if(c.score>=.7){stepMark('speak');sfx.good();buzz([20,40,20])}else{sfx.bad();buzz(40)}$('#micmsg').innerHTML=bi('Tap the microphone to try again.','المس الميكروفون للمحاولة مرة أخرى.');fitSpkSoon()}
 async function checkWrite(it){const ta=$('#in'),v=ta.value.trim();if(!v)return;const r=compareWrite(it[0],v),box=$('#wr'),card=$('#loopc');
 if(r.ok){const dif=`<div class="diff">${r.diff.map(d=>`<span class="ok">${esc(d.w)}</span>`).join(' ')}</div>`;

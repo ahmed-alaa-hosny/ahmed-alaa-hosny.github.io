@@ -230,7 +230,7 @@ return `<div class="pwrap">
  <div class="pbar"><i style="width:${Math.round((L.i+1)/n*100)}%"></i></div>
 </div>
 <div class="pcenter"><div class="pcard">
- ${L.lbad?`<div class="lres">${bi((L.lhit||0)+' of '+(L.ltot||0)+' words heard','سمعت '+(L.lhit||0)+' من '+(L.ltot||0)+' كلمة')}</div>`:''}
+ ${L.lbad?`<div class="lres">${bi((L.lhit||0)+' of '+(L.ltot||0)+(L.ltot===1?' word':' words')+' heard','سمعت '+(L.lhit||0)+' من '+(L.ltot||0)+' كلمة')}</div>`:''}
  <div class="pword" id="sent" style="--fs:${fsFor(it[0])}px">${sentenceHTML(it,L.lbad)}</div>
  <div class="pgloss"><span class="par" dir="rtl" lang="ar">${arH(it[3]||'')}</span><span class="pen" id="en">${esc(it[1]||'')}</span></div>
  ${L.miss?`<div class="rep"><button class="btn good" id="rep">${ico("play")} ${bi('Play it again','استمع مرة أخرى')}</button></div>`:''}
@@ -268,14 +268,15 @@ return `<div class="pwrap">
 <div class="pcenter"><div class="pcard">
  <div class="lhead">${ico("play")} ${bi('Listen first','استمع أولًا')}</div>
  <div class="ldots">${w.map((_,k)=>`<i style="animation-delay:${k*70}ms"></i>`).join('')}</div>
- <div class="lcount">${bi(w.length+' words',w.length+' كلمة')}</div>
+ <div class="lcount">${bi(w.length===1?'1 word':w.length+' words',w.length===1?'كلمة واحدة':w.length+' كلمة')}</div>
 </div>
 <div class="prow"><button class="linkbtn" id="p2">${ico("turtle")} بطيء · Slow</button></div>
 </div>
 <div id="micmsg" class="sm mut"></div>
 <div class="ltype">
  <textarea class="in" id="lin" lang="de" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="اكتب ما سمعت · Type what you heard"></textarea>
- <div class="row"><button class="btn good" id="lchk">افحص · Check</button><button class="btn ghost" id="lmiss">لم أسمعها · I did not catch it</button></div>
+ <button class="btn good block" id="lchk">افحص · Check</button>
+ <button class="linkbtn lmissb" id="lmiss">لم أسمعها · I did not catch it</button>
 </div>
 <div class="pbottom"><div class="pbtns one"><button class="bigbtn bplay" id="p1"><span>${ico("play")}</span><span class="bl"><b>استمع</b><i>Play</i></span></button></div></div>
 </div>`}

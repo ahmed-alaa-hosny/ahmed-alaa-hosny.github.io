@@ -266,9 +266,9 @@ function dlgCSS(){if(document.getElementById('dlgcss'))return;const s=document.c
 .dline.on{border-color:rgba(91,140,255,.55);background:rgba(91,140,255,.16)}
 .dspk{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;background:rgba(91,140,255,.3);color:#dce7ff;margin-top:1px}
 .dspk.b{background:rgba(53,224,194,.24);color:#c5fff2}
-.dtx{font-size:15px;line-height:1.5;color:#eaf0ff}
+.dtx{display:block;direction:ltr;text-align:start;font-size:15px;line-height:1.5;color:#eaf0ff}
 .dtar{display:none;font-size:13.5px;line-height:1.6;color:var(--mut);margin-top:5px}
-.dwrap.ar .dtar{display:block}
+.dwrap.dar .dtar{display:block}
 .dnotes{width:100%;margin-top:18px}
 .dnt{font-weight:800;font-size:13px;color:#c6d3ef;margin:16px 0 7px;letter-spacing:.01em}
 .dpar{font-size:14.5px;line-height:1.85;color:#dfe7ff}
@@ -318,7 +318,7 @@ function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='play';L.qa={};L.qright=0}
 <div class="pcenter"><div class="pcard dcard">
  <div class="lhead">${bi('The transcript','النص')}<span class="dhh">${bi('Tap a line to hear it again','المس أي سطر لتسمعه مرة أخرى')}</span></div>
  <button class="glchip" id="dgl" style="margin:10px 0 0">${ico('bulb')} ${bi('Arabic','العربية')}</button>
- <div class="dwrap ${L.dgl?'ar':''}" id="dwrap">${lines}</div>
+ <div class="dwrap ${L.dgl?'dar':''}" id="dwrap">${lines}</div>
  <div class="dnotes">
   <div class="dnt">${bi('What happened','المعنى')}</div><div class="dpar" dir="rtl" lang="ar">${arH(d.ar)}</div>
   <div class="dnt">${bi('Words','مفردات')}</div><div class="dv">${d.vocab.map(v=>`<span class="dg">${esc(v[0])}</span><span class="dga" dir="rtl" lang="ar">${arH(v[1])}</span>`).join('')}</div>
@@ -337,7 +337,7 @@ function wireDlg(){if(!L)return;const u=unitById(L.u),d=u.dlg;
  $$('.dopt').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q,oi=+b.dataset.o;if(L.qa[qi]!=null)return;L.qa[qi]=oi;if(oi===d.qs[qi].a){L.qright++;sfx.good()}else{sfx.bad();buzz(40)}render()});
  const dtx=$('#dtx');if(dtx)dtx.onclick=()=>{if(Object.keys(L.qa).length<d.qs.length)return;L.dp='txt';sfx.tap();render()};
  $$('.dline').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;$$('.dline').forEach(x=>x.classList.remove('on'));b.classList.add('on');sfx.tap();dlgPlay(d,k,1)});
- const g=$('#dgl');if(g)g.onclick=()=>{L.dgl=!L.dgl;const w=$('#dwrap');if(w)w.classList.toggle('ar',L.dgl);g.classList.toggle('on',L.dgl);sfx.tap()};
+ const g=$('#dgl');if(g)g.onclick=()=>{L.dgl=!L.dgl;const w=$('#dwrap');if(w)w.classList.toggle('dar',L.dgl);g.classList.toggle('on',L.dgl);sfx.tap()};
  const fin=$('#dfin');if(fin)fin.onclick=dlgFinish}
 function dlgFinish(){const u=unitById(L.u),d=u.dlg,k=iid(L.u,L.i),st=itemState(L.u,L.i);
  st.m=Math.min(3,(st.m||0)+1);st.n=(st.n||0)+1;st.lis=1;st.wr=(L.qright>=d.qs.length)?1:0;st.t=Date.now();S.items[k]=st;

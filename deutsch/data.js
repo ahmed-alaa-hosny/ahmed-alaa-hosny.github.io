@@ -1372,7 +1372,7 @@ Der Fehler tritt nur morgens auf.|The error only occurs in the morning.|الخط
 Die Ärzte können den Befund nicht sehen.|The doctors cannot see the report.|الأطباء لا يستطيعون رؤية النتيجة.
 Ich leite die Meldung an die Technik weiter.|I forward the report to the technical team.|أحوّل البلاغ إلى الفريق التقني.
 Der Server läuft wieder.|The server is running again.|الخادم يعمل مرة أخرى.
-Die Wartung ist für Samstag geplant.|The maintenance is planned for Saturday.|الصيانة مخططة ليوم السبت.`,
+Die Wartung ist für Samstag geplant.|The maintenance is planned for Saturday.|الصيانة مقررة يوم السبت.`,
 {noteAr:`لغة دعم التطبيقات اليومية في المستشفى: العطل هو Störung، والمستخدم der Anwender، والوصول der Zugriff، والصيانة die Wartung.
 وللإبلاغ عن عطل: Das System ist ausgefallen (تعطّل النظام)، وDer Fehler tritt nur morgens auf (الخطأ يظهر في الصباح فقط).`})
 ];
@@ -1454,7 +1454,7 @@ Der Patient wurde in die häusliche Umgebung entlassen.|The patient was discharg
 Bei Beschwerden soll der Patient die Praxis kontaktieren.|If symptoms occur the patient should contact the practice.|إذا ظهرت أعراض فعلى المريض التواصل مع العيادة.
 Der Befund wird nachgereicht.|The findings will follow.|ستُرسل النتيجة لاحقًا.
 die Wiedervorstellung|the follow-up visit|المراجعة
-Die Wiedervorstellung ist in zwei Wochen geplant.|The follow-up visit is planned in two weeks.|المراجعة مخططة بعد أسبوعين.
+Die Wiedervorstellung ist in zwei Wochen geplant.|The follow-up visit is planned in two weeks.|المراجعة مقررة بعد أسبوعين.
 Mit kollegialen Grüßen|with collegial greetings (doctor to doctor)|مع تحياتي المهنية.`,
 {noteAr:`العبارات التي يستخدمها تقرير الخروج الألماني والخطاب بين الأطباء فعليًا. التقارير غير شخصية وتُكتب بالمبني للمجهول، وتبدأ غالبًا بسبب القبول.
 وDer Patient stellte sich vor تعني «حضر المريض». وDie Behandlung wurde gut vertragen تعني «تحمّل المريض العلاج جيدًا». وMit kollegialen Grüßen تُنهي الخطاب من طبيب إلى طبيب.`}),

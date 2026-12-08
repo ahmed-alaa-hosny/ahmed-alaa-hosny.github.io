@@ -235,7 +235,7 @@ return `<div class="pwrap">
 <div id="spk"></div>
 <div id="speechNote" data-k="${dsk}">${note}</div>
 <div class="pwrite" id="writeWrap" hidden>
- <div class="whead"><span class="lab">اكتبها وتحقّق · Type it and check</span><span class="wacts"><button class="linkbtn" id="reveal">أظهر · Show</button><button class="linkbtn" id="wclose">إغلاق · Close</button></span></div>
+ <div class="whead"><span class="lab">اكتبها · Type it</span><span class="wacts"><button class="linkbtn" id="reveal">أظهر · Show</button><button class="linkbtn" id="wclose">إغلاق · Close</button></span></div>
  <textarea class="in" id="in" lang="de" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="اكتب الجملة هنا · Type here"></textarea>
  <div class="row" style="margin-top:10px"><button class="btn good" id="chk">افحص · Check</button></div><div class="umrow"><button class="btn ghost sm" id="umk">ä</button><button class="btn ghost sm" id="umk2">ö</button><button class="btn ghost sm" id="umk3">ü</button><button class="btn ghost sm" id="umk4">ß</button></div>
  <div id="wr"></div>

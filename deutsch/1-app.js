@@ -263,7 +263,7 @@ const p1=$('#p1');p1.onclick=()=>{p1.classList.add('on');say(it[0],.95,null,()=>
 const p2=$('#p2');if(p2)p2.onclick=()=>{say(it[0],.55,null,()=>stepMark('listen'))};
 const rev=$('#reveal');if(rev)rev.onclick=()=>{const sn=$('#sent');if(!sn)return;if(sn.classList.contains('blurred')){sn.classList.remove('blurred');rev.textContent='أخفِ · Hide';L.revealed=true}else{sn.classList.add('blurred');rev.textContent='أظهر · Show'}};
 const wcl=$('#wclose');if(wcl)wcl.onclick=()=>{const w=$('#writeWrap');if(!w)return;w.hidden=true;const sn=$('#sent');if(sn)sn.classList.remove('blurred')};
-$('#wshow').onclick=()=>{const w=$('#writeWrap');if(w){w.hidden=false;const sn=$('#sent');if(sn)sn.classList.add('blurred');const rv2=$('#reveal');if(rv2)rv2.textContent='أظهر · Show';w.scrollIntoView({block:'start'});const i=$('#in');if(i)setTimeout(()=>i.focus(),150)}};
+$('#wshow').onclick=()=>{const w=$('#writeWrap');if(w){const mp=$('#morePanel');if(mp)mp.hidden=true;if(more)more.classList.remove('on');w.hidden=false;const sn=$('#sent');if(sn)sn.classList.add('blurred');const rv2=$('#reveal');if(rv2)rv2.textContent='أظهر · Show';w.scrollIntoView({block:'start'});const i=$('#in');if(i)setTimeout(()=>i.focus(),150)}};
 const more=$('#more');if(more)more.onclick=()=>{const p=$('#morePanel');p.hidden=!p.hidden;if(!p.hidden){more.classList.add('on');const y=p.getBoundingClientRect().bottom;if(y>innerHeight-160)p.scrollIntoView({block:'start'})}else more.classList.remove('on')};
 $('#t-en').onclick=()=>{S.set.en=!S.set.en;save();render();wireLoop()};
 $('#mic').onclick=()=>recordAttempt(it);

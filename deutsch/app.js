@@ -485,7 +485,7 @@ return `<div class="pwrap">
  ${L.ltyped?`<div class="ltyped"><span>كتبت · You wrote</span> <b>${esc(L.ltyped)}</b></div>`:''}
  <div class="pword" id="sent" style="--fs:${fsFor(it[0])}px">${sentenceHTML(it,L.lbad)}</div>
  <div id="glw">${glossHTML(it,L.gloss)}</div>
- ${L.miss?`<div class="rep"><button class="btn good" id="rep">${ico("play")} ${bi('Play it again','استمع مرة أخرى')}</button></div>`:''}
+ ${L.miss?`<div class="rep"><button class="btn good" id="rep">${ico("play")} ${bi('Play it again','اسمع تاني')}</button></div>`:''}
  <div class="phint">اضغط أي كلمة لتسمعها · Tap a word to hear it</div>
 </div>
 <div class="prow"><button class="linkbtn" id="more">${ico("book")} القاعدة والمزيد · Rule and more</button><button class="linkbtn" id="p2">${ico("turtle")} بطيء · Slow</button></div>
@@ -494,7 +494,7 @@ return `<div class="pwrap">
 <div id="spk"></div>
 <div id="speechNote" data-k="${dsk}">${note}</div>
 <div class="pwrite" id="writeWrap" hidden>
- <div class="whead"><span class="lab">اكتبها · Type it</span><span class="wacts"><button class="linkbtn" id="reveal">أظهر · Show</button><button class="linkbtn" id="wclose">إغلاق · Close</button></span></div>
+ <div class="whead"><span class="lab">اكتبها · Type it</span><span class="wacts"><button class="linkbtn" id="reveal">ورّيني · Show</button><button class="linkbtn" id="wclose">إغلاق · Close</button></span></div>
  <textarea class="in" id="in" lang="de" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="اكتب الجملة هنا · Type here"></textarea>
  <div class="row" style="margin-top:10px"><button class="btn good" id="chk">افحص · Check</button></div><div class="umrow"><button class="btn ghost sm" id="umk">ä</button><button class="btn ghost sm" id="umk2">ö</button><button class="btn ghost sm" id="umk3">ü</button><button class="btn ghost sm" id="umk4">ß</button></div>
  <div id="wr"></div>
@@ -519,7 +519,7 @@ return `<div class="pwrap">
 </div>
 <div class="pcenter"><div class="pcard">
  <div class="lhead">${ico("hp")} ${bi('Listen first','استمع أولًا')}</div>
- <div class="lshowrow"><button class="linkbtn" id="lshow">${L.lshow?bi('Hide','أخفِ'):bi('Show the words','أظهر الكلمات')}</button></div>
+ <div class="lshowrow"><button class="linkbtn" id="lshow">${L.lshow?bi('Hide','أخفِ'):bi('Show the words','ورّيني الكلمات')}</button></div>
  <div class="ldots ${L.lshow?'off':''}" id="ldots">${w.map((_,k)=>`<i style="animation-delay:${k*70}ms"></i>`).join('')}</div>
  <div class="lsee ${L.lshow?'':'off'}" id="lsee"><b>${esc(it[0])}</b><span class="lseeAr" dir="rtl" lang="ar">${arH(it[3]||'')}</span></div>
  <div class="lcount">${bi(w.length===1?'1 word':w.length+' words',w.length===1?'كلمة واحدة':w.length+' كلمة')}</div>
@@ -549,13 +549,13 @@ if(ta)ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preve
 function fsFor(t){const n=(t||'').replace(/\s+/g,' ').length;const vw=Math.min(window.innerWidth||390,430);
  if(n<=10)return Math.round(vw*0.112);if(n<=18)return Math.round(vw*0.094);if(n<=28)return Math.round(vw*0.078);
  if(n<=42)return Math.round(vw*0.064);if(n<=60)return Math.round(vw*0.055);return Math.round(vw*0.048)}
-function lessonHTML(u){const ps=String(u.note).split('\n').map((p,k)=>`<p class="en2">${esc(p)}</p>`).join('');const arPs=u.noteAr?String(u.noteAr).split('\n').map(p=>`<p class="ar" dir="rtl" lang="ar">${arH(p)}</p>`).join(''):'';const tb=u.tbl?`<div class="tbw"><table class="tb">${u.tbl.map((r,k)=>`<tr>${r.map(c=>k===0&&u.th?`<th>${esc(c)}</th>`:`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>${u.tbl[0].length>4?`<div class="tb-hint">${bi('Swipe the table sideways to see the other columns.','اسحب الجدول أفقيًا لرؤية بقية الأعمدة.')}</div>`:''}`:'';return`<div class="lt">${ico("book")} ${esc(u.t)}</div>${arPs}${ps}${tb}`}
+function lessonHTML(u){const ps=String(u.note).split('\n').map((p,k)=>`<p class="en2">${esc(p)}</p>`).join('');const arPs=u.noteAr?String(u.noteAr).split('\n').map(p=>`<p class="ar" dir="rtl" lang="ar">${arH(p)}</p>`).join(''):'';const tb=u.tbl?`<div class="tbw"><table class="tb">${u.tbl.map((r,k)=>`<tr>${r.map(c=>k===0&&u.th?`<th>${esc(c)}</th>`:`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>${u.tbl[0].length>4?`<div class="tb-hint">${bi('Swipe the table sideways to see the other columns.','اسحب الجدول على الجنب تشوف باقي الأعمدة.')}</div>`:''}`:'';return`<div class="lt">${ico("book")} ${esc(u.t)}</div>${arPs}${ps}${tb}`}
 function stepMark(s){L.steps[s]=true;const e=$(`#steps [data-s=${s}]`);if(e)e.classList.add('d');if(s==='listen'){const st=itemState(L.u,L.i);if(!st.lis){st.lis=1;S.items[iid(L.u,L.i)]=st;save()}}}
 function wireLoop(){if(!L)return;const u=unitById(L.u),it=u.items[L.i];stepMark('read');
 $$('#sent button').forEach(b=>b.onclick=e=>{e.stopPropagation();sfx.tap();b.classList.add('say');say(b.dataset.w.replace(/[.,!?:;]/g,''),.9,null,()=>b.classList.remove('say'))});
 const p1=$('#p1');p1.onclick=()=>{p1.classList.add('on');say(it[0],.95,null,()=>{p1.classList.remove('on');stepMark('listen')})};
 const p2=$('#p2');if(p2)p2.onclick=()=>{say(it[0],.55,null,()=>stepMark('listen'))};
-const rev=$('#reveal');if(rev)rev.onclick=()=>{const sn=$('#sent');if(!sn)return;if(sn.classList.contains('blurred')){sn.classList.remove('blurred');rev.textContent='أخفِ · Hide';L.revealed=true}else{sn.classList.add('blurred');rev.textContent='أظهر · Show'}};
+const rev=$('#reveal');if(rev)rev.onclick=()=>{const sn=$('#sent');if(!sn)return;if(sn.classList.contains('blurred')){sn.classList.remove('blurred');rev.textContent='خبّي · Hide';L.revealed=true}else{sn.classList.add('blurred');rev.textContent='أظهر · Show'}};
 const wcl=$('#wclose');if(wcl)wcl.onclick=()=>{const w=$('#writeWrap');if(!w)return;w.hidden=true;const sn=$('#sent');if(sn)sn.classList.remove('blurred')};
 $('#wshow').onclick=()=>{const w=$('#writeWrap');if(w){const mp=$('#morePanel');if(mp)mp.hidden=true;if(more)more.classList.remove('on');w.hidden=false;const sn=$('#sent');if(sn)sn.classList.add('blurred');const rv2=$('#reveal');if(rv2)rv2.textContent='أظهر · Show';w.scrollIntoView({block:'start'});const i=$('#in');if(i)setTimeout(()=>i.focus(),150)}};
 const more=$('#more');if(more)more.onclick=()=>{const p=$('#morePanel');p.hidden=!p.hidden;if(!p.hidden){more.classList.add('on');p.scrollIntoView({block:'start'});fitRuleSoon()}else{more.classList.remove('on');p.style.maxHeight='';p.style.overflowY=''}};
@@ -568,7 +568,7 @@ $('#chk').onclick=()=>checkWrite(it);ta.addEventListener('keydown',e=>{if(e.key=
 $('#nxt').onclick=advance;$('#skip').onclick=()=>advance(true);
 setTimeout(()=>{if(canSpeak&&!deVoice()&&!bundleReady())speechNote('voice')},1500)}
 function rateSelf(en,ar){const s=$('#spk');if(!s)return;
- s.innerHTML=(en?`<div class="banner">${bi(en,ar)}</div>`:'')+`<div class="row" style="margin-top:8px"><button class="btn good sm" data-r="1">${bi('Sounded right','بدا صحيحًا')}</button><button class="btn ghost sm" data-r="0">${bi('Not yet','ليس بعد')}</button></div>`;
+ s.innerHTML=(en?`<div class="banner">${bi(en,ar)}</div>`:'')+`<div class="row" style="margin-top:8px"><button class="btn good sm" data-r="1">${bi('Sounded right','باين صح')}</button><button class="btn ghost sm" data-r="0">${bi('Not yet','لسه')}</button></div>`;
  $$('#spk [data-r]').forEach(b=>b.onclick=()=>{if(b.dataset.r==='1'){stepMark('speak');L.spk=.8;sfx.good()}else sfx.bad()});fitSpkSoon()}
 function fitSpk(){const s=$('#spk');if(!s)return;const pb=document.querySelector('.pbottom');
  if(!s.innerHTML.trim()){s.style.maxHeight='';s.style.overflowY='';return}
@@ -599,21 +599,21 @@ function fitRule(){const p=$('#morePanel');if(!p||p.hidden)return;const pb=docum
 function fitRuleSoon(){fitRule();setTimeout(fitRule,350);setTimeout(fitRule,900)}
 const legendSeen={};
 function legendNote(){const seen=legendSeen[L.u];legendSeen[L.u]=1;
- if(seen)return bi('Green matched, amber close, red different, dashed not heard.','أخضر مطابق، أصفر قريب، أحمر مختلف، متقطع لم يُسمع.');
- return bi('Green: matched. Amber: close. Red: different word heard. Dashed: not heard. The browser\'s recogniser tends to guess the most likely German word, so it can be generous and it cannot judge fine accent. Treat the score as a guide, and use the slow playback to compare.','أخضر: مطابق. أصفر: قريب. أحمر: سُمعت كلمة مختلفة. متقطع: لم تُسمع. يميل المتصفح إلى تخمين أقرب كلمة ألمانية، لذلك قد يكون متساهلًا ولا يستطيع الحكم على اللكنة الدقيقة. اعتبر النتيجة دليلًا فقط، واستخدم التشغيل البطيء للمقارنة.')}
+ if(seen)return bi('Green matched, amber close, red different, dashed not heard.','أخضر مطابق، أصفر قريب، أحمر مختلف، متقطع ماتسمعش.');
+ return bi('Green: matched. Amber: close. Red: different word heard. Dashed: not heard. The browser\'s recogniser tends to guess the most likely German word, so it can be generous and it cannot judge fine accent. Treat the score as a guide, and use the slow playback to compare.','أخضر مطابق، أصفر قريب، أحمر فيه كلمة مختلفة، متقطع ماتسمعش. المتصفح بيخمّن أقرب كلمة ألماني، فخد النتيجة كدليل بس وقارن بالتشغيل البطيء.')}
 let silentKey=null,silentN=0;
 addEventListener('resize',()=>{clearTimeout(window.__fitT);window.__fitT=setTimeout(()=>{fitSpk();fitRule()},120)});
 function micLog(kind,o){try{o=o||{};const T={
  scored:['سُمع، الدقة '+o.pct+'%'+(o.heard?' · «'+String(o.heard).slice(0,40)+'»':''),'heard, '+o.pct+'% match'+(o.heard?' · "'+String(o.heard).slice(0,40)+'"':'')],
- nothing:['لم يسمع شيئًا','heard nothing'],
- selfrate:['لم يسمعك مرتين، انتقل إلى التقييم الذاتي','nothing twice, moved to self-rating'],
- startfail:['تعذّر تشغيل الميكروفون','could not start the microphone'],
- denied:['الميكروفون محظور لهذا الموقع','microphone blocked for this site'],
- nomedia:['هذا المتصفح لا يسجّل الصوت','this browser cannot record audio'],
- nomicro:['لا يوجد ميكروفون في الجهاز','no microphone found on this device'],
- nosr:['التعرّف على الكلام غير متاح في هذا المتصفح','speech recognition not available in this browser'],
+ nothing:['مسمعتش حاجة','heard nothing'],
+ selfrate:['مسمعكش مرتين، قيّم نفسك','nothing twice, moved to self-rating'],
+ startfail:['المايك مش شغال','could not start the microphone'],
+ denied:['المايك محظور للموقع ده','microphone blocked for this site'],
+ nomedia:['المتصفح ده مش بيسجل صوت','this browser cannot record audio'],
+ nomicro:['مفيش مايك في الجهاز','no microphone found on this device'],
+ nosr:['التعرّف على الكلام مش متاح في المتصفح ده','speech recognition not available in this browser'],
  error:['تعذّر تشغيل الميكروفون','the microphone did not start'],
- err:['توقف التعرّف ('+(o.code||'?')+')','recognition stopped ('+(o.code||'?')+')']};
+ err:['التعرّف وقف ('+(o.code||'?')+')','recognition stopped ('+(o.code||'?')+')']};
 const t=T[kind];if(!t)return;
 S.miclog=Array.isArray(S.miclog)?S.miclog:[];S.miclog.push({t:Date.now(),ar:t[0],en:t[1]});if(S.miclog.length>12)S.miclog=S.miclog.slice(-12);save()}catch(e){}}
 function micLogText(){const L=Array.isArray(S.miclog)?S.miclog:[];const hhmm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
@@ -621,14 +621,14 @@ const lines=L.slice().reverse().map(e=>hhmm(e.t)+' · '+e.ar+' / '+e.en);
 const sr=!!SR;const dev=String(navigator.userAgent||'').replace(/\s+/g,' ').slice(0,110);
 return ['Deutsch-Weg · سجل التسجيل / Record log','',...(lines.length?lines:['(فارغ / empty)']),'','الجهاز / device: '+dev,'التعرّف على الكلام / speech recognition: '+(sr?'متاح / available':'غير متاح / not available')].join('\n')}
 function micLogView(){const L=Array.isArray(S.miclog)?S.miclog:[];const hhmm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-const rows=L.length?L.slice().reverse().map(e=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${hhmm(e.t)}</b> · ${esc(e.ar)}<div class="sm mut">${esc(e.en)}</div></div>`).join(''):`<div class="sm mut">${bi('Nothing yet. Tap Record once and it appears here.','لا شيء بعد. المس «سجّل» مرة واحدة وسيظهر هنا.')}</div>`;
-return rows+`<div class="row" style="margin-top:10px"><button class="btn good" id="mlgsh">${bi('Send it','أرسله')}</button></div><textarea class="in" id="mlgtx" readonly style="margin-top:8px;min-height:96px;font-size:12px">${esc(micLogText())}</textarea>`}
+const rows=L.length?L.slice().reverse().map(e=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${hhmm(e.t)}</b> · ${esc(e.ar)}<div class="sm mut">${esc(e.en)}</div></div>`).join(''):`<div class="sm mut">${bi('Nothing yet. Tap Record once and it appears here.','لسه مفيش حاجة. دوس «سجّل» مرة واحدة وهتظهر هنا.')}</div>`;
+return rows+`<div class="row" style="margin-top:10px"><button class="btn good" id="mlgsh">${bi('Send it','ابعته')}</button></div><textarea class="in" id="mlgtx" readonly style="margin-top:8px;min-height:96px;font-size:12px">${esc(micLogText())}</textarea>`}
 function micNote(kind){const m=$('#micmsg');if(!m)return;const T={
- denied:['Microphone is blocked for this site. Tap the lock icon next to the address, choose Permissions, allow the microphone, then tap Record again.','الميكروفون محظور لهذا الموقع. اضغط رمز القفل بجانب العنوان، اختر «الأذونات»، اسمح بالميكروفون، ثم اضغط سجّل مرة أخرى.'],
- nomedia:['This browser cannot record audio. Open the link in Chrome.','هذا المتصفح لا يستطيع التسجيل. افتح الرابط في كروم.'],
- nomicro:['No microphone was found on this device.','لم يُعثر على ميكروفون في هذا الجهاز.'],
- nosr:['Chrome on Android or Safari on iPhone can check your pronunciation. Here you rate yourself:','كروم على أندرويد أو سفاري على الآيفون يستطيع الحكم على نطقك. هنا قيّم نفسك:'],
- error:['The microphone did not start. Check the browser permissions and try again.','لم يعمل الميكروفون. تحقّق من أذونات المتصفح وحاول مرة أخرى.']};
+ denied:['Microphone is blocked for this site. Tap the lock icon next to the address, choose Permissions, allow the microphone, then tap Record again.','المايك محظور للموقع ده. دوس على القفل جنب العنوان، اختار «الأذونات»، اسمح بالمايك، وبعدين دوس سجّل تاني.'],
+ nomedia:['This browser cannot record audio. Open the link in Chrome.','المتصفح ده مش بيسجل. افتح اللينك في كروم.'],
+ nomicro:['No microphone was found on this device.','مفيش مايك في الجهاز ده.'],
+ nosr:['Chrome on Android or Safari on iPhone can check your pronunciation. Here you rate yourself:','كروم على أندرويد أو سفاري على الآيفون بيحكم على نطقك. هنا قيّم نفسك:'],
+ error:['The microphone did not start. Check the browser permissions and try again.','المايك مشتغلش. بص على أذونات المتصفح وجرب تاني.']};
  const t=T[kind]||T.error;m.innerHTML=withWriteHint(bi(t[0],t[1]));micLog(kind)}
 async function recordAttempt(it){const mic=$('#mic');
  if(!SR){micNote('nosr');rateSelf();return}
@@ -638,21 +638,21 @@ async function recordAttempt(it){const mic=$('#mic');
  toggleRec(it)}
 function wireLoop2(){wireLoop()}
 function toggleRec(it){const mic=$('#mic'),msg=$('#micmsg');
-if(!SR){rateSelf('No speech recognition here. Say it aloud, then rate yourself:','لا يوجد تعرّف على الكلام هنا. انطق الجملة بصوت عالٍ ثم قيّم نفسك:');return}
+if(!SR){rateSelf('No speech recognition here. Say it aloud, then rate yourself:','مفيش تعرّف على الكلام هنا. انطق الجملة بصوت عالي وبعدين قيّم نفسك:');return}
 if(rec){try{rec.stop()}catch(e){}return}
 if(canSpeak){try{speechSynthesis.cancel()}catch(e){}};
 const r=new SR();rec=r;r.lang='de-DE';r.interimResults=true;r.maxAlternatives=3;r.continuous=false;let got=false;
-r.onstart=()=>{mic.classList.add('rec');msg.innerHTML=bi('Listening... say the sentence, then tap again or pause.','أنا أستمع... انطق الجملة ثم المس مرة أخرى أو توقف.');sfx.tap();buzz(15)};
-r.onresult=e=>{const res=e.results[e.results.length-1];if(!res.isFinal){msg.innerHTML=bi('Hearing: '+res[0].transcript,'أسمع: '+res[0].transcript);return}got=true;let best=null;for(let k=0;k<res.length;k++){const c=compareSpeech(it[0],res[k].transcript);if(!best||c.score>best.c.score)best={c,t:res[k].transcript}}micLog('scored',{pct:Math.round(best.c.score*100),heard:best.t});showSpeech(it,best.c,best.t)};
-r.onerror=e=>{micLog('err',{code:e.error});const m={'not-allowed':['Microphone blocked. Allow microphone access for this site in the browser settings, then try again.','الميكروفون محظور. اسمح لهذا الموقع باستخدام الميكروفون من إعدادات المتصفح ثم حاول مرة أخرى.'],'service-not-allowed':['Speech recognition is blocked on this device or browser.','التعرّف على الكلام محظور في هذا الجهاز أو المتصفح.'],'no-speech':['I did not hear anything. Move closer and try again.','لم أسمع شيئًا. اقترب من الميكروفون وحاول مرة أخرى.'],'audio-capture':['No microphone found.','لم يُعثر على ميكروفون.'],'network':['Speech recognition needs an internet connection.','التعرّف على الكلام يحتاج إلى اتصال بالإنترنت.'],'language-not-supported':['German speech recognition is not available in this browser.','التعرّف على الكلام الألماني غير متاح في هذا المتصفح.']}[e.error]||['Recognition stopped ('+e.error+').','توقف التعرّف على الكلام.'];
+r.onstart=()=>{mic.classList.add('rec');msg.innerHTML=bi('Listening... say the sentence, then tap again or pause.','بسمعك... انطق الجملة وبعدين دوس تاني أو وقّف.');sfx.tap();buzz(15)};
+r.onresult=e=>{const res=e.results[e.results.length-1];if(!res.isFinal){msg.innerHTML=bi('Hearing: '+res[0].transcript,'بسمع: '+res[0].transcript);return}got=true;let best=null;for(let k=0;k<res.length;k++){const c=compareSpeech(it[0],res[k].transcript);if(!best||c.score>best.c.score)best={c,t:res[k].transcript}}micLog('scored',{pct:Math.round(best.c.score*100),heard:best.t});showSpeech(it,best.c,best.t)};
+r.onerror=e=>{micLog('err',{code:e.error});const m={'not-allowed':['Microphone blocked. Allow microphone access for this site in the browser settings, then try again.','المايك محظور. اسمح للموقع ده بالمايك من إعدادات المتصفح وجرب تاني.'],'service-not-allowed':['Speech recognition is blocked on this device or browser.','التعرّف على الكلام محظور في الجهاز أو المتصفح ده.'],'no-speech':['I did not hear anything. Move closer and try again.','مسمعتش حاجة. قرب من المايك وجرب تاني.'],'audio-capture':['No microphone found.','مفيش مايك.'],'network':['Speech recognition needs an internet connection.','التعرّف على الكلام محتاج نت.'],'language-not-supported':['German speech recognition is not available in this browser.','التعرّف على الألماني مش متاح في المتصفح ده.']}[e.error]||['Recognition stopped ('+e.error+').','التعرّف على الكلام وقف.'];
  if(e.error==='no-speech'){const sk=iid(L.u,L.i);if(silentKey!==sk){silentKey=sk;silentN=0}silentN++;
-  if(silentN>=2){got=true;micLog('selfrate');$('#micmsg').innerHTML=bi('Tap the microphone to try again.','المس الميكروفون للمحاولة مرة أخرى.');rateSelf('Your phone is not hearing you. Say it aloud, then rate yourself:','ميكروفون هاتفك لا يسمعك. انطق الجملة بصوت عالٍ ثم قيّم نفسك:');return}}
+  if(silentN>=2){got=true;micLog('selfrate');$('#micmsg').innerHTML=bi('Tap the microphone to try again.','دوس على المايك تجرب تاني.');rateSelf('Your phone is not hearing you. Say it aloud, then rate yourself:','مايك التليفون مش سامعك. انطق الجملة بصوت عالي وبعدين قيّم نفسك:');return}}
  msg.innerHTML=withWriteHint(bi(m[0],m[1]));got=true};
-r.onend=()=>{mic.classList.remove('rec');rec=null;if(!got){msg.innerHTML=withWriteHint(bi('I did not catch that. Tap the microphone and try again.','لم ألتقط ذلك. المس الميكروفون وحاول مرة أخرى.'));micLog('nothing')}};
-try{r.start()}catch(e){rec=null;micLog('startfail');msg.innerHTML=withWriteHint(bi('Could not start the microphone.','تعذّر تشغيل الميكروفون.'))}}
+r.onend=()=>{mic.classList.remove('rec');rec=null;if(!got){msg.innerHTML=withWriteHint(bi('I did not catch that. Tap the microphone and try again.','مسمعتهاش. دوس على المايك وجرب تاني.'));micLog('nothing')}};
+try{r.start()}catch(e){rec=null;micLog('startfail');msg.innerHTML=withWriteHint(bi('Could not start the microphone.','المايك مش شغال.'))}}
 function showSpeech(it,c,heard){const pct=Math.round(c.score*100);const col=pct>=80?'#3ddc97':pct>=50?'#ffc857':'#ff6b7a';
 const bad=c.words.filter(w=>w.s==='bad'||w.s==='close'||w.s==='miss');const tips=[];bad.forEach(w=>{tipsFor(w.w).slice(0,1).forEach(t=>{if(!tips.some(x=>x.k===t[0]))tips.push({k:t[0],w:w.w,m:t[1]})})});
-$('#spk').innerHTML=`<div class="score">${ringSVG(c.score,86,9,col,pct+'%','match')}<div><b>${pct>=90?bi('Very clear.','واضح جدًا.'):pct>=70?bi('Good, a few words to fix.','جيد، بعض الكلمات تحتاج إلى تصحيح.'):pct>=40?bi('Getting there. Listen again and repeat.','اقتربت. استمع مرة أخرى وكرّر.'):bi('Not recognised well. Listen, then try again.','لم أتعرّف عليها جيدًا. استمع ثم حاول مرة أخرى.')}</b><div class="mut sm">${bi('I heard: "'+heard+'"','سمعتُ: «'+heard+'»')}</div></div></div>
+$('#spk').innerHTML=`<div class="score">${ringSVG(c.score,86,9,col,pct+'%','match')}<div><b>${pct>=90?bi('Very clear.','واضح جدًا.'):pct>=70?bi('Good, a few words to fix.','كويس، فيه كلمات محتاجة تصحيح.'):pct>=40?bi('Getting there. Listen again and repeat.','قربت. اسمع تاني وكرر.'):bi('Not recognised well. Listen, then try again.','مفهمتهاش كويس. اسمع وجرب تاني.')}</b><div class="mut sm">${bi('I heard: "'+heard+'"','سمعت: «'+heard+'»')}</div></div></div>
 <div class="words">${c.words.map((w,k)=>`<div class="w ${w.s==='ok'?'ok':w.s==='close'?'close':w.s==='bad'?'bad':w.s==='miss'?'miss':'ext'}" style="animation-delay:${k*60}ms">${esc(w.w)}${w.h&&w.s!=='ok'?`<small>${tx('heardL')}: ${esc(w.h)}</small>`:w.s==='miss'?'<small>'+tx('notHeard')+'</small>':''}</div>`).join('')}</div>
 ${tips.length?`<div class="tips">${tips.slice(0,3).map(t=>`<div class="tip"><b>${esc(t.w)}</b>: ${esc(t.m)}${arLine(AR_TIP[t.k])}</div>`).join('')}</div>`:''}
 <div class="note">${legendNote()}</div>`;
@@ -660,17 +660,17 @@ L.spk=Math.max(L.spk||0,c.score);if(c.score<.6)addRev(L.u,L.i);else if(c.score>=
 if(c.score>=.7){stepMark('speak');sfx.good();buzz([20,40,20])}else{sfx.bad();buzz(40)}$('#micmsg').innerHTML=bi('Tap the microphone to try again.','المس الميكروفون للمحاولة مرة أخرى.');fitSpkSoon()}
 async function checkWrite(it){const ta=$('#in'),v=ta.value.trim();if(!v)return;const r=compareWrite(it[0],v),box=$('#wr'),card=$('#loopc');
 if(r.ok){const dif=`<div class="diff">${r.diff.map(d=>`<span class="ok">${esc(d.w)}</span>`).join(' ')}</div>`;
- if(L.revealed){box.innerHTML=dif+`<div class="note">${bi('That matches, but you revealed the sentence, so it does not count as a written answer. Close the drill, open it again and type it from memory to earn it.','الجملة مطابقة، لكنك أظهرت الجملة، لذلك لا تُحتسب كتابةً. أغلق التمرين وافتحه مرة أخرى واكتبها من ذاكرتك لتُحتسب.')}</div>`;complete(true);return}
- stepMark('write');clearRev(iid(L.u,L.i));box.innerHTML=dif+`<div class="ex" style="background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.4)"><b style="color:#8bf0c1">${bi('Perfect. Every word, capital letter and mark is right.','ممتاز! كل كلمة وكل حرف كبير وكل علامة صحيحة.')}</b></div>`;card.classList.add('glow');setTimeout(()=>card.classList.remove('glow'),1000);complete(false);return}
+ if(L.revealed){box.innerHTML=dif+`<div class="note">${bi('That matches, but you revealed the sentence, so it does not count as a written answer. Close the drill, open it again and type it from memory to earn it.','الجملة مطابقة، بس انت ورّيت النص فمش محسوبة كتابة. اقفل التمرين وافتحه تاني واكتبها من دماغك.')}</div>`;complete(true);return}
+ stepMark('write');clearRev(iid(L.u,L.i));box.innerHTML=dif+`<div class="ex" style="background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.4)"><b style="color:#8bf0c1">${bi('Perfect. Every word, capital letter and mark is right.','ممتاز! كل كلمة وكل حرف كبير وكل علامة صح.')}</b></div>`;card.classList.add('glow');setTimeout(()=>card.classList.remove('glow'),1000);complete(false);return}
 L.mistakes++;if(r.ex.length>1)addRev(L.u,L.i);sfx.bad();buzz([30,30,30]);ta.classList.remove('shake');void ta.offsetWidth;ta.classList.add('shake');
-box.innerHTML=`<div class="diff">${r.diff.map(d=>`<span class="${d.s}">${esc(d.w)}</span>`).join(' ')}</div><div class="exp">${r.ex.slice(0,6).map(e=>`<div class="ex"><b>${esc(e[0])}.</b> ${esc(e[1])}${arLine(AR_EX[e[0]])}</div>`).join('')}</div><div class="note">${bi('Correct sentence:','الجملة الصحيحة:')}<b>${esc(it[0])}</b>${bi('Fix it and check again.','صحّحها ثم افحص مرة أخرى.')}</div>`}
+box.innerHTML=`<div class="diff">${r.diff.map(d=>`<span class="${d.s}">${esc(d.w)}</span>`).join(' ')}</div><div class="exp">${r.ex.slice(0,6).map(e=>`<div class="ex"><b>${esc(e[0])}.</b> ${esc(e[1])}${arLine(AR_EX[e[0]])}</div>`).join('')}</div><div class="note">${bi('Correct sentence:','الجملة الصح:')}<b>${esc(it[0])}</b>${bi('Fix it and check again.','صحّحها وافحص تاني.')}</div>`}
 function complete(revealed){if(L.done)return;L.done=true;const k=iid(L.u,L.i),st=itemState(L.u,L.i);st.m=Math.min(3,st.m+1);st.n++;st.spk=Math.max(st.spk||0,L.spk||0);st.wr=revealed?0:1;if(revealed)st.rv=1;st.t=Date.now();S.items[k]=st;let xp=10+(L.spk>=.8?5:0)+((L.mistakes===0&&!revealed)?5:0);S.xp+=xp;bump();save();sfx.good();buzz([30,50,30,50,60]);confetti(revealed?40:(L.mistakes?50:100));toast('+'+xp+' XP'+((L.mistakes===0&&!revealed)?' · first try':''));const x=$('.chip span:last-child');$$('header .chip')[1].lastElementChild.textContent=S.xp;$$('header .chip')[0].lastElementChild.textContent=curStreak()}
 function advance(skipped){stopAll();const u=unitById(L.u);if(!L.done&&skipped!==true&&false){}
 if(!L.done){const k=iid(L.u,L.i);const st=itemState(L.u,L.i);st.n++;S.items[k]=st;save()}
 if(L.q){const nx=L.q.shift();if(nx)return startItem(nx[0],nx[1],L.q);toast('Review done');return go('home')}
 if(L.i+1<u.items.length)return startItem(L.u,L.i+1);
 const cnt=unitDone(u.id)===u.items.length;sfx.win();confetti(160);const same=UNITS.filter(x=>x.trk===u.trk);const idx=same.findIndex(x=>x.id===u.id);const nx=same[idx+1];S.cur=nx?{u:nx.id,i:0}:{u:u.id,i:0};save();
-const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:54px">🎉</div><h1>${cnt?bi('Unit complete','اكتملت الوحدة'):bi('Unit finished','انتهت الوحدة')}</h1><p class="mut">${esc(u.t)}</p><div class="sm" style="display:inline-block;text-align:start;margin:8px 0;line-height:1.75">${u.dlg?(()=>{const row=(a,b)=>`<div>${bi(a,b)}</div>`;const qr=(L&&L.qright)||0,rep=(L&&L.rep)||0;return row('Heard the dialogue','استمعت إلى الحوار')+row('Questions right: '+qr+' of '+u.dlg.qs.length,'أسئلة صحيحة: '+qr+' من '+u.dlg.qs.length)+row('Lines replayed: '+rep,'أسطر أعدت سماعها: '+rep)})():(()=>{const N=u.items.length,sts=u.items.map((_,i)=>itemState(u.id,i));const heard=sts.filter(s=>s.lis).length,spoke=sts.filter(s=>s.spk>0).length,wrote=sts.filter(s=>s.wr).length,left=N-wrote;const row=(a,b)=>`<div>${bi(a,b)}</div>`;return row('Heard '+heard+' of '+N,'استمعت إلى '+heard+' من '+N)+row('Spoke '+spoke+' of '+N,'تحدّثت '+spoke+' من '+N)+row('Wrote '+wrote+' of '+N+' correctly','كتبت '+wrote+' من '+N+' بشكل صحيح')+(left>0?row(left+' still to write. Come back to them from the path.',left+' لم تُكتب بعد. ارجع إليها من صفحة المسار.'):row('All '+N+' written correctly.','كتبت كل الجمل بشكل صحيح.'))})()}</div><div style="display:grid;gap:8px;margin-top:10px;text-align:center">${srevCount()?`<button class="btn good block" style="display:block" id="m-rv">${bi('Sentences due for review','جمل مستحقة للمراجعة')}<small style="display:block;font-weight:500;opacity:.85">${srevCount()} ${srevCount()===1?'sentence':'sentences'}</small></button>`:''}${nx?`<button class="btn block" style="display:block" id="m-n">${tx('nextU')}<small style="display:block;font-weight:500;opacity:.85">${esc(nx.t)}</small></button>`:''}<button class="btn ghost block" style="display:block;padding:11px 14px" id="m-h">${tx('home')}</button></div></div>`;document.body.appendChild(m);
+const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:54px">🎉</div><h1>${cnt?bi('Unit complete','الوحدة خلصت'):bi('Unit finished','الوحدة خلصت')}</h1><p class="mut">${esc(u.t)}</p><div class="sm" style="display:inline-block;text-align:start;margin:8px 0;line-height:1.75">${u.dlg?(()=>{const row=(a,b)=>`<div>${bi(a,b)}</div>`;const qr=(L&&L.qright)||0,rep=(L&&L.rep)||0;return row('Heard the dialogue','سمعت الحوار')+row('Questions right: '+qr+' of '+u.dlg.qs.length,'أسئلة صح: '+qr+' من '+u.dlg.qs.length)+row('Lines replayed: '+rep,'أسطر سمعتها تاني: '+rep)})():(()=>{const N=u.items.length,sts=u.items.map((_,i)=>itemState(u.id,i));const heard=sts.filter(s=>s.lis).length,spoke=sts.filter(s=>s.spk>0).length,wrote=sts.filter(s=>s.wr).length,left=N-wrote;const row=(a,b)=>`<div>${bi(a,b)}</div>`;return row('Heard '+heard+' of '+N,'سمعت '+heard+' من '+N)+row('Spoke '+spoke+' of '+N,'اتكلمت '+spoke+' من '+N)+row('Wrote '+wrote+' of '+N+' correctly','كتبت '+wrote+' من '+N+' صح')+(left>0?row(left+' still to write. Come back to them from the path.',left+' لسه ماتكتبتش. ارجع لها من صفحة المسار.'):row('All '+N+' written correctly.','كتبت كل الجمل صح.'))})()}</div><div style="display:grid;gap:8px;margin-top:10px;text-align:center">${srevCount()?`<button class="btn good block" style="display:block" id="m-rv">${bi('Sentences due for review','جمل مستنية المراجعة')}<small style="display:block;font-weight:500;opacity:.85">${srevCount()} ${srevCount()===1?'sentence':'sentences'}</small></button>`:''}${nx?`<button class="btn block" style="display:block" id="m-n">${tx('nextU')}<small style="display:block;font-weight:500;opacity:.85">${esc(nx.t)}</small></button>`:''}<button class="btn ghost block" style="display:block;padding:11px 14px" id="m-h">${tx('home')}</button></div></div>`;document.body.appendChild(m);
 const cl=()=>m.remove();if(nx)$('#m-n',m).onclick=()=>{cl();startItem(nx.id,0)};$('#m-h',m).onclick=()=>{cl();go('home')};const mrv=$('#m-rv',m);if(mrv)mrv.onclick=()=>{cl();RV=null;go('rev')}}
 // ---------- FREE WRITE ----------
 function freeView(){return`<div class="card"><h1>${tx('freeT')}</h1><p class="mut">${bi('Write any German you like: a sentence for work, an email line, a question. You get every mistake marked, with a short explanation.','اكتب أي جملة ألمانية تريدها: جملة للعمل أو سطرًا في بريد أو سؤالًا. ستحصل على كل خطأ مع علامة وشرح قصير.')}</p><textarea class="in" id="fin" lang="de" spellcheck="false" autocapitalize="sentences" placeholder="z. B. Ich habe heute einen Termin beim Arzt."></textarea><div class="row" style="margin-top:10px"><button class="btn good" id="fchk">${tx('freeChk')}</button><button class="btn ghost sm" id="fu1">ä</button><button class="btn ghost sm" id="fu2">ö</button><button class="btn ghost sm" id="fu3">ü</button><button class="btn ghost sm" id="fu4">ß</button></div><div id="fout"></div><div class="note">${bi('Your text is sent to the LanguageTool service (languagetool.org) to be checked. Do not type patient data or private details here.','يُرسل نصك إلى خدمة LanguageTool (languagetool.org) لفحصه. لا تكتب هنا بيانات مرضى أو تفاصيل خاصة.')}</div></div>`}

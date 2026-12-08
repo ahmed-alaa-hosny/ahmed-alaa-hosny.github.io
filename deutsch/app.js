@@ -249,8 +249,32 @@ const DLGS=[{
   ['Moment, ich schaue nach.','Moment mal, ich guck mal nach.','لحظة، أشوف.'],
   ['Haben Sie die Überweisung dabei?','… haben Sie die Überweisung dabei, ne?','معاك ورقة التحويل، صح؟']
  ]
-}];
-let DLGURL=null,DLGA=null,DLGT=null;
+},{id:'dlg-a2-02',lvl:'A2',trk:'core',t:'حوار · In der Apotheke',audio:'dlg-a2-02.b64',
+ off:[0,3361,5009,9716,13156,15344,18416,19977],
+ turns:[
+  ['A','Guten Tag. Ich brauche etwas gegen Halsschmerzen.','Good afternoon. I need something for a sore throat.','نهارك سعيد. محتاج حاجة لالتهاب الزور.'],
+  ['B','Haben Sie auch Fieber?','Do you have a fever too?','عندك سخونية كمان؟'],
+  ['A','Ja, seit gestern Abend. Ich habe schon Tee getrunken, aber es hilft nicht.','Yes, since last night. I have already drunk tea, but it does not help.','أيوه، من إمبارح بالليل. شربت شاي كتير بس مش بيفيد.'],
+  ['B','Nehmen Sie diese Tabletten, dreimal am Tag nach dem Essen.','Take these tablets, three times a day after meals.','خد الأقراص دي، تلات مرات في اليوم بعد الأكل.'],
+  ['A','Wie viele sind in der Packung?','How many are in the pack?','في كام قرص في العلبة؟'],
+  ['B','Zwanzig. Die Kasse ist vorne rechts.','Twenty. The till is at the front on the right.','عشرين. الكاشير قدام على اليمين.'],
+  ['A','Was kostet das?','How much does that cost?','بكام ده؟'],
+  ['B','Vier Euro fünfzig, rezeptfrei.','Four euros fifty, no prescription needed.','أربعة يورو وخمسين، من غير وصفة.']
+ ],
+ qs:[
+  {q:'Wie oft soll er die Tabletten nehmen?',en:'How often should he take the tablets?',opts:['Einmal am Tag','Dreimal am Tag nach dem Essen','Nur abends'],a:1},
+  {q:'Was kostet die Packung?',en:'What does the pack cost?',opts:['Vier Euro fünfzig','Zehn Euro','Nichts, es ist kostenlos'],a:0}
+ ],
+ ar:'أحمد في الصيدلية بيطلب حاجة لالتهاب الزور. الصيدلانية بتسأله لو عنده سخونية، وبتديله أقراص يتناولها تلات مرات في اليوم بعد الأكل. العلبة فيها عشرين قرص، والكاشير قدام على اليمين، والثمن أربعة يورو وخمسين من غير وصفة.',
+ vocab:[['die Halsschmerzen','التهاب الزور'],['das Fieber','السخونية'],['die Tablette','القرص'],['die Packung','العلبة'],['rezeptfrei','من غير وصفة'],['die Kasse','الكاشير']],
+ gram:[['أمر الاحترام: Nehmen Sie…','Nehmen Sie diese Tabletten.','خد الأقراص دي.'],['السؤال عن الكمية: Wie viele','Wie viele sind in der Packung?','في كام قرص في العلبة؟'],['الماضي التام: haben ثم التصريف الثالث','Ich habe schon Tee getrunken.','شربت شاي بالفعل.']],
+ street:[
+  ['Ich brauche etwas gegen Halsschmerzen.','Ich brauch was gegen Halsschmerzen.','محتاج حاجة للزور.'],
+  ['Was kostet das?','Was macht das?','بكام ده؟'],
+  ['Vier Euro fünfzig, rezeptfrei.','Vier fünfzig, rezeptfrei.','أربعة وخمسين، من غير وصفة.']
+ ]}
+];
+let DLGCACHE={},DLGA=null,DLGT=null;
 function dlgCSS(){if(document.getElementById('dlgcss'))return;const s=document.createElement('style');s.id='dlgcss';s.textContent=`
 .dcard{justify-content:flex-start;min-height:0;padding:16px 14px 20px}
 .dhh{display:block;font-weight:500;font-size:11.5px;color:var(--mut);margin-top:3px}
@@ -285,9 +309,9 @@ function dlgCSS(){if(document.getElementById('dlgcss'))return;const s=document.c
 .pwrap.dtxwrap{padding-bottom:28px;min-height:0}
 .dacts{display:grid;gap:10px;width:100%;margin-top:20px}
 `;document.head.appendChild(s)}
-function dlgSrc(d){if(DLGURL)return Promise.resolve(DLGURL);return fetch(d.audio,{cache:'force-cache'}).then(r=>r.text()).then(t=>{const b=atob(t.replace(/\s+/g,''));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);DLGURL=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}));return DLGURL})}
+function dlgSrc(d){const k=d.audio;if(DLGCACHE[k])return Promise.resolve(DLGCACHE[k]);return fetch(d.audio,{cache:'force-cache'}).then(r=>r.text()).then(t=>{const b=atob(t.replace(/\s+/g,''));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);DLGCACHE[k]=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}));return DLGCACHE[k]})}
 function dlgStop(){try{clearTimeout(DLGT)}catch(e){}try{if(DLGA)DLGA.pause()}catch(e){}}
-function dlgPlay(d,idx,rate){return dlgSrc(d).then(url=>{if(!DLGA){DLGA=new Audio(url);DLGA.preload='auto'}
+function dlgPlay(d,idx,rate){return dlgSrc(d).then(url=>{if(!DLGA||DLGA.src!==url){DLGA=new Audio(url);DLGA.preload='auto'}
  const a=DLGA;dlgStop();a.playbackRate=rate||1;
  const from=(idx==null?0:d.off[idx])/1000;
  const to=idx==null?null:(d.off[idx+1]!=null?d.off[idx+1]/1000:null);
@@ -297,7 +321,7 @@ function dlgPlay(d,idx,rate){return dlgSrc(d).then(url=>{if(!DLGA){DLGA=new Audi
  return true}).catch(()=>{toast('تعذّر تحميل الصوت · Audio did not load')})}
 const dlgUnit=d=>({id:d.id,lvl:d.lvl,trk:d.trk,t:d.t,items:[[d.turns[0][1],'','','']],dlg:d});
 DLGS.forEach(d=>{if(!unitById(d.id))UNITS.push(dlgUnit(d))});
-function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='play';L.qa={};L.qright=0}
+function dlgView(u,it,n){const d=u.dlg;if(!L.dp){L.dp='play';L.qa={};L.qright=0;L.rep=0}
  const head=`<div class="pmeta"><div class="pmrow"><span class="punit">${esc(u.t)}</span>${L.q?'<span class="rvt">مراجعة · Review</span>':''}<span class="pnum">${L.i+1} / ${n}</span></div><div class="pbar"><i style="width:100%"></i></div></div>`;
  if(L.dp==='play')return `<div class="pwrap">${head}
 <div class="pcenter"><div class="pcard">
@@ -336,7 +360,7 @@ function wireDlg(){if(!L)return;const u=unitById(L.u),d=u.dlg;
  const dq=$('#dq');if(dq)dq.onclick=()=>{dlgStop();L.dp='q';sfx.tap();render()};
  $$('.dopt').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q,oi=+b.dataset.o;if(L.qa[qi]!=null)return;L.qa[qi]=oi;if(oi===d.qs[qi].a){L.qright++;sfx.good()}else{sfx.bad();buzz(40)}render()});
  const dtx=$('#dtx');if(dtx)dtx.onclick=()=>{if(Object.keys(L.qa).length<d.qs.length)return;L.dp='txt';sfx.tap();render()};
- $$('.dline').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;$$('.dline').forEach(x=>x.classList.remove('on'));b.classList.add('on');sfx.tap();dlgPlay(d,k,1)});
+ $$('.dline').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;$$('.dline').forEach(x=>x.classList.remove('on'));b.classList.add('on');L.rep=(L.rep||0)+1;sfx.tap();dlgPlay(d,k,1)});
  const g=$('#dgl');if(g)g.onclick=()=>{L.dgl=!L.dgl;const w=$('#dwrap');if(w)w.classList.toggle('dar',L.dgl);g.classList.toggle('on',L.dgl);sfx.tap()};
  const fin=$('#dfin');if(fin)fin.onclick=dlgFinish}
 function dlgFinish(){const u=unitById(L.u),d=u.dlg,k=iid(L.u,L.i),st=itemState(L.u,L.i);
@@ -549,7 +573,7 @@ if(!L.done){const k=iid(L.u,L.i);const st=itemState(L.u,L.i);st.n++;S.items[k]=s
 if(L.q){const nx=L.q.shift();if(nx)return startItem(nx[0],nx[1],L.q);toast('Review done');return go('home')}
 if(L.i+1<u.items.length)return startItem(L.u,L.i+1);
 const cnt=unitDone(u.id)===u.items.length;sfx.win();confetti(160);const same=UNITS.filter(x=>x.trk===u.trk);const idx=same.findIndex(x=>x.id===u.id);const nx=same[idx+1];S.cur=nx?{u:nx.id,i:0}:{u:u.id,i:0};save();
-const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:54px">🎉</div><h1>${cnt?bi('Unit complete','اكتملت الوحدة'):bi('Unit finished','انتهت الوحدة')}</h1><p class="mut">${esc(u.t)}</p><div class="sm" style="display:inline-block;text-align:start;margin:8px 0;line-height:1.75">${(()=>{const N=u.items.length,sts=u.items.map((_,i)=>itemState(u.id,i));const heard=sts.filter(s=>s.lis).length,spoke=sts.filter(s=>s.spk>0).length,wrote=sts.filter(s=>s.wr).length,left=N-wrote;const row=(a,b)=>`<div>${bi(a,b)}</div>`;return row('Heard '+heard+' of '+N,'استمعت إلى '+heard+' من '+N)+row('Spoke '+spoke+' of '+N,'تحدّثت '+spoke+' من '+N)+row('Wrote '+wrote+' of '+N+' correctly','كتبت '+wrote+' من '+N+' بشكل صحيح')+(left>0?row(left+' still to write. Come back to them from the path.',left+' لم تُكتب بعد. ارجع إليها من صفحة المسار.'):row('All '+N+' written correctly.','كُتبت الجمل الـ'+N+' كلها بشكل صحيح.'))})()}</div><div style="display:grid;gap:8px;margin-top:10px;text-align:center">${revAll().length?`<button class="btn good block" style="display:block" id="m-rv">${bi('Review what you missed','راجع ما أخطأت فيه')}<small style="display:block;font-weight:500;opacity:.85">${revAll().length} ${revAll().length===1?'sentence':'sentences'}</small></button>`:''}${nx?`<button class="btn block" style="display:block" id="m-n">${tx('nextU')}<small style="display:block;font-weight:500;opacity:.85">${esc(nx.t)}</small></button>`:''}<button class="btn ghost block" style="display:block;padding:11px 14px" id="m-h">${tx('home')}</button></div></div>`;document.body.appendChild(m);
+const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:54px">🎉</div><h1>${cnt?bi('Unit complete','اكتملت الوحدة'):bi('Unit finished','انتهت الوحدة')}</h1><p class="mut">${esc(u.t)}</p><div class="sm" style="display:inline-block;text-align:start;margin:8px 0;line-height:1.75">${u.dlg?(()=>{const row=(a,b)=>`<div>${bi(a,b)}</div>`;const qr=(L&&L.qright)||0,rep=(L&&L.rep)||0;return row('Heard the dialogue','استمعت إلى الحوار')+row('Questions right: '+qr+' of '+u.dlg.qs.length,'أسئلة صحيحة: '+qr+' من '+u.dlg.qs.length)+row('Lines replayed: '+rep,'أسطر أعدت سماعها: '+rep)})():(()=>{const N=u.items.length,sts=u.items.map((_,i)=>itemState(u.id,i));const heard=sts.filter(s=>s.lis).length,spoke=sts.filter(s=>s.spk>0).length,wrote=sts.filter(s=>s.wr).length,left=N-wrote;const row=(a,b)=>`<div>${bi(a,b)}</div>`;return row('Heard '+heard+' of '+N,'استمعت إلى '+heard+' من '+N)+row('Spoke '+spoke+' of '+N,'تحدّثت '+spoke+' من '+N)+row('Wrote '+wrote+' of '+N+' correctly','كتبت '+wrote+' من '+N+' بشكل صحيح')+(left>0?row(left+' still to write. Come back to them from the path.',left+' لم تُكتب بعد. ارجع إليها من صفحة المسار.'):row('All '+N+' written correctly.','كتبت كل الجمل بشكل صحيح.'))})()}</div><div style="display:grid;gap:8px;margin-top:10px;text-align:center">${revAll().length?`<button class="btn good block" style="display:block" id="m-rv">${bi('Review what you missed','راجع ما أخطأت فيه')}<small style="display:block;font-weight:500;opacity:.85">${revAll().length} ${revAll().length===1?'sentence':'sentences'}</small></button>`:''}${nx?`<button class="btn block" style="display:block" id="m-n">${tx('nextU')}<small style="display:block;font-weight:500;opacity:.85">${esc(nx.t)}</small></button>`:''}<button class="btn ghost block" style="display:block;padding:11px 14px" id="m-h">${tx('home')}</button></div></div>`;document.body.appendChild(m);
 const cl=()=>m.remove();if(nx)$('#m-n',m).onclick=()=>{cl();startItem(nx.id,0)};$('#m-h',m).onclick=()=>{cl();go('home')};const mrv=$('#m-rv',m);if(mrv)mrv.onclick=()=>{cl();startRev(revAll())}}
 // ---------- FREE WRITE ----------
 function freeView(){return`<div class="card"><h1>${tx('freeT')}</h1><p class="mut">${bi('Write any German you like: a sentence for work, an email line, a question. You get every mistake marked, with a short explanation.','اكتب أي جملة ألمانية تريدها: جملة للعمل أو سطرًا في بريد أو سؤالًا. ستحصل على كل خطأ مع علامة وشرح قصير.')}</p><textarea class="in" id="fin" lang="de" spellcheck="false" autocapitalize="sentences" placeholder="z. B. Ich habe heute einen Termin beim Arzt."></textarea><div class="row" style="margin-top:10px"><button class="btn good" id="fchk">${tx('freeChk')}</button><button class="btn ghost sm" id="fu1">ä</button><button class="btn ghost sm" id="fu2">ö</button><button class="btn ghost sm" id="fu3">ü</button><button class="btn ghost sm" id="fu4">ß</button></div><div id="fout"></div><div class="note">${bi('Your text is sent to the LanguageTool service (languagetool.org) to be checked. Do not type patient data or private details here.','يُرسل نصك إلى خدمة LanguageTool (languagetool.org) لفحصه. لا تكتب هنا بيانات مرضى أو تفاصيل خاصة.')}</div></div>`}

@@ -113,7 +113,7 @@ function checkFill(){
   if(ok)view.score++;else view.wrong.push({de:q.q.indexOf('___')>=0?q.q.replace(/___+/,q.a[0]):q.q+' → '+q.a[0],au:q.au});
   inp.disabled=true;const g=$x('#fgo');if(g)g.disabled=true;
   inp.style.borderColor=ok?'rgba(61,220,151,.6)':'rgba(255,107,122,.6)';
-  if(q.au!=null)playAt(q.au,q.o[q.a[0]]);
+  if(q.au!=null)playAt(q.au,q.o?q.o[q.a[0]]:q.a[0]);
   fb(ok,q);
 }
 function fb(ok,q){

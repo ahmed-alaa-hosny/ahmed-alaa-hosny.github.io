@@ -7,7 +7,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 textarea{font:inherit;color:inherit}
 .aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(27.5vmax 27.5vmax at 27% 18%,rgba(47,91,255,.28) 0%,transparent 100%),radial-gradient(27.5vmax 27.5vmax at 84% 58%,rgba(16,201,176,.17) 0%,transparent 100%),radial-gradient(27.5vmax 27.5vmax at 80% 103%,rgba(124,77,255,.18) 0%,transparent 100%),radial-gradient(1200px 700px at 80% -10%,#14295c 0,transparent 60%),radial-gradient(900px 600px at -10% 110%,#0d2a52 0,transparent 55%),var(--bg)}
 .aurora i{display:none}
-.app{max-width:560px;margin:0 auto;padding:14px 16px calc(230px + env(safe-area-inset-bottom))}
+.app{max-width:560px;margin:0 auto;padding:14px 16px calc(300px + env(safe-area-inset-bottom))}
 @media(min-width:900px){.app{max-width:1040px;padding:22px 32px 190px}}
 header.top{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:20px}
@@ -226,7 +226,7 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:150px;backg
 .prow{display:flex;justify-content:center;gap:20px;margin:0}
 .linkbtn{background:none;border:0;color:#9fb2d8;font:inherit;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:6px 2px;border-radius:8px}
 .linkbtn:active{color:#dbe6ff}
-.pbottom{position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));z-index:15;display:flex;flex-direction:column;gap:10px;padding:0 16px;max-width:440px;margin:0 auto}
+.pbottom{position:fixed;left:0;right:0;bottom:calc(140px + env(safe-area-inset-bottom));z-index:15;display:flex;flex-direction:column;gap:10px;padding:0 16px;max-width:440px;margin:0 auto}
 .pbottom .pbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .whead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
 .whead .lab{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -19,8 +19,10 @@ function playAt(i,txt){
   auEnd=o+(XA.d?XA.d[i]:3);
   try{au.currentTime=o}catch(e){}
   au.ontimeupdate=()=>{if(au.currentTime>auEnd-0.05){au.pause();au.ontimeupdate=null}};
-  const p=au.play();
-  if(p&&p.catch)p.catch(()=>{try{au.load()}catch(e){}setTimeout(()=>{const p2=au.play();if(p2&&p2.catch)p2.catch(()=>speak(txt))},260)});
+  try{
+    const p=au.play();
+    if(p&&p.catch)p.catch(()=>{try{au.load()}catch(e){}setTimeout(()=>{try{const p2=au.play();if(p2&&p2.catch)p2.catch(()=>speak(txt))}catch(e){speak(txt)}},260)});
+  }catch(e){speak(txt)}
 }
 function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function stopAu(){try{au.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
@@ -115,11 +117,14 @@ function checkFill(){
   fb(ok,q);
 }
 function fb(ok,q){
+  try{
   const box=$x('#fb');if(!box)return;
-  const right=Array.isArray(q.a)?(q.o?q.o[q.a[0]]:q.a[0]):q.o[q.a];
+  let right='';
+  try{right=q.o?(Array.isArray(q.a)?q.o[q.a[0]]:q.o[q.a]):(Array.isArray(q.a)?String(q.a[0]):String(q.a==null?'':q.a));}catch(e){right=Array.isArray(q.a)?String(q.a[0]):String(q.a)}
   box.innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح ✓':'غلط ✗'}</b>${ok?'':' — '+ar('الصح')+': <b dir="ltr">'+esc(right)+'</b>'}${q.why?`<span class="why" dir="ltr">${esc(q.why)}</span>`:''}${q.whyAr?`<span class="why ar" dir="rtl" lang="ar">${q.whyAr}</span>`:''}${q.au!=null?`<span class="pl" data-au2="${q.au}">▶ ${ar('اسمع')}</span>`:''}</div>`;
   const n=$x('#next');if(n)n.style.display='inline-flex';
   const pl=box.querySelector('[data-au2]');if(pl)pl.onclick=()=>playAt(q.au,right);
+  }catch(e){}
 }
 function nextQ(){
   const d=XD.find(x=>x.id===view.id);

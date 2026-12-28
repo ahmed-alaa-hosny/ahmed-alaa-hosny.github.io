@@ -12,7 +12,7 @@ function loadS(){try{const j=JSON.parse(localStorage.getItem(GKEY));if(j&&j.v===
 function saveS(){try{localStorage.setItem(GKEY,JSON.stringify(S))}catch(e){}}
 /* per-level example audio index */
 const AUIDX={};LVL.forEach(L=>{const out=[];GD.filter(r=>r.lv===L).forEach(r=>(r.ex||[]).forEach(x=>out.push(x)));AUIDX[L]=out});
-const au=new Audio();au.preload='none';let auTimer=null,auEnd=0,auOn=false;
+const au=new Audio();au.preload='none';window.__gau=au;let auTimer=null,auEnd=0,auOn=false;
 function playEx(lv,i,txt){
   const g=GAUD[lv];
   if(!g||!g.f||g.o[i]==null){return speak(txt)}
@@ -38,7 +38,7 @@ function hashRoute(){
 function nav(h){location.hash=h}
 /* header */
 function head(){
-  return `<div class="gtop"><a class="gback" href="./"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>${ar('التمرين')}</a><div class="sp" style="flex:1"></div><div class="chip lv">Grammatik · A1–B2</div></div>`;
+  return `<div class="gtop"><a class="gback" href="./"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>${ar('التمرين')}</a><div class="sp" style="flex:1"></div><div class="chip lv">A1–B2</div></div>`;
 }
 function lvTabs(cur){
   return `<div class="lvtabs">${LVL.map(L=>{const rs=GD.filter(r=>r.lv===L),dn=rs.filter(r=>done(r.id)).length;return `<button data-lv="${L}" class="${L===cur?'on':''}">${L}<small>${dn}/${rs.length||'—'}</small></button>`}).join('')}</div>`;
@@ -112,7 +112,7 @@ function norm(s){return String(s||'').toLowerCase().replace(/[.,!?;:"'’„“]
 function fb(ok,q){
   const box=$g('#fb');if(!box)return;
   const right=Array.isArray(q.a)?q.o[q.a[0]]:q.o[q.a];
-  box.innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح ✓':'غلط ✗'}</b>${ok?'':' — '+ar('الصح')+': <b dir="ltr">'+gesc(right)+'</b>'}${q.why?`<span class="why" dir="ltr">${gesc(q.why)}</span>`:''}${q.whyAr?`<span class="why ar" dir="rtl" lang="ar">${gesc(q.whyAr)}</span>`:''}</div>`;
+  box.innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح ✓':'غلط ✗'}</b>${ok?'':' — '+ar('الصح')+': <b dir="ltr">'+gesc(right)+'</b>'}${q.why?`<span class="why" dir="ltr">${gesc(q.why)}</span>`:''}${q.whyAr?`<span class="why ar" dir="rtl" lang="ar">${q.whyAr}</span>`:''}</div>`;
   const n=$g('#next');if(n)n.hidden=false;
 }
 function nextQ(){

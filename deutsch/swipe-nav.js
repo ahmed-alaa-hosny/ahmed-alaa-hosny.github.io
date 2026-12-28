@@ -138,7 +138,7 @@
   }, { passive: true, capture: true });
 
   document.addEventListener('click', event => {
-    if (Date.now() >= suppressClickUntil) return;
+    if (!event.isTrusted || Date.now() >= suppressClickUntil) return;
     if (event.target.closest && event.target.closest('#app .pcard')) {
       event.preventDefault();
       event.stopImmediatePropagation();

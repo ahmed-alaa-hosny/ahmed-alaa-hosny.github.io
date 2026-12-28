@@ -37,7 +37,7 @@ function hashRoute(){
 }
 function head(){
   const b=CFG.back||{t:'رجوع',href:'./'};
-  return `<div class="xtop"><a class="xback" href="${b.href}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>${esc(b.t)}</a><div style="flex:1"></div><div class="chip lv">${esc(CFG.chip||'')}</div></div>`;
+  return `<div class="xtop"><a class="xback" href="${b.href}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>${esc(b.t)}</a><div style="flex:1"></div><div class="xchip">${esc(CFG.chip||'')}</div></div>`;
 }
 function gtabs(cur){
   if(!CFG.groups||CFG.groups.length<2)return '';
@@ -61,7 +61,7 @@ function cardView(){
   const ex=(d.ex||[]).map((x,i)=>`<div class="ex"><button class="pl" data-au="${i}" aria-label="play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button><div class="tx"><div class="de" dir="ltr">${esc(x.de)}</div><div class="ar" dir="rtl" lang="ar">${esc(x.ar||'')}</div></div></div>`).join('');
   const mis=d.mis?`<div class="sec"><h2>${ar('الغلطة الشائعة')}</h2><div class="mistake"><div class="row"><span class="bad" dir="ltr">${esc(d.mis.bad)}</span><span>→</span><span class="good" dir="ltr">${esc(d.mis.good)}</span></div><div class="ar" dir="rtl" lang="ar">${d.mis.ar}</div></div></div>`:'';
   const r=rec(d.id),n=(d.items||[]).length;
-  return head()+`<div class="sec" style="margin-top:0"><div class="chip lv" style="display:inline-block">${esc(d.g==='drill'?'مدرب':'قاعدة')} · ${idx}/${XD.filter(x=>x.g===d.g).length}</div></div><h1 class="rule-h">${esc(d.de)}</h1><div class="rule-sub">${ar(d.ar||'')}</div>
+  return head()+`<div class="sec" style="margin-top:0"><div class="xchip" style="display:inline-block">${esc(d.g==='drill'?'مدرب':'قاعدة')} · ${idx}/${XD.filter(x=>x.g===d.g).length}</div></div><h1 class="rule-h">${esc(d.de)}</h1><div class="rule-sub">${ar(d.ar||'')}</div>
   <div class="rulebox">${arab(d.ruleAr||'')}</div>${tbl}
   ${ex?`<div class="sec"><h2>${ar('أمثلة')} · ${ar('دوس ▶ تسمع')}</h2>${ex}</div>`:''}${mis}
   <div class="sec"><button class="btn block" data-drill="1">${r&&r.n?'أعد التمارين · Wiederholen':'ابدأ · Üben'} (${n})</button>${r&&r.t?`<div class="xfoot">${ar('آخر نتيجة: '+(r.c||0)+' من '+(r.t||0))}</div>`:''}</div>`;

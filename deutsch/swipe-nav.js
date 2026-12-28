@@ -182,11 +182,10 @@
 
     if (current.axis === 'y') return;
     if (current.axis === 'x') {
-      if (event.cancelable) event.preventDefault();
       current.renderX = Math.max(-160, Math.min(160, dx));
       scheduleFrame();
     }
-  }, {passive: false, capture: true});
+  }, {passive: true, capture: true});
 
   document.addEventListener('touchend', event => {
     if (!gesture) return;

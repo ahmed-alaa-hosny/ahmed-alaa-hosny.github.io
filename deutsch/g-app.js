@@ -21,7 +21,7 @@ function playEx(lv,i,txt){
   auEnd=g.o[i]+(g.d[i]||3);
   try{au.currentTime=g.o[i]}catch(e){}
   au.ontimeupdate=()=>{if(au.currentTime>auEnd-0.04){au.pause();au.ontimeupdate=null}};
-  const p=au.play();if(p&&p.catch)p.catch(()=>speak(txt));
+  const p=au.play();if(p&&p.catch)p.catch(()=>{try{au.load()}catch(e){}setTimeout(()=>{const p2=au.play();if(p2&&p2.catch)p2.catch(()=>speak(txt))},260)});
 }
 function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function stopAu(){try{au.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}

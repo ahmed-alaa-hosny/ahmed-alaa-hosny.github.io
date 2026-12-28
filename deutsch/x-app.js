@@ -80,7 +80,7 @@ function drillView(){
     body=`<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-opt="${i}"><span class="k">${'ABCD'[i]}</span><span dir="ltr">${esc(o)}</span></button>`).join('')}</div>`;
   }
   return head()+`<div class="qcard"><div style="display:flex;align-items:center;gap:10px"><div class="qnum">${ar('سؤال')} ${view.qi+1} / ${items.length}</div><div style="flex:1"></div><div class="qnum">${esc(d.de)}</div></div><div class="bar" style="margin:9px 0 4px"><i style="width:${p}%"></i></div>
-  <div class="qtext" dir="ltr">${fmtQ(q.q)}</div>${q.h?`<div class="ar" dir="rtl" lang="ar" style="margin:-8px 0 12px;color:var(--mut);font-size:14px">${esc(q.h)}</div>`:''}${body}<div id="fb"></div><div class="qfoot"><button class="btn ghost sm" id="quit">${ar('خروج')}</button><div style="flex:1"></div><button class="btn sm" id="next" hidden>${ar('التالي')} ›</button></div></div>`;
+  <div class="qtext" dir="ltr">${fmtQ(q.q)}</div>${q.h?`<div class="ar" dir="rtl" lang="ar" style="margin:-8px 0 12px;color:var(--mut);font-size:14px">${esc(q.h)}</div>`:''}${body}<div id="fb"></div><div class="qfoot"><button class="btn ghost sm" id="quit">${ar('خروج')}</button><div style="flex:1"></div><button class="btn sm" id="next" style="display:none">${ar('التالي')} ›</button></div></div>`;
 }
 function endView(d){
   const t=(d.items||[]).length,c=view.score,p=t?Math.round(c/t*100):0;
@@ -116,9 +116,9 @@ function checkFill(){
 }
 function fb(ok,q){
   const box=$x('#fb');if(!box)return;
-  const right=Array.isArray(q.a)?q.o[q.a[0]]:q.o[q.a];
+  const right=Array.isArray(q.a)?(q.o?q.o[q.a[0]]:q.a[0]):q.o[q.a];
   box.innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح ✓':'غلط ✗'}</b>${ok?'':' — '+ar('الصح')+': <b dir="ltr">'+esc(right)+'</b>'}${q.why?`<span class="why" dir="ltr">${esc(q.why)}</span>`:''}${q.whyAr?`<span class="why ar" dir="rtl" lang="ar">${q.whyAr}</span>`:''}${q.au!=null?`<span class="pl" data-au2="${q.au}">▶ ${ar('اسمع')}</span>`:''}</div>`;
-  const n=$x('#next');if(n)n.hidden=false;
+  const n=$x('#next');if(n)n.style.display='inline-flex';
   const pl=box.querySelector('[data-au2]');if(pl)pl.onclick=()=>playAt(q.au,right);
 }
 function nextQ(){

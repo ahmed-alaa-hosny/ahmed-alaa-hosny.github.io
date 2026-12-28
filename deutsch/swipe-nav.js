@@ -29,9 +29,8 @@
     catch (_) { return false; }
   }
 
-  function setTransform(card, x, opacity) {
+  function setTransform(card, x) {
     card.style.transform = `translate3d(${x}px, 0, 0)`;
-    card.style.opacity = String(opacity);
   }
 
   function cleanCard(card) {
@@ -44,9 +43,9 @@
   }
 
   function settleCard(card) {
-    card.style.transition = `transform ${settleMs}ms ${easeOut}, opacity ${settleMs}ms ease-out`;
-    setTransform(card, 0, 1);
-    card.style.willChange = 'transform, opacity';
+    card.style.transition = `transform ${settleMs}ms ${easeOut}`;
+    setTransform(card, 0);
+    card.style.willChange = 'transform';
     window.setTimeout(() => cleanCard(card), settleMs + 40);
   }
 
@@ -93,14 +92,17 @@
     const startX = direction > 0 ? 30 : -30;
     card.classList.add('swipe-incoming');
     card.style.transition = 'none';
-    setTransform(card, startX, 0.76);
+    card.style.transform = `translate3d(${startX}px, 0, 0)`;
+    card.style.opacity = '0.72';
     card.style.willChange = 'transform, opacity';
 
-    requestAnimationFrame(() => requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
       if (!card.isConnected) return;
+      void card.offsetWidth;
       card.style.transition = `transform ${settleMs}ms ${easeOut}, opacity ${settleMs}ms ease-out`;
-      setTransform(card, 0, 1);
-    }));
+      card.style.transform = 'translate3d(0, 0, 0)';
+      card.style.opacity = '1';
+    });
     window.setTimeout(() => cleanCard(card), settleMs + 50);
   }
 
@@ -113,7 +115,7 @@
       animationFrame = 0;
       const current = gesture;
       if (!current || current.axis !== 'x') return;
-      setTransform(current.card, current.renderX, 1 - Math.min(Math.abs(current.renderX) / 700, 0.12));
+      setTransform(current.card, current.renderX);
     });
   }
 
@@ -154,8 +156,8 @@
       axis: null
     };
     card.style.transition = 'none';
-    card.style.willChange = 'transform, opacity';
-    setTransform(card, 0, 1);
+    card.style.willChange = 'transform';
+    setTransform(card, 0);
   }, {passive: true, capture: true});
 
   document.addEventListener('touchmove', event => {
@@ -220,19 +222,12 @@
       return;
     }
 
-    const exitX = Math.sign(dx) * Math.max(64, Math.min(Math.abs(dx), 140));
-    current.card.style.transition = `transform ${settleMs}ms ${easeOut}, opacity ${settleMs}ms ease-out`;
-    setTransform(current.card, exitX, 0.78);
-    current.card.style.willChange = 'transform, opacity';
     pendingIncomingDirection = direction;
     const token = ++pendingIncomingToken;
+    action();
     window.setTimeout(() => {
-      if (token !== pendingIncomingToken) return;
-      action();
-      window.setTimeout(() => {
-        if (token === pendingIncomingToken) pendingIncomingDirection = 0;
-      }, settleMs + 100);
-    }, 95);
+      if (token === pendingIncomingToken) pendingIncomingDirection = 0;
+    }, settleMs + 100);
     suppressedClickTarget = current.target;
     suppressClickUntil = Date.now() + 320;
     window.setTimeout(() => {

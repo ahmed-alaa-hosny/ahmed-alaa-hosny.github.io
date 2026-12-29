@@ -330,7 +330,7 @@ function chatView(){if(!CH)return '<div class="card"><p class="mut">…</p></div
  </div>
  ${CH.done?`<div class="row" style="margin-top:10px"><button class="btn good" id="chagain">${bi('Another chat','حوار تاني')}</button><button class="btn ghost sm" id="chhome">${bi('Home','الرئيسية')}</button></div>`:''}
  </div>`}
-function chSubmit(text){const T=chatTurns(),tr=T[CH.t];if(!tr||tr[0]!=='B'||CH.done)return;const v=(text||'').trim();if(!v)return;
+function chSubmit(text){const T=chatTurns(),tr=T[CH.t];CH.typing=true;if(!tr||tr[0]!=='B'||CH.done)return;const v=(text||'').trim();if(!v)return;
  const c=compareSpeech(tr[1],v);chPush('me',v,'');
  if(c.score>=.6){chPush('them','',c.score>=.95?'تمام! كده بالظبط.':'قريب كفاية، ماشي.');CH.t++;CH.tries=0;sfx.good();chAdvance()}
  else{CH.tries++;if(CH.tries<2){const first=tr[1].split(/\s+/).slice(0,2).join(' ');chPush('them','','قربت. ابدأ بـ «'+first+'…» وجرب تاني.');sfx.tap()}
@@ -338,13 +338,14 @@ function chSubmit(text){const T=chatTurns(),tr=T[CH.t];if(!tr||tr[0]!=='B'||CH.d
  render()}
 function wireChat(){const inp=$('#chin'),log=$('#chlog');
  if(log)log.scrollTop=log.scrollHeight;
+ if(inp&&CH.typing&&!CH.done){try{inp.focus();const l=inp.value.length;inp.setSelectionRange(l,l)}catch(e){}}
  const send=$('#chsend');if(send)send.onclick=()=>{chSubmit(inp.value)};
  if(inp)inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();chSubmit(inp.value)}});
  const mic=$('#chmic');if(mic)mic.onclick=()=>{if(!SR){toast('المتصفح ده مش بيدعم المايك');return}
   const r=new SR();r.lang='de-DE';r.interimResults=false;r.maxAlternatives=1;
   r.onresult=e=>{const t=e.results[0][0].transcript;if(inp)inp.value=t;chSubmit(t)};
   r.onerror=()=>toast('المايك مش سامع');try{r.start()}catch(e){}};
- const ag=$('#chagain');if(ag)ag.onclick=()=>{const dl=UNITS.filter(u=>u.dlg);const i=dl.findIndex(u=>u.id===CH.u);const nx=dl[(i+1)%dl.length];CH={u:nx.id,t:0,tries:0,log:[],done:false};chAdvance();render()};
+ const ag=$('#chagain');if(ag)ag.onclick=()=>{const dl=UNITS.filter(u=>u.dlg);const i=dl.findIndex(u=>u.id===CH.u);const nx=dl[(i+1)%dl.length];CH={u:nx.id,t:0,tries:0,log:[],done:false,typing:false};chAdvance();render()};
  const hm=$('#chhome');if(hm)hm.onclick=()=>go('home');
  $$('#chlog div[dir=ltr]').forEach(d=>{d.style.cursor='pointer';d.onclick=()=>say(d.innerText,.95)});
 }

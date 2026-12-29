@@ -242,7 +242,69 @@ const sndL=()=>tx('sound')+': '+tx(S.set.snd?'on':'off');const goalL=()=>tx('goa
 function go(r){route=r;if(r!=='loop'){stopAll()}render();scrollTo({top:0});$$('nav.dock button').forEach(b=>b.classList.toggle('on',b.dataset.r===r))}
 function stopAll(){try{rec&&rec.abort()}catch(e){}rec=null;try{dlgStop()}catch(e){}if(canSpeak){try{speechSynthesis.cancel()}catch(e){}}}
 function header(){const st=curStreak();return`<header class="top"><div class="logo"><div class="flag"><b></b><b></b><b></b></div><div>Deutsch-Weg<small>Null bis B2</small></div></div><div class="sp"></div><div class="chip fire hstat" title="Day streak">${ico("flame")} <span>${st}</span><small>أيام</small></div><div class="chip hstat" title="XP, points">${ico("bolt")} <span>${S.xp}</span><small>XP</small></div><button class="icon-b" id="info" aria-label="About">${ico("info")}</button></header>`}
-function render(){navRender();const v=route==='home'?home():route==='path'?pathView():route==='loop'?loopView():route==='rev'?revView():freeView();app().innerHTML=header()+`<main class="view" id="v">${v}</main>`;$('#info').onclick=infoModal;wire();animRings(app())}
+// ---------- fill-the-blanks typing drill ----------
+let SK=null;
+const SK_PLAIN=/[A-Za-zÄÖÜäöüß0-9]/;
+function skelPlain(t){return [...t].filter(c=>SK_PLAIN.test(c)).join('')}
+function skelStart(){const u=unitById(S.cur.u)||UNITS[0];const start=Math.min(S.cur.i,u.items.length-1);const list=[];for(let n=0;n<8&&n<u.items.length;n++)list.push([u.id,(start+n)%u.items.length]);SK={list,k:0,typed:'',err:0,ok:0,revealed:false};go('skel')}
+function skelItem(){return SK?SK.list[SK.k]:null}
+function skelTarget(){const it=skelItem();if(!it)return'';const u=unitById(it[0]);return u.items[it[1]][0]}
+function skelBlanks(){const t=skelTarget(),ty=SK.typed;let out='',pos=0,word=[],wi=0;
+ const flush=()=>{if(word.length){out+='<span class="skw" data-w="'+wi+'">'+word.join('')+'</span>';word=[];wi++}};
+ for(const c of t){if(c===' '){flush();out+='<span style="display:inline-block;width:.45em"></span>';continue}
+  if(!SK_PLAIN.test(c)){word.push('<span style="opacity:.4">'+esc(c)+'</span>');continue}
+  const got=ty[pos];let st='display:inline-block;min-width:.58em;text-align:center;border-bottom:2px solid rgba(255,255,255,.16);margin:0 .5px;color:#8fa6c8';
+  if(got){const good=got===c,cas=!good&&got.toLowerCase()===c.toLowerCase();st+=';color:'+(good?'#eaf3ff':cas?'#ffd479':'#ff8a8a')+';border-bottom-color:'+(good?'#3ddc97':cas?'#ffd479':'#ff6b6b')}
+  else if(pos===ty.length)st+=';border-bottom-color:#5b8cff';
+  word.push('<span style="'+st+'">'+(got?esc(got):'_')+'</span>');pos++}
+ flush();return out}
+function skelStat(){return bi('Accuracy','الدقة')+': '+((SK.ok+SK.err)?Math.round(100*SK.ok/(SK.ok+SK.err)):100)+'% · '+bi('Mistakes','غلط')+': '+SK.err}
+function skelView(){const it=skelItem();if(!it)return '<div class="card"><p class="mut">'+bi('Nothing to drill yet.','لسه مفيش حاجة تتمرن عليها.')+'</p></div>';
+ const u=unitById(it[0]);
+ return '<div class="pmeta"><div class="pmrow"><span class="punit">'+esc(u.t)+'</span><span class="pnum">'+(SK.k+1)+' / '+SK.list.length+'</span></div><div class="pbar"><i style="width:'+Math.round((SK.k+1)/SK.list.length*100)+'%"></i></div></div>'
+ +'<div class="card" id="skcard">'
+ +'<div class="sm mut" style="margin-bottom:10px">'+bi('Listen, then type the sentence. Each letter has its place.','استمع، وبعدين اكتب الجملة. كل حرف ليه مكان.')+'</div>'
+ +'<div id="skbl" style="direction:ltr;text-align:left;font-size:20px;line-height:1.9;word-break:break-word">'+skelBlanks()+'</div>'
+ +'<div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="btn good" id="skplay">'+ico('play')+' '+bi('Play','استمع')+'</button><button class="btn ghost sm" id="skslow">'+bi('Slow','بطيء')+'</button><button class="btn ghost sm" id="skshow">'+bi('Show','ورّيني')+'</button><button class="btn ghost sm" id="skskip">'+bi('Skip','عدّي')+'</button></div>'
+ +'<div id="skstat" class="sm mut" style="margin-top:10px">'+skelStat()+'</div>'
+ +'<input id="skin" class="in" lang="de" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="'+bi('Type here','اكتب هنا')+'" style="margin-top:12px">'
+ +'<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-um="ä">ä</button><button class="btn ghost sm" data-um="ö">ö</button><button class="btn ghost sm" data-um="ü">ü</button><button class="btn ghost sm" data-um="ß">ß</button></div>'
+ +'<div id="skres"></div></div>'}
+function skelNotes(P,ty){const out=[];for(let i=0;i<P.length&&out.length<4;i++){const a=P[i],b=ty[i];
+ if(b===undefined){out.push(['Missing letters','The sentence stops at "'+ty+'". Finish every letter.']);break}
+ if(a===b)continue;
+ if(a.toLowerCase()===b.toLowerCase()){out.push(['Capital letter','The sentence has "'+a+'" here, you wrote "'+b+'".']);continue}
+ out.push(['Wrong letter','Letter '+(i+1)+' is "'+a+'", you wrote "'+b+'".'])}
+ return out}
+function skelFinish(inp){const t=skelTarget(),P=skelPlain(t),ty=SK.typed,exact=ty===P;const it=skelItem(),k=iid(it[0],it[1]),st=itemState(it[0],it[1]);
+ st.n=(st.n||0)+1;
+ if(exact&&!SK.revealed){stepMark('write');st.wr=1;st.m=Math.min(3,st.m+1);st.t=Date.now();S.items[k]=st;S.xp+=8;clearRev(k);save();confetti(60);toast('+8 XP')}
+ else if(exact){S.items[k]=st;save()}
+ else{S.items[k]=st;addRev(it[0],it[1]);save()}
+ const notes=exact?[]:skelNotes(P,ty);
+ const head=exact?'<div class="ex" style="background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.4)"><b style="color:#8bf0c1">'+(SK.revealed?bi('Matched, but you revealed it, so it does not count as written.','مطابقة، بس انت ورّيت النص فمش محسوبة كتابة.'):bi('Exact. Every letter in place.','مطابقة. كل حرف في مكانه.'))+'</b></div>':'<div class="exp">'+notes.map(e=>'<div class="ex"><b>'+esc(e[0])+'.</b> '+esc(e[1])+arLine(AR_EX[e[0]])+'</div>').join('')+'</div>';
+ $('#skres').innerHTML=head+'<div class="note">'+bi('The sentence:','الجملة:')+'<b dir="ltr">'+esc(t)+'</b></div><div class="row" style="margin-top:12px"><button class="btn good" id="sknext">'+bi('Next','التالي')+'</button></div>';
+ $('#sknext').onclick=skelNext;
+ inp.disabled=true}
+function skelNext(){SK.k++;if(SK.k>=SK.list.length){toast(bi('Done','خلصت'));go('home');return}SK.typed='';SK.revealed=false;SK.err=0;SK.ok=0;render()}
+function wireSkel(){const inp=$('#skin'),bl=$('#skbl');if(!inp)return;
+ $('#skplay').onclick=()=>say(skelTarget(),.95);
+ $('#skslow').onclick=()=>say(skelTarget(),.55);
+ $('#skshow').onclick=()=>{SK.revealed=true;bl.innerHTML=[...skelTarget()].map(c=>c===' '?'<span style="display:inline-block;width:.45em"></span>':'<span style="opacity:.5">'+esc(c)+'</span>').join('')};
+ $('#skskip').onclick=skelNext;
+ $$('#skbl .skw').forEach((w,i)=>{w.onclick=()=>{const ws=skelTarget().split(/\s+/).filter(Boolean);if(ws[i])say(ws[i].replace(/[^\p{L}\p{N}äöüßÄÖÜ-]/gu,''),.8)}});
+ inp.focus();
+ inp.addEventListener('input',()=>{const P=skelPlain(skelTarget());let v=inp.value;
+  if(v.length<SK.typed.length){SK.typed=v;bl.innerHTML=skelBlanks();return}
+  while(SK.typed.length<v.length){const pos=SK.typed.length,ch=v[pos];if(ch===undefined)break;
+   if(ch.toLowerCase()===P[pos].toLowerCase()){SK.typed+=ch;SK.ok++}
+   else{SK.err++;inp.value=SK.typed;sfx.bad();buzz([20]);bl.innerHTML=skelBlanks();const s=$('#skstat');if(s)s.innerHTML=skelStat();return}}
+  inp.value=SK.typed;bl.innerHTML=skelBlanks();const s=$('#skstat');if(s)s.innerHTML=skelStat();
+  if(SK.typed.length>=P.length)skelFinish(inp)});
+ $$('[data-um]').forEach(b=>b.onclick=()=>{inp.value=inp.value+b.dataset.um;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus()});
+}
+
+function render(){navRender();const v=route==='home'?home():route==='path'?pathView():route==='loop'?loopView():route==='rev'?revView():route==='skel'?skelView():freeView();app().innerHTML=header()+`<main class="view" id="v">${v}</main>`;$('#info').onclick=infoModal;wire();animRings(app())}
 // ---------- HOME ----------
 function nextTarget(){let u=unitById(S.cur.u)||UNITS[0],i=Math.min(S.cur.i,u.items.length-1);return{u,i}}
 function prodTarget(){try{const t=nextTarget(),tu=unitById(t.u.id);if(tu&&tu.dlg)return{u:tu.id,i:0};let best=null;DLGS.forEach(d=>{const st=S.items[iid(d.id,0)];if(st&&st.lis){const tm=st.t||0;if(!best||tm>best.tm)best={u:d.id,i:0,tm:tm}}});return best?{u:best.u,i:0}:null}catch(e){return null}}
@@ -255,10 +317,11 @@ const lv=LEVELS.map(l=>{const p=levelProg(l.id);return`<div>${ringSVG(p.t?p.d/p.
 return`<div class="grid two"><div class="grid"><div class="card"><div class="hero">${ringSVG(Math.min(1,td/goal),104,10,'url(#g)',td,'of '+goal+' today')}<div><h1><span class="gt">${gr}</span><span class="nm">Ahmed</span></h1><div class="mut">${td>=goal?tx('goalDone'):bi('Complete '+(goal-td)+' more round'+(goal-td===1?'':'s')+' to hit today\'s goal.','كمّل '+(goal-td)+' من الجولات لحد ما توصل لهدف النهارده.')}</div></div></div>
 <button class="cont" id="cont"><div class="k">${lvName(t.u.lvl)}${t.u.trk==='health'?' · '+tx('health'):''}</div><div class="t">${esc(t.u.t)}</div><div class="mut">${esc(it[0])}</div></button>
 ${rev?`<button class="btn ghost block" id="rev" style="margin-top:10px">${bi('Review '+rev+' sentence'+(rev>1?'s':'')+' not written yet',rev===1?'راجع جملة':'راجع '+rev+' جمل')}</button>`:''}</div>
-<div class="card" style="padding:12px 12px 4px"><div class="sm mut" style="margin:0 0 2px">${bi('Three ways to practise','٣ طرق للتمرين')}</div>
+<div class="card" style="padding:12px 12px 4px"><div class="sm mut" style="margin:0 0 2px">${bi('Four ways to practise','٤ طرق للتمرين')}</div>
 <button id="p3path" style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;padding:9px 0;text-align:start;color:inherit;cursor:pointer"><span style="flex:0 0 auto;opacity:.9">${ico('hp')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('The path','المسار')}</b><span class="sm mut" style="display:block;line-height:1.45">${bi('Hear it, say it, write it.','اسمعها، قولها، اكتبها.')}</span></span></button>
 ${srevCount()?`<button id="p3rev" style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);padding:9px 0;text-align:start;color:inherit;cursor:pointer"><span style="flex:0 0 auto;opacity:.9">${ico('flame')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('Review','مراجعة')}<span style="font-weight:500;opacity:.8;margin-inline-start:6px">&nbsp;·&nbsp;${srevCount()===1?bi('1 line due','فيه سطر مستني المراجعة'):bi(srevCount()+' lines due','فيه '+String(srevCount()).replace(/[0-9]/g,c=>'٠١٢٣٤٥٦٧٨٩'[c])+' أسطر مستنية المراجعة')}</span></b><span class="sm mut" style="display:block;line-height:1.45">${bi('Lines you missed come back until they stick.','الأسطر اللي غلطت فيها ترجع لحد ما تثبت.')}</span></span></button>`:''}
 ${(()=>{const pt=prodTarget();return `<button id="p3prod" ${pt?'':'disabled'} style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);padding:9px 0;text-align:start;color:inherit;cursor:pointer;${pt?'':'opacity:.5'}"><span style="flex:0 0 auto;opacity:.9">${ico('play')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('Without the text','من غير النص')}</b><span class="sm mut" style="display:block;line-height:1.45">${pt?bi('Hear a paragraph, say it, then look.','اسمع فقرة، قولها، وبعدين شوف.'):bi('Nothing heard yet. Finish one listening item first.','لسه مسمعتش حاجة. خلّص حوار سماعي الأول.')}</span></span></button>`})()}
+<button id="p3skel" style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);padding:9px 0;text-align:start;color:inherit;cursor:pointer"><span style="flex:0 0 auto;opacity:.9">${ico('pen')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('By the blanks','بالفراغات')}</b><span class="sm mut" style="display:block;line-height:1.45">${bi('Hear it, see how long each word is, type it letter by letter.','تسمعها، وتشوف طول كل كلمة، وتكتبها حرف حرف.')}</span></span></button>
 </div>
 <div class="card"><h2>${tx('yourPath')}</h2><div class="lv">${lv}</div><div class="bar"><i style="width:${dn/tot*100}%"></i></div><div class="sm mut">${bi(dn+' of '+tot+' sentences completed once or more. B2 is the target.','خلّصت '+dn+' من '+tot+' جملة مرة واحدة على الأقل. الهدف B2.')}</div></div></div>
 <div class="grid"><div class="card"><h2>${tx('week')}</h2><div class="week">${days.map((d,k)=>`<div><i class="${d.n?'on':''}" style="height:${Math.max(6,d.n/mx*58)}px;animation-delay:${k*70}ms"></i>${d.l}</div>`).join('')}</div>
@@ -689,7 +752,7 @@ if(!mk.length)return`<div class="ex" style="margin-top:14px;background:rgba(61,2
 return`<div class="diff" style="margin-top:14px;white-space:pre-wrap;font-weight:500">${h}</div><div class="exp">${mk.map((m,k)=>`<div class="ex lt"><b>${esc(text.slice(m.s,m.s+m.l)||'(end of text)')}</b>: ${esc(m.msg)}<div class="mut sm">${esc(GLOSS[m.cat]||GLOSS.MISC)}${arLine(AR_GLOSS[m.cat]||AR_GLOSS.MISC)}</div>${m.rep.map(r=>`<button class="fix" data-s="${m.s}" data-l="${m.l}" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div>`).join('')}</div>`}
 async function runFree(ta,out,after){const text=ta.value;if(!text.trim())return;out.innerHTML='<div class="note">'+bi('Checking...','بيفحص...')+'</div>';let html;try{const ms=await ltCheck(text);const loc=localCheck(text).filter(x=>!ms.some(m=>m.offset<=x.s&&m.offset+m.length>=x.s));html=renderMatches(text,ms.concat(loc),'lt')}catch(e){html=`<div class="banner">${bi('The online grammar checker is not reachable right now ('+(e.message||'offline')+'). Showing only the basic offline checks: capital letters, final punctuation, and nouns this app knows. Grammar is not checked.','مدقق القواعد مش متاح دلوقتي. هوريك الفحوصات الأساسية بس من غير نت: الحروف الكبيرة وعلامات الترقيم في الآخر والأسماء اللي التطبيق عارفها. القواعد مش بتتفحص.')}</div>`+renderMatches(text,localCheck(text),'local')}
 out.innerHTML=html;$$('.fix',out).forEach(b=>b.onclick=()=>{ta.value=text.slice(0,+b.dataset.s)+b.dataset.r+text.slice(+b.dataset.s+ +b.dataset.l);sfx.tap();runFree(ta,out,after)});after&&after(html)}
-function wire(){if(route==='rev'){wireRev();return}if(route==='loop'){if(L&&unitById(L.u)&&unitById(L.u).dlg)wireDlg();else if(L&&L.ph==='listen')wireListen();else wireLoop()}if(route==='home'){$('#cont').onclick=()=>{const d=revDue();if(d.length)return startRev(d);const t=nextTarget();startItem(t.u.id,t.i)};const sr=$('#srev');if(sr)sr.onclick=()=>{RV=null;go('rev')};const p3a=$('#p3path');if(p3a)p3a.onclick=()=>{const t=nextTarget();startItem(t.u.id,t.i)};const p3r=$('#p3rev');if(p3r)p3r.onclick=()=>{RV=null;go('rev')};const p3p=$('#p3prod');if(p3p)p3p.onclick=()=>{startProd(prodTarget())};const rv=$('#rev');if(rv)rv.onclick=()=>{const q=Object.entries(S.items).filter(([k,v])=>v.n>0&&v.m===0).map(([k])=>k.split(':')).map(a=>[a[0],+a[1]]);const f=q.shift();startItem(f[0],f[1],q)}}
+function wire(){if(route==='skel'){wireSkel();return}if(route==='rev'){wireRev();return}if(route==='loop'){if(L&&unitById(L.u)&&unitById(L.u).dlg)wireDlg();else if(L&&L.ph==='listen')wireListen();else wireLoop()}if(route==='home'){$('#cont').onclick=()=>{const d=revDue();if(d.length)return startRev(d);const t=nextTarget();startItem(t.u.id,t.i)};const sr=$('#srev');if(sr)sr.onclick=()=>{RV=null;go('rev')};const p3a=$('#p3path');if(p3a)p3a.onclick=()=>{const t=nextTarget();startItem(t.u.id,t.i)};const p3r=$('#p3rev');if(p3r)p3r.onclick=()=>{RV=null;go('rev')};const p3p=$('#p3prod');if(p3p)p3p.onclick=()=>{startProd(prodTarget())};const p3s=$('#p3skel');if(p3s)p3s.onclick=()=>skelStart();const rv=$('#rev');if(rv)rv.onclick=()=>{const q=Object.entries(S.items).filter(([k,v])=>v.n>0&&v.m===0).map(([k])=>k.split(':')).map(a=>[a[0],+a[1]]);const f=q.shift();startItem(f[0],f[1],q)}}
 if(route==='path'){$$('.seg button').forEach(b=>b.onclick=()=>{trk=b.dataset.t;render()});$$('.node').forEach(n=>n.onclick=e=>{const k=e.target.closest('[data-k]');if(k){e.stopPropagation();const id=k.dataset.k,u=unitById(id);u.items.forEach((_,i)=>{const s=itemState(id,i);if(s.m<1){s.m=1;s.skipped=1}S.items[iid(id,i)]=s});save();toast(u.t+': marked as known');render();return}const u=unitById(n.dataset.u);let i=u.items.findIndex((_,i)=>itemState(u.id,i).m<1);if(i<0)i=0;startItem(u.id,i)})}
 if(route==='free'){const ta=$('#fin'),out=$('#fout');$('#fchk').onclick=()=>runFree(ta,out);[['#fu1','ä'],['#fu2','ö'],['#fu3','ü'],['#fu4','ß']].forEach(([s,c])=>$(s).onclick=()=>{ta.setRangeText(c,ta.selectionStart,ta.selectionEnd,'end');ta.focus()})}}
 function infoModal(){const tot=UNITS.reduce((a,u)=>a+u.items.length,0);const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card"><h1>Deutsch-Weg</h1><p class="mut">${bi('A personal German trainer, built for one learner, from zero to B2. One loop for every sentence: read, listen, speak, write.','مدرّب ألماني شخصي معمول لمتعلّم واحد، من الصفر لحد B2. حلقة واحدة لكل جملة: اقرا، اسمع، انطق، اكتب.')}</p>

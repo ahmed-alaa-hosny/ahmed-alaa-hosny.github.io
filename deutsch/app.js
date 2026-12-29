@@ -278,7 +278,7 @@ function skelNotes(P,ty){const out=[];for(let i=0;i<P.length&&out.length<4;i++){
  return out}
 function skelFinish(inp){const t=skelTarget(),P=skelPlain(t),ty=SK.typed,exact=ty===P;const it=skelItem(),k=iid(it[0],it[1]),st=itemState(it[0],it[1]);
  st.n=(st.n||0)+1;
- if(exact&&!SK.revealed){stepMark('write');st.wr=1;st.m=Math.min(3,st.m+1);st.t=Date.now();S.items[k]=st;S.xp+=8;clearRev(k);save();confetti(60);toast('+8 XP')}
+ if(exact&&!SK.revealed){stepMark('write');st.wr=1;st.m=Math.min(3,st.m+1);st.t=Date.now();S.items[k]=st;S.xp+=8;clearRev(k);save();confetti(60);toast('+8 XP');const hc=$$('header .chip');if(hc[1])hc[1].lastElementChild.textContent=S.xp}
  else if(exact){S.items[k]=st;save()}
  else{S.items[k]=st;addRev(it[0],it[1]);save()}
  const notes=exact?[]:skelNotes(P,ty);

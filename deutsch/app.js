@@ -304,7 +304,52 @@ function wireSkel(){const inp=$('#skin'),bl=$('#skbl');if(!inp)return;
  $$('[data-um]').forEach(b=>b.onclick=()=>{inp.value=inp.value+b.dataset.um;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus()});
 }
 
-function render(){navRender();const v=route==='home'?home():route==='path'?pathView():route==='loop'?loopView():route==='rev'?revView():route==='skel'?skelView():freeView();app().innerHTML=header()+`<main class="view" id="v">${v}</main>`;$('#info').onclick=infoModal;wire();animRings(app())}
+// ---------- tutor chat ----------
+let CH=null;
+function chatPick(){const dl=UNITS.filter(u=>u.dlg);return dl.find(u=>u.id===S.cur.u)||dl[0]}
+function chatTurns(){const u=unitById(CH.u);return (u&&u.dlg&&u.dlg.turns)||[]}
+function chPush(who,de,ar){CH.log.push({who:who,de:de||'',ar:ar||''})}
+function chAdvance(){const T=chatTurns();let guard=0;
+ while(CH.t<T.length&&guard++<60){const tr=T[CH.t];
+  if(tr[0]==='A'){chPush('them',tr[1],tr[3]||'');say(tr[1],.95);CH.t++;continue}
+  return}
+ CH.done=true;chPush('them','','خلصنا الحوار. تحب نكمل حوار تاني؟')}
+function chatStart(){const u=chatPick();if(!u){toast('لسه مفيش حوارات');return}CH={u:u.id,t:0,tries:0,log:[],done:false};go('chat');chAdvance();render()}
+function chBub(b){const mine=b.who==='me';
+ const de=b.de?`<div dir="ltr" style="font-size:17px;line-height:1.45;color:#eaf3ff;text-align:left">${esc(b.de)}</div>`:'';
+ const ar=b.ar?`<div dir="rtl" lang="ar" style="font-size:13px;line-height:1.5;color:#9db4d6;margin-top:${b.de?'4':'0'}px;text-align:right">${esc(b.ar)}</div>`:'';
+ return `<div style="align-self:${mine?'flex-end':'flex-start'};max-width:86%;background:${mine?'#1d3a6b':'#141f33'};border:1px solid ${mine?'#2a4f8f':'#22304a'};border-radius:14px;padding:9px 12px">${de}${ar}</div>`}
+function chatView(){if(!CH)return '<div class="card"><p class="mut">…</p></div>';
+ const u=unitById(CH.u);
+ return `<div class="card" style="padding:12px"><div class="sm mut" style="margin-bottom:10px">${bi('A chat, not a drill. I ask, you answer, I correct you as we go.','حوار مش تمرين. أنا أسأل، انت ترد، وأنا أصحح في اللحظة.')}</div>
+ <div id="chlog" style="display:flex;flex-direction:column;gap:9px;max-height:56vh;overflow-y:auto;padding:4px 2px">${CH.log.map(chBub).join('')}</div>
+ <div style="display:flex;gap:8px;margin-top:12px;align-items:center">
+  <button class="btn ghost sm" id="chmic" style="flex:0 0 auto" title="Mic">${ico('mic')||'🎤'}</button>
+  <input id="chin" class="in" lang="de" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${CH.done?'—':'اكتب ردك أو دوس المايك'}" style="flex:1;margin:0" ${CH.done?'disabled':''}>
+  <button class="btn good sm" id="chsend" style="flex:0 0 auto" ${CH.done?'disabled':''}>${bi('Send','ابعت')}</button>
+ </div>
+ ${CH.done?`<div class="row" style="margin-top:10px"><button class="btn good" id="chagain">${bi('Another chat','حوار تاني')}</button><button class="btn ghost sm" id="chhome">${bi('Home','الرئيسية')}</button></div>`:''}
+ </div>`}
+function chSubmit(text){const T=chatTurns(),tr=T[CH.t];if(!tr||tr[0]!=='B'||CH.done)return;const v=(text||'').trim();if(!v)return;
+ const c=compareSpeech(tr[1],v);chPush('me',v,'');
+ if(c.score>=.6){chPush('them','',c.score>=.95?'تمام! كده بالظبط.':'قريب كفاية، ماشي.');CH.t++;CH.tries=0;sfx.good();chAdvance()}
+ else{CH.tries++;if(CH.tries<2){const first=tr[1].split(/\s+/).slice(0,2).join(' ');chPush('them','','قربت. ابدأ بـ «'+first+'…» وجرب تاني.');sfx.tap()}
+  else{chPush('them',tr[1],'الجملة الصح. اسمعها.');say(tr[1],.9);CH.t++;CH.tries=0;CH.missed=(CH.missed||0)+1;chAdvance()}}
+ render()}
+function wireChat(){const inp=$('#chin'),log=$('#chlog');
+ if(log)log.scrollTop=log.scrollHeight;
+ const send=$('#chsend');if(send)send.onclick=()=>{chSubmit(inp.value)};
+ if(inp)inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();chSubmit(inp.value)}});
+ const mic=$('#chmic');if(mic)mic.onclick=()=>{if(!SR){toast('المتصفح ده مش بيدعم المايك');return}
+  const r=new SR();r.lang='de-DE';r.interimResults=false;r.maxAlternatives=1;
+  r.onresult=e=>{const t=e.results[0][0].transcript;if(inp)inp.value=t;chSubmit(t)};
+  r.onerror=()=>toast('المايك مش سامع');try{r.start()}catch(e){}};
+ const ag=$('#chagain');if(ag)ag.onclick=()=>{const dl=UNITS.filter(u=>u.dlg);const i=dl.findIndex(u=>u.id===CH.u);const nx=dl[(i+1)%dl.length];CH={u:nx.id,t:0,tries:0,log:[],done:false};chAdvance();render()};
+ const hm=$('#chhome');if(hm)hm.onclick=()=>go('home');
+ $$('#chlog div[dir=ltr]').forEach(d=>{d.style.cursor='pointer';d.onclick=()=>say(d.innerText,.95)});
+}
+
+function render(){navRender();const v=route==='home'?home():route==='path'?pathView():route==='loop'?loopView():route==='rev'?revView():route==='skel'?skelView():route==='chat'?chatView():freeView();app().innerHTML=header()+`<main class="view" id="v">${v}</main>`;$('#info').onclick=infoModal;wire();animRings(app())}
 // ---------- HOME ----------
 function nextTarget(){let u=unitById(S.cur.u)||UNITS[0],i=Math.min(S.cur.i,u.items.length-1);return{u,i}}
 function prodTarget(){try{const t=nextTarget(),tu=unitById(t.u.id);if(tu&&tu.dlg)return{u:tu.id,i:0};let best=null;DLGS.forEach(d=>{const st=S.items[iid(d.id,0)];if(st&&st.lis){const tm=st.t||0;if(!best||tm>best.tm)best={u:d.id,i:0,tm:tm}}});return best?{u:best.u,i:0}:null}catch(e){return null}}
@@ -317,10 +362,11 @@ const lv=LEVELS.map(l=>{const p=levelProg(l.id);return`<div>${ringSVG(p.t?p.d/p.
 return`<div class="grid two"><div class="grid"><div class="card"><div class="hero">${ringSVG(Math.min(1,td/goal),104,10,'url(#g)',td,'of '+goal+' today')}<div><h1><span class="gt">${gr}</span><span class="nm">Ahmed</span></h1><div class="mut">${td>=goal?tx('goalDone'):bi('Complete '+(goal-td)+' more round'+(goal-td===1?'':'s')+' to hit today\'s goal.','كمّل '+(goal-td)+' من الجولات لحد ما توصل لهدف النهارده.')}</div></div></div>
 <button class="cont" id="cont"><div class="k">${lvName(t.u.lvl)}${t.u.trk==='health'?' · '+tx('health'):''}</div><div class="t">${esc(t.u.t)}</div><div class="mut">${esc(it[0])}</div></button>
 ${rev?`<button class="btn ghost block" id="rev" style="margin-top:10px">${bi('Review '+rev+' sentence'+(rev>1?'s':'')+' not written yet',rev===1?'راجع جملة':'راجع '+rev+' جمل')}</button>`:''}</div>
-<div class="card" style="padding:12px 12px 4px"><div class="sm mut" style="margin:0 0 2px">${bi('Four ways to practise','٤ طرق للتمرين')}</div>
+<div class="card" style="padding:12px 12px 4px"><div class="sm mut" style="margin:0 0 2px">${bi('Five ways to practise','٥ طرق للتمرين')}</div>
 <button id="p3path" style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;padding:9px 0;text-align:start;color:inherit;cursor:pointer"><span style="flex:0 0 auto;opacity:.9">${ico('hp')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('The path','المسار')}</b><span class="sm mut" style="display:block;line-height:1.45">${bi('Hear it, say it, write it.','اسمعها، قولها، اكتبها.')}</span></span></button>
 ${srevCount()?`<button id="p3rev" style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);padding:9px 0;text-align:start;color:inherit;cursor:pointer"><span style="flex:0 0 auto;opacity:.9">${ico('flame')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('Review','مراجعة')}<span style="font-weight:500;opacity:.8;margin-inline-start:6px">&nbsp;·&nbsp;${srevCount()===1?bi('1 line due','فيه سطر مستني المراجعة'):bi(srevCount()+' lines due','فيه '+String(srevCount()).replace(/[0-9]/g,c=>'٠١٢٣٤٥٦٧٨٩'[c])+' أسطر مستنية المراجعة')}</span></b><span class="sm mut" style="display:block;line-height:1.45">${bi('Lines you missed come back until they stick.','الأسطر اللي غلطت فيها ترجع لحد ما تثبت.')}</span></span></button>`:''}
 ${(()=>{const pt=prodTarget();return `<button id="p3prod" ${pt?'':'disabled'} style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);padding:9px 0;text-align:start;color:inherit;cursor:pointer;${pt?'':'opacity:.5'}"><span style="flex:0 0 auto;opacity:.9">${ico('play')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('Without the text','من غير النص')}</b><span class="sm mut" style="display:block;line-height:1.45">${pt?bi('Hear a paragraph, say it, then look.','اسمع فقرة، قولها، وبعدين شوف.'):bi('Nothing heard yet. Finish one listening item first.','لسه مسمعتش حاجة. خلّص حوار سماعي الأول.')}</span></span></button>`})()}
+<button id="p3chat" style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);padding:9px 0;text-align:start;color:inherit;cursor:pointer"><span style="flex:0 0 auto;opacity:.9">${ico('mic')||ico('play')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('Chat with me','اتكلم معايا')}</b><span class="sm mut" style="display:block;line-height:1.45">${bi('I ask in German, you answer, I correct you as we go.','أسألك بالألماني، انت ترد، وأنا أصحح في اللحظة.')}</span></span></button>
 <button id="p3skel" style="display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);padding:9px 0;text-align:start;color:inherit;cursor:pointer"><span style="flex:0 0 auto;opacity:.9">${ico('pen')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${bi('By the blanks','بالفراغات')}</b><span class="sm mut" style="display:block;line-height:1.45">${bi('Hear it, see how long each word is, type it letter by letter.','تسمعها، وتشوف طول كل كلمة، وتكتبها حرف حرف.')}</span></span></button>
 </div>
 <div class="card"><h2>${tx('yourPath')}</h2><div class="lv">${lv}</div><div class="bar"><i style="width:${dn/tot*100}%"></i></div><div class="sm mut">${bi(dn+' of '+tot+' sentences completed once or more. B2 is the target.','خلّصت '+dn+' من '+tot+' جملة مرة واحدة على الأقل. الهدف B2.')}</div></div></div>
@@ -752,7 +798,7 @@ if(!mk.length)return`<div class="ex" style="margin-top:14px;background:rgba(61,2
 return`<div class="diff" style="margin-top:14px;white-space:pre-wrap;font-weight:500">${h}</div><div class="exp">${mk.map((m,k)=>`<div class="ex lt"><b>${esc(text.slice(m.s,m.s+m.l)||'(end of text)')}</b>: ${esc(m.msg)}<div class="mut sm">${esc(GLOSS[m.cat]||GLOSS.MISC)}${arLine(AR_GLOSS[m.cat]||AR_GLOSS.MISC)}</div>${m.rep.map(r=>`<button class="fix" data-s="${m.s}" data-l="${m.l}" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div>`).join('')}</div>`}
 async function runFree(ta,out,after){const text=ta.value;if(!text.trim())return;out.innerHTML='<div class="note">'+bi('Checking...','بيفحص...')+'</div>';let html;try{const ms=await ltCheck(text);const loc=localCheck(text).filter(x=>!ms.some(m=>m.offset<=x.s&&m.offset+m.length>=x.s));html=renderMatches(text,ms.concat(loc),'lt')}catch(e){html=`<div class="banner">${bi('The online grammar checker is not reachable right now ('+(e.message||'offline')+'). Showing only the basic offline checks: capital letters, final punctuation, and nouns this app knows. Grammar is not checked.','مدقق القواعد مش متاح دلوقتي. هوريك الفحوصات الأساسية بس من غير نت: الحروف الكبيرة وعلامات الترقيم في الآخر والأسماء اللي التطبيق عارفها. القواعد مش بتتفحص.')}</div>`+renderMatches(text,localCheck(text),'local')}
 out.innerHTML=html;$$('.fix',out).forEach(b=>b.onclick=()=>{ta.value=text.slice(0,+b.dataset.s)+b.dataset.r+text.slice(+b.dataset.s+ +b.dataset.l);sfx.tap();runFree(ta,out,after)});after&&after(html)}
-function wire(){if(route==='skel'){wireSkel();return}if(route==='rev'){wireRev();return}if(route==='loop'){if(L&&unitById(L.u)&&unitById(L.u).dlg)wireDlg();else if(L&&L.ph==='listen')wireListen();else wireLoop()}if(route==='home'){$('#cont').onclick=()=>{const d=revDue();if(d.length)return startRev(d);const t=nextTarget();startItem(t.u.id,t.i)};const sr=$('#srev');if(sr)sr.onclick=()=>{RV=null;go('rev')};const p3a=$('#p3path');if(p3a)p3a.onclick=()=>{const t=nextTarget();startItem(t.u.id,t.i)};const p3r=$('#p3rev');if(p3r)p3r.onclick=()=>{RV=null;go('rev')};const p3p=$('#p3prod');if(p3p)p3p.onclick=()=>{startProd(prodTarget())};const p3s=$('#p3skel');if(p3s)p3s.onclick=()=>skelStart();const rv=$('#rev');if(rv)rv.onclick=()=>{const q=Object.entries(S.items).filter(([k,v])=>v.n>0&&v.m===0).map(([k])=>k.split(':')).map(a=>[a[0],+a[1]]);const f=q.shift();startItem(f[0],f[1],q)}}
+function wire(){if(route==='chat'){wireChat();return}if(route==='skel'){wireSkel();return}if(route==='rev'){wireRev();return}if(route==='loop'){if(L&&unitById(L.u)&&unitById(L.u).dlg)wireDlg();else if(L&&L.ph==='listen')wireListen();else wireLoop()}if(route==='home'){$('#cont').onclick=()=>{const d=revDue();if(d.length)return startRev(d);const t=nextTarget();startItem(t.u.id,t.i)};const sr=$('#srev');if(sr)sr.onclick=()=>{RV=null;go('rev')};const p3a=$('#p3path');if(p3a)p3a.onclick=()=>{const t=nextTarget();startItem(t.u.id,t.i)};const p3r=$('#p3rev');if(p3r)p3r.onclick=()=>{RV=null;go('rev')};const p3p=$('#p3prod');if(p3p)p3p.onclick=()=>{startProd(prodTarget())};const p3c=$('#p3chat');if(p3c)p3c.onclick=()=>chatStart();const p3s=$('#p3skel');if(p3s)p3s.onclick=()=>skelStart();const rv=$('#rev');if(rv)rv.onclick=()=>{const q=Object.entries(S.items).filter(([k,v])=>v.n>0&&v.m===0).map(([k])=>k.split(':')).map(a=>[a[0],+a[1]]);const f=q.shift();startItem(f[0],f[1],q)}}
 if(route==='path'){$$('.seg button').forEach(b=>b.onclick=()=>{trk=b.dataset.t;render()});$$('.node').forEach(n=>n.onclick=e=>{const k=e.target.closest('[data-k]');if(k){e.stopPropagation();const id=k.dataset.k,u=unitById(id);u.items.forEach((_,i)=>{const s=itemState(id,i);if(s.m<1){s.m=1;s.skipped=1}S.items[iid(id,i)]=s});save();toast(u.t+': marked as known');render();return}const u=unitById(n.dataset.u);let i=u.items.findIndex((_,i)=>itemState(u.id,i).m<1);if(i<0)i=0;startItem(u.id,i)})}
 if(route==='free'){const ta=$('#fin'),out=$('#fout');$('#fchk').onclick=()=>runFree(ta,out);[['#fu1','ä'],['#fu2','ö'],['#fu3','ü'],['#fu4','ß']].forEach(([s,c])=>$(s).onclick=()=>{ta.setRangeText(c,ta.selectionStart,ta.selectionEnd,'end');ta.focus()})}}
 function infoModal(){const tot=UNITS.reduce((a,u)=>a+u.items.length,0);const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card"><h1>Deutsch-Weg</h1><p class="mut">${bi('A personal German trainer, built for one learner, from zero to B2. One loop for every sentence: read, listen, speak, write.','مدرّب ألماني شخصي معمول لمتعلّم واحد، من الصفر لحد B2. حلقة واحدة لكل جملة: اقرا، اسمع، انطق، اكتب.')}</p>

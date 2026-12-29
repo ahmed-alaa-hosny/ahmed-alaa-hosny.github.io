@@ -253,21 +253,21 @@ function skelBlanks(){const t=skelTarget(),ty=SK.typed;let out='',pos=0,word=[],
  const flush=()=>{if(word.length){out+='<span class="skw" data-w="'+wi+'">'+word.join('')+'</span>';word=[];wi++}};
  for(const c of t){if(c===' '){flush();out+='<span style="display:inline-block;width:.45em"></span>';continue}
   if(!SK_PLAIN.test(c)){word.push('<span style="opacity:.4">'+esc(c)+'</span>');continue}
-  const got=ty[pos];let st='display:inline-block;min-width:.58em;text-align:center;border-bottom:2px solid rgba(255,255,255,.16);margin:0 .5px;color:#8fa6c8';
+  const got=ty[pos];let st='display:inline-block;min-width:.72em;text-align:center;border-bottom:2px solid rgba(255,255,255,.16);margin:0 .5px;color:#8fa6c8';
   if(got){const good=got===c,cas=!good&&got.toLowerCase()===c.toLowerCase();st+=';color:'+(good?'#eaf3ff':cas?'#ffd479':'#ff8a8a')+';border-bottom-color:'+(good?'#3ddc97':cas?'#ffd479':'#ff6b6b')}
   else if(pos===ty.length)st+=';border-bottom-color:#5b8cff';
   word.push('<span style="'+st+'">'+(got?esc(got):'_')+'</span>');pos++}
  flush();return out}
-function skelStat(){return bi('Accuracy','الدقة')+': '+((SK.ok+SK.err)?Math.round(100*SK.ok/(SK.ok+SK.err)):100)+'% · '+bi('Mistakes','غلط')+': '+SK.err}
+function skelStat(){const acc=(SK.ok+SK.err)?Math.round(100*SK.ok/(SK.ok+SK.err)):100;return '<div style="display:flex;gap:18px;flex-wrap:wrap"><span>'+bi('Accuracy','الدقة')+': <b>'+acc+'%</b></span><span>'+bi('Mistakes','غلط')+': <b>'+SK.err+'</b></span></div>'}
 function skelView(){const it=skelItem();if(!it)return '<div class="card"><p class="mut">'+bi('Nothing to drill yet.','لسه مفيش حاجة تتمرن عليها.')+'</p></div>';
  const u=unitById(it[0]);
  return '<div class="pmeta"><div class="pmrow"><span class="punit">'+esc(u.t)+'</span><span class="pnum">'+(SK.k+1)+' / '+SK.list.length+'</span></div><div class="pbar"><i style="width:'+Math.round((SK.k+1)/SK.list.length*100)+'%"></i></div></div>'
  +'<div class="card" id="skcard">'
  +'<div class="sm mut" style="margin-bottom:10px">'+bi('Listen, then type the sentence. Each letter has its place.','استمع، وبعدين اكتب الجملة. كل حرف ليه مكان.')+'</div>'
- +'<div id="skbl" style="direction:ltr;text-align:left;font-size:20px;line-height:1.9;word-break:break-word">'+skelBlanks()+'</div>'
+ +'<div id="skbl" style="direction:ltr;text-align:left;font-size:24px;line-height:2.1;word-break:break-word">'+skelBlanks()+'</div>'
  +'<div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="btn good" id="skplay">'+ico('play')+' '+bi('Play','استمع')+'</button><button class="btn ghost sm" id="skslow">'+bi('Slow','بطيء')+'</button><button class="btn ghost sm" id="skshow">'+bi('Show','ورّيني')+'</button><button class="btn ghost sm" id="skskip">'+bi('Skip','عدّي')+'</button></div>'
- +'<div id="skstat" class="sm mut" style="margin-top:10px">'+skelStat()+'</div>'
- +'<input id="skin" class="in" lang="de" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="'+bi('Type here','اكتب هنا')+'" style="margin-top:12px">'
+ +'<div id="skstat" class="sm mut" style="margin-top:12px">'+skelStat()+'</div>'
+ +'<input id="skin" class="in" lang="de" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="اكتب هنا" style="margin-top:12px">'
  +'<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-um="ä">ä</button><button class="btn ghost sm" data-um="ö">ö</button><button class="btn ghost sm" data-um="ü">ü</button><button class="btn ghost sm" data-um="ß">ß</button></div>'
  +'<div id="skres"></div></div>'}
 function skelNotes(P,ty){const out=[];for(let i=0;i<P.length&&out.length<4;i++){const a=P[i],b=ty[i];

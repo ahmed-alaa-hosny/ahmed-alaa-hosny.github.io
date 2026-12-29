@@ -284,7 +284,7 @@ function skelFinish(inp){const t=skelTarget(),P=skelPlain(t),ty=SK.typed,exact=t
  const notes=exact?[]:skelNotes(P,ty);
  const head=exact?'<div class="ex" style="background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.4)"><b style="color:#8bf0c1">'+(SK.revealed?bi('Matched, but you revealed it, so it does not count as written.','مطابقة، بس انت ورّيت النص فمش محسوبة كتابة.'):bi('Exact. Every letter in place.','مطابقة. كل حرف في مكانه.'))+'</b></div>':'<div class="exp">'+notes.map(e=>'<div class="ex"><b>'+esc(e[0])+'.</b> '+esc(e[1])+arLine(AR_EX[e[0]])+'</div>').join('')+'</div>';
  $('#skres').innerHTML=head+'<div class="note">'+bi('The sentence:','الجملة:')+'<b dir="ltr">'+esc(t)+'</b></div><div class="row" style="margin-top:12px"><button class="btn good" id="sknext">'+bi('Next','التالي')+'</button></div>';
- $('#sknext').onclick=skelNext;
+ $('#sknext').onclick=skelNext;setTimeout(()=>{const n=$('#sknext');if(n&&n.scrollIntoView)try{n.scrollIntoView({block:'center'})}catch(e){}},60);
  inp.disabled=true}
 function skelNext(){SK.k++;if(SK.k>=SK.list.length){toast(bi('Done','خلصت'));go('home');return}SK.typed='';SK.revealed=false;SK.err=0;SK.ok=0;render()}
 function wireSkel(){const inp=$('#skin'),bl=$('#skbl');if(!inp)return;
@@ -297,7 +297,7 @@ function wireSkel(){const inp=$('#skin'),bl=$('#skbl');if(!inp)return;
  inp.addEventListener('input',()=>{const P=skelPlain(skelTarget());let v=inp.value;
   if(v.length<SK.typed.length){SK.typed=v;bl.innerHTML=skelBlanks();return}
   while(SK.typed.length<v.length){const pos=SK.typed.length,ch=v[pos];if(ch===undefined)break;
-   if(ch.toLowerCase()===P[pos].toLowerCase()){SK.typed+=ch;SK.ok++}
+   if(ch.toLowerCase()===P[pos].toLowerCase()){SK.typed+=ch;SK.ok++;if(ch!==P[pos])SK.err++}
    else{SK.err++;inp.value=SK.typed;sfx.bad();buzz([20]);bl.innerHTML=skelBlanks();const s=$('#skstat');if(s)s.innerHTML=skelStat();return}}
   inp.value=SK.typed;bl.innerHTML=skelBlanks();const s=$('#skstat');if(s)s.innerHTML=skelStat();
   if(SK.typed.length>=P.length)skelFinish(inp)});

@@ -258,7 +258,7 @@ function skelBlanks(){const t=skelTarget(),ty=SK.typed;let out='',pos=0,word=[],
   else if(pos===ty.length)st+=';border-bottom-color:#5b8cff';
   word.push('<span style="'+st+'">'+(got?esc(got):'_')+'</span>');pos++}
  flush();return out}
-function skelStat(){const acc=(SK.ok+SK.err)?Math.round(100*SK.ok/(SK.ok+SK.err)):100;return '<div style="display:flex;gap:18px;flex-wrap:wrap"><span>'+bi('Accuracy','الدقة')+': <b>'+acc+'%</b></span><span>'+bi('Mistakes','غلط')+': <b>'+SK.err+'</b></span></div>'}
+function skelStat(){const acc=(SK.ok+SK.err)?Math.round(100*SK.ok/(SK.ok+SK.err)):100;return 'الدقة '+acc+'% · غلط '+SK.err}
 function skelView(){const it=skelItem();if(!it)return '<div class="card"><p class="mut">'+bi('Nothing to drill yet.','لسه مفيش حاجة تتمرن عليها.')+'</p></div>';
  const u=unitById(it[0]);
  return '<div class="pmeta"><div class="pmrow"><span class="punit">'+esc(u.t)+'</span><span class="pnum">'+(SK.k+1)+' / '+SK.list.length+'</span></div><div class="pbar"><i style="width:'+Math.round((SK.k+1)/SK.list.length*100)+'%"></i></div></div>'
@@ -269,11 +269,11 @@ function skelView(){const it=skelItem();if(!it)return '<div class="card"><p clas
  +'<div id="skstat" class="sm mut" style="margin-top:12px">'+skelStat()+'</div>'
  +'<input id="skin" class="in" lang="de" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="اكتب هنا" style="margin-top:12px">'
  +'<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-um="ä">ä</button><button class="btn ghost sm" data-um="ö">ö</button><button class="btn ghost sm" data-um="ü">ü</button><button class="btn ghost sm" data-um="ß">ß</button></div>'
- +'<div id="skres"></div></div>'}
+ +'<div id="skres"></div><div style="height:130px"></div></div>'}
 function skelNotes(P,ty){const out=[];for(let i=0;i<P.length&&out.length<4;i++){const a=P[i],b=ty[i];
  if(b===undefined){out.push(['Missing letters','The sentence stops at "'+ty+'". Finish every letter.']);break}
  if(a===b)continue;
- if(a.toLowerCase()===b.toLowerCase()){out.push(['Capital letter','The sentence has "'+a+'" here, you wrote "'+b+'".']);continue}
+ if(a.toLowerCase()===b.toLowerCase()){out.push(i===0?['Sentence capital','A sentence starts with a capital letter. You wrote "'+b+'".']:['Capital letter','The sentence has "'+a+'" here, you wrote "'+b+'".']);continue}
  out.push(['Wrong letter','Letter '+(i+1)+' is "'+a+'", you wrote "'+b+'".'])}
  return out}
 function skelFinish(inp){const t=skelTarget(),P=skelPlain(t),ty=SK.typed,exact=ty===P;const it=skelItem(),k=iid(it[0],it[1]),st=itemState(it[0],it[1]);
